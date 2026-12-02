@@ -1,0 +1,28 @@
+# Research Skills
+
+面向 Codex 的科研汇报与演示技能。每个技能独立存放在 `skills/<name>/`，工作流写在 `SKILL.md`，按需查阅的资料放在 `references/`。
+
+| 技能 | 适用场景 | 调用示例 |
+| --- | --- | --- |
+| [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `$research-progress-report` 接着上次组会整理本月进展。 |
+| [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `$research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
+
+## 安装
+
+在使用 Codex 的 Linux 或 WSL 环境运行：
+
+```bash
+git clone https://github.com/zrqworkmail-cloud/research-skills.git
+cd research-skills
+bash scripts/link-research-skills.sh
+```
+
+脚本将技能链接到 `~/.agents/skills/`，重复运行会保留指向同一位置的链接。若已有同名技能，先核对旧版再迁移。原生 Windows 可将 `skills/` 下的两个目录复制到 `%USERPROFILE%\.agents\skills\`。使用链接安装时，更新 checkout 即可更新技能；复制安装时，更新后重新复制。
+
+`research-ppt` 的 PPTX 导出使用 [PPT Master](https://github.com/hugohe3/ppt-master)。已有安装可直接复用。新机器可执行 `npx skills add hugohe3/ppt-master --skill ppt-master -g`，并依照上游说明安装导出依赖。
+
+## 维护
+
+- 通用流程和可公开示例放本库。项目数据、结果、权重和私有模板放各项目自己的工作区或归档。
+- 本机项目路径、报告入口与特定协议可写在 `~/.config/research-skills/projects.md`。汇报技能按任务查阅相关条目。
+- 新增技能时同步更新索引及安装脚本，并核对技能名、相对引用和安装行为。
