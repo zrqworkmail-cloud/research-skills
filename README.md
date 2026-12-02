@@ -1,9 +1,11 @@
 # Research Skills
 
-面向 Codex 的科研汇报与演示技能。每个技能独立存放在 `skills/<name>/`，工作流写在 `SKILL.md`，按需查阅的资料放在 `references/`。
+面向 Codex 的科研实验、汇报与演示技能。每个技能独立存放在 `skills/<name>/`，工作流写在 `SKILL.md`，按需查阅的资料放在 `references/`。
 
 | 技能 | 适用场景 | 调用示例 |
 | --- | --- | --- |
+| [research-experiment-design](skills/research-experiment-design/SKILL.md) | 受控消融、基线复用、冻结协议 | 用 `$research-experiment-design` 设计一组能单独检验几何步长的对照。 |
+| [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、配对复算、归档核验 | 用 `$research-result-audit` 核对这批三种子结果是否达到预定门槛。 |
 | [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `$research-progress-report` 接着上次组会整理本月进展。 |
 | [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `$research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
 
@@ -17,7 +19,7 @@ cd research-skills
 bash scripts/link-research-skills.sh
 ```
 
-脚本将技能链接到 `~/.agents/skills/`，重复运行会保留指向同一位置的链接。若已有同名技能，先核对旧版再迁移。原生 Windows 可将 `skills/` 下的两个目录复制到 `%USERPROFILE%\.agents\skills\`。使用链接安装时，更新 checkout 即可更新技能；复制安装时，更新后重新复制。
+脚本将技能链接到 `~/.agents/skills/`，重复运行会保留指向同一位置的链接。若已有同名技能，先核对旧版再迁移。原生 Windows 可将 `skills/` 下所需的技能目录复制到 `%USERPROFILE%\.agents\skills\`。使用链接安装时，更新 checkout 即可更新技能；复制安装时，更新后重新复制。
 
 `research-ppt` 的 PPTX 导出使用 [PPT Master](https://github.com/hugohe3/ppt-master)。已有安装可直接复用。新机器可执行 `npx skills add hugohe3/ppt-master --skill ppt-master -g`，并依照上游说明安装导出依赖。
 

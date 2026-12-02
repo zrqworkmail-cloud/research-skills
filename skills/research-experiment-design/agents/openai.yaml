@@ -1,0 +1,3 @@
+interface:
+  display_name: "科研对照设计"
+  short_description: "把可证伪的研究问题转成可复现的单因素对照和冻结实验协议"

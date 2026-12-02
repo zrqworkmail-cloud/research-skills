@@ -4,15 +4,16 @@ set -euo pipefail
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 skills_dir="${1:-$HOME/.agents/skills}"
 
-sources=(
-  "$repo_dir/skills/research-progress-report"
-  "$repo_dir/skills/research-ppt"
+names=(
+  research-experiment-design
+  research-result-audit
+  research-progress-report
+  research-ppt
 )
-names=(research-progress-report research-ppt)
 
-for index in "${!names[@]}"; do
-  source_dir="${sources[index]}"
-  target="$skills_dir/${names[index]}"
+for name in "${names[@]}"; do
+  source_dir="$repo_dir/skills/$name"
+  target="$skills_dir/$name"
   if [[ ! -f "$source_dir/SKILL.md" ]]; then
     printf '找不到技能文件 %s\n' "$source_dir/SKILL.md" >&2
     exit 1
@@ -26,10 +27,11 @@ for index in "${!names[@]}"; do
 done
 
 mkdir -p -- "$skills_dir"
-for index in "${!names[@]}"; do
-  target="$skills_dir/${names[index]}"
+for name in "${names[@]}"; do
+  source_dir="$repo_dir/skills/$name"
+  target="$skills_dir/$name"
   if [[ ! -L "$target" ]]; then
-    ln -s -- "${sources[index]}" "$target"
+    ln -s -- "$source_dir" "$target"
   fi
-  printf '%s -> %s\n' "$target" "${sources[index]}"
+  printf '%s -> %s\n' "$target" "$source_dir"
 done
