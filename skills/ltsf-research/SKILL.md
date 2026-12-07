@@ -11,10 +11,10 @@ description: 长时序预测科研总控路由：做时序实验、对标 TFB、
 
 | 用户意图（日常口语即可触发） | 只读 1 份参考 | 统一调度的子技能（按需单开） |
 | :--- | :--- | :--- |
-| 调研文献、看顶会方案、定论文逻辑骨架 | `references/stage-0-1-setup.md` | 调研→`deep-research`；骨架→`tech-paper-template`；评估→`idea-evaluator` |
+| 调研文献、看顶会方案、定论文骨架、搭干净基线 `B0` | `references/stage-0-1-setup.md` | 调研→`deep-research`；骨架→`tech-paper-template`；评估→`idea-evaluator` |
 | 查 TFB 切分、调度器、≤8 组预算 | `references/tfb-protocol.md` | — |
 | 查哪些参数能调/不能调、挂起唤醒 | `references/parameter-governance.md` | 冻结方案→`research-experiment-design` |
-| 搭干净基线、设计消融、换长窗口封板 | `references/stage-2-3-ablation.md` | 设计→`research-experiment-design`；查账→`research-result-audit` |
+| 设计对照/消融、换长窗口、架构封板 | `references/stage-2-3-ablation.md` | 设计→`research-experiment-design`；查账→`research-result-audit` |
 | 跑 TFB 全矩阵主表、画图、写论文/自审 | `references/stage-4-5-benchmark-paper.md` | 审计→`research-result-audit`；图→`figure-designer`；写→`intro-drafter` / `paper-writer` / `paper-polish`；审→`pre-submission-reviewer` |
 | 写组会口播、导师周报、做 PPT、同步 Notion | `references/reporting-and-sync.md` | 汇报→`research-progress-report`；PPT→`research-ppt` / `slide-generator` |
 
