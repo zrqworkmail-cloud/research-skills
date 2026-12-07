@@ -1,6 +1,6 @@
 ---
 name: research-ppt
-description: 将科研进展、实验报告或论文证据整理成导师汇报、组会和阶段答辩的科研 PPT，包含证据页、模板和可编辑 PPTX 的交付要求。
+description: 基于已核验实验证据制作可编辑科研汇报 PPTX。
 ---
 
 # 科研 PPT
