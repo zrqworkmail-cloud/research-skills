@@ -4,7 +4,7 @@
 
 1. **受控超参选择（仅限架构封板后）**：
    - 在 `tfb-protocol.md` 规定的 **≤8 组固定网格**内，只调 🟡 通用超参（如 `d_model × dropout × lr`），🔵 主干专属默认锚点保持锁死。
-   - 用同一固定 seed 跑完网格后，**脚本自动按 `val.mse` 选第 1 名**（严禁看 `test.mse`）；建议同一数据集的 4 档预测步长共用 1 套选定超参。
+   - 用同一固定 seed 跑完网格后，**脚本自动按 `val.mse`（复核逐元素精确口径 `val_diagnostics.element_mse` 以剔除尾批加权噪音）选第 1 名**（严禁看 `test.mse`）；建议同一数据集的 4 档预测步长共用 1 套选定超参。
 2. **多领域全矩阵主表**：
    - 覆盖标准基准：`ETTh1, ETTh2, ETTm1, ETTm2, Weather, Electricity, Traffic` × `H ∈ {96, 192, 336, 720}` × 3 种子。
    - 至少包含一组统一短窗主表（`L = 96`）与一组长窗优势表（`L = 336` 或 `512`），与 TFB 官方 PatchTST / TimeMixer / iTransformer / DLinear / S-Mamba / MambaTS 逐格对齐。
