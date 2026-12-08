@@ -3,9 +3,9 @@
 ## 1. TFB（PVLDB 2024）官方评测红线（正式对标默认采用）
 
 - **多变量评估口径**：统一 Rolling 滚动评估（`stride=1`）；**测试集严禁 `drop_last=True`**（避免漏测尾批样本）。
-- **数据集标准切分**：
-  - `ETTh1 / ETTh2 / ETTm1 / ETTm2`：`60% / 20% / 20%`（注意与 TSLib 固定 12/4/4 月份切分不同，两者不可直接混比）。
-  - `Weather / Electricity / Traffic`：`70% / 10% / 20%`。
+- **数据集标准切分与行数核验**：
+  - `ETTh1 / ETTh2 / ETTm1 / ETTm2`：`60% / 20% / 20%`。**⚠️ 关键口径核验**：TFB 原论文 Table 5（`arXiv:2403.20150v4`）、DUET、SRSNet 所用 ETT 文件长度均为 **20 个月截断版**（`ETTh1/2 = 14,400` 行、`ETTm1/2 = 57,600` 行），`60/20/20` 对应 `8640/2880/2880` 与 `34560/11520/11520`；若本地原始 CSV 为 24 个月（`17,420 / 69,680` 行），直接 `60/20/20` 会把测试集推至分布漂移更重的第 19–24 个月。内部消融须同口径互比，正式对标 TFB 主表前必须先核对 CSV 总行数。
+  - `Weather (52,696行) / Electricity (26,304行) / Traffic (17,544行)`：`70% / 10% / 20%`。
 - **标准化红线**：`StandardScaler` **只能在训练集拟合**，再 `transform` 到验证集与测试集。
 - **标准窗口与预测步长**：
   - 长时序回望窗口 `seq_len`：`{96, 336, 512}`（扩展长窗敏感性可测 `720 / 1440`）。
@@ -25,3 +25,13 @@
 
 - **菜单范围**：`d_model ∈ {16, 32, 64, 128, 256, 512}`、`lr ∈ {1e-4, 5e-4, 1e-3, 2e-3, 5e-3, 1e-2}`、`batch_size ∈ {16, 32, 64, 128, 256}`（默认 `256`，OOM 减半）、`dropout ∈ {0.05, 0.1, 0.2, 0.3}`、`e_layers ∈ {1, 2, 3, 4}`。
 - **执行规矩**：先以原论文默认起步，围绕 2–3 个关键通用超参拼出 **≤8 组**固定网格；**只看验证集选出 1 组**（训练早停不动官方 TFB 壳，但挑最终配置时优先复核同权重上的逐元素精确值 `val_diagnostics.element_mse` 以剔除尾批加权噪音），随后补齐 3 种子报测试集结果；同数据集 4 档预测长度建议共用 1 套选定超参防过拟合。
+
+## 4. 实验协议工程固护与 Epoch 级断点续训（`--resume`）规范
+
+- **完整指纹与防碰撞锁**：运行目录必须绑定「全量模型配置 + 训练配置 + 数据集 SHA256」指纹（`run-identity.json`）；写入锁 `.active` 记录 `pid + Linux boot_id + 进程 starttime`，拒绝并发覆写与错配指纹。
+- **原子落盘**：`best.pt`、`last.pt`、`resume_state.pt`、`history.json`、`metrics.json` 一律采用「同目录临时文件 + `os.replace`」原子替换，防止中途断电损坏已有产物。
+- **Epoch 级全状态断点续训（`--resume`）**：
+  - 所有训练默认每轮结束后原子写入 `resume_state.pt`，完整保存 6 项状态：`model.state_dict()`、`optimizer.state_dict()`、`epoch` 与累计耗时、早停状态（`best_val_mse / best_epoch / bad_epochs / selected_val / history_log`）、学习率进度，以及全量 RNG 状态（`random / numpy / torch / cuda / DataLoader generator`）。
+  - 正常完赛发布 `metrics.json` 后自动删除 `resume_state.pt`（零永久磁盘增量）；WSL 关机重启后，带 `--resume` 通过比对 `boot_id` 与进程 `starttime` 自动清理残留死锁并从下一轮续训；遇到已完赛目录校验指纹后自动 `SKIP`；遇到缺少 `resume_state.pt` 的旧版孤立 `best.pt` 时拒绝覆盖。
+  - 必须通过单测验收「中途中断 + `--resume`」与「一口气跑满」在 `legacy` 和 `tfb-native` 两条路径上逐 epoch 误差及测试预测严格等价。
+- **高通道防 OOM 等价梯度累积**：当 `batch_size × channels` 超过单卡显存上限时，优先采用**数学等价的微批梯度累积**（按全局元素数归一）而非缩减有效 `batch_size`，保证优化动力学与 TFB 协议红线一致。
