@@ -34,4 +34,6 @@
   - 所有训练默认每轮结束后原子写入 `resume_state.pt`，完整保存 6 项状态：`model.state_dict()`、`optimizer.state_dict()`、`epoch` 与累计耗时、早停状态（`best_val_mse / best_epoch / bad_epochs / selected_val / history_log`）、学习率进度，以及全量 RNG 状态（`random / numpy / torch / cuda / DataLoader generator`）。
   - 正常完赛发布 `metrics.json` 后自动删除 `resume_state.pt`（零永久磁盘增量）；WSL 关机重启后，带 `--resume` 通过比对 `boot_id` 与进程 `starttime` 自动清理残留死锁并从下一轮续训；遇到已完赛目录校验指纹后自动 `SKIP`；遇到缺少 `resume_state.pt` 的旧版孤立 `best.pt` 时拒绝覆盖。
   - 必须通过单测验收「中途中断 + `--resume`」与「一口气跑满」在 `legacy` 和 `tfb-native` 两条路径上逐 epoch 误差及测试预测严格等价。
-- **高通道防 OOM 等价梯度累积**：当 `batch_size × channels` 超过单卡显存上限时，优先采用**数学等价的微批梯度累积**（按全局元素数归一）而非缩减有效 `batch_size`，保证优化动力学与 TFB 协议红线一致。
+- **高通道与长窗防 OOM/换页的数学等价微批累积**：严禁像 TFB 默认 OOM 回退那样动态把 `batch_size` 减半（会静默改变有效批大小与梯度噪声）；统一按 **`batch_size × channels × lookback ≤ 786,432`**（等价于 `L=96` 上限 `8,192` 条序列，`L=336` 上限 `2,340` 条序列）自动切微批并按全局元素数归一累积梯度，既保证 `batch_size=256` 梯度数学 100% 等价，又彻底避免 16 GB 单卡在长窗触发系统内存换页。
+- **可选可控训练开关（默认关闭、不改历史指纹）**：参考 TFB / DUET / SRSNet / SOFTS / TimeMixer 源码，训练壳可按需开放 `--loss {mse, mae, huber(0.5)}`、`--lradj {type3, type1, constant, onecycle}`、`--val-element-weighted`（附录无尾批噪音对照）、`--split-protocol tfb-official`（对齐 ETT 14,400/57,600 行）与 `--no-save-preds`（大表省盘）；默认值在指纹计算中省略以保持向后兼容，非默认值强制写入指纹与目录名物理隔离。
+- **标杆参考实现**：`M3-Patch-Bi-Base`（私有仓 `zrqworkmail-cloud/M3-Patch-Bi-Base`）中的 `m3_patch_bi/{run_identity.py, train.py, data.py, cli.py}` 与 `tests/{test_data.py, test_run_identity.py, test_resume.py, test_borrowed_settings.py}`（48 项单测验证）。
