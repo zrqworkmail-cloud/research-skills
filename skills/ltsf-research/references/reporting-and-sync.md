@@ -20,4 +20,4 @@
 
 - **每日科研日报 / 组会口播 / 导师周报 / 阶段文字复盘** → 调用 `research-progress-report`。
 - **组会 / 中期 / 阶段答辩可编辑 PPTX** → 调用 `research-ppt`（具体 PPT 渲染后端由 `research-ppt` 单点绑定，不在此处重复指定）。
-- **知识库归档同步** → 更新项目本地论文目录树总路线图（`docs/research/PAPER_ROADMAP_AND_NAVIGATION.md`）并同步至 Notion 项目总控页；**凡增删改任一章节，必须同步更新该章下方的时间戳（`YYYY-MM-DD HH:MM`）与一句变更摘要**。
+- **知识库归档同步（若项目启用）** → 若项目维护本地论文路线图（如 `docs/research/PAPER_ROADMAP_AND_NAVIGATION.md`）或已接入 Notion，则同步更新；**凡增删改任一章节，必须同步更新该章下方的时间戳（`YYYY-MM-DD HH:MM`）与一句变更摘要**。

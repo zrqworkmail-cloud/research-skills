@@ -1,28 +1,39 @@
 # Research Skills
 
-面向 Codex 的科研实验、汇报与演示技能。每个技能独立存放在 `skills/<name>/`，工作流写在 `SKILL.md`，按需查阅的资料放在 `references/`。
+面向 Antigravity 与 Codex 共用的跨平台科研实验、健康体检、汇报与演示技能库。每个技能独立存放在 `skills/<name>/`，工作流写在 `SKILL.md`，按需查阅的资料放在 `references/`，自带只读工具脚本放在 `scripts/`。
 
 | 技能 | 适用场景 | 调用示例 |
 | --- | --- | --- |
 | [ltsf-research](skills/ltsf-research/SKILL.md) | 长时序科研总控、TFB 协议、参数治理与子技能路由 | 按 TFB 协议与五级参数治理设计一轮消融并汇报。 |
-| [research-experiment-design](skills/research-experiment-design/SKILL.md) | 受控消融、基线复用、冻结协议 | 用 `$research-experiment-design` 设计一组能单独检验几何步长的对照。 |
-| [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、配对复算、归档核验 | 用 `$research-result-audit` 核对这批三种子结果是否达到预定门槛。 |
-| [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `$research-progress-report` 接着上次组会整理本月进展。 |
-| [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `$research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
+| [research-experiment-design](skills/research-experiment-design/SKILL.md) | 受控消融、基线复用、冻结协议 | 用 `research-experiment-design` 设计一组能单独检验几何步长的对照。 |
+| [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、loss 曲线与残差健康体检（内置 `scripts/diagnose_runs.py`）、配对复算与归档核验 | 用 `research-result-audit` 体检并核对这批三种子结果是否达到预定门槛。 |
+| [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `research-progress-report` 接着上次组会整理本月进展。 |
+| [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
+| [long-running-experiments](skills/long-running-experiments/SKILL.md) | 长耗时训练/批量脚本打包、后台启动与完赛轻量验收体检 | 打包这 8 组网格后台跑，跑完后按轻量验收和健康体检回报摘要。 |
 
-## 安装
+## 任意电脑一键安装（Git）
 
-在使用 Codex 的 Linux 或 WSL 环境运行：
+### Linux / macOS / WSL / Windows（通用 Python 安装器，推荐）
 
 ```bash
 git clone https://github.com/zrqworkmail-cloud/research-skills.git
 cd research-skills
-bash scripts/link-research-skills.sh
+python3 scripts/install-research-skills.py
 ```
 
-脚本将技能链接到 `~/.agents/skills/`，重复运行会保留指向同一位置的链接。若已有同名技能，先核对旧版再迁移。原生 Windows 可将 `skills/` 下所需的技能目录复制到 `%USERPROFILE%\.agents\skills\`。使用链接安装时，更新 checkout 即可更新技能；复制安装时，更新后重新复制。
+默认将技能软链到 `~/.agents/skills/`（Windows 无软链权限时自动回退为复制，也支持 `--target <目录>` 或 `--copy`）；Linux/WSL 仍保留兼容脚本 `bash scripts/link-research-skills.sh`。软链安装后，换机器或更新时只需 `git pull` 即可在所有项目即时生效。
 
-`research-ppt` 的底层 PPTX 渲染后端单点绑定在 [research-ppt/SKILL.md](skills/research-ppt/SKILL.md) 中（当前为 `slide-generator`）；其余外部子技能单点绑定在 [ltsf-research/SKILL.md](skills/ltsf-research/SKILL.md) 主路由表。增删、改名或禁用技能后，运行 `python3 scripts/check-skill-refs.py` 检查断链与重复绑定。
+### 任意项目运行实验健康体检
+
+安装后，在任意包含 `runs/`（产出 `metrics.json` / `history.json`，可选 `test_pred.npy` / `test_true.npy`）的项目目录中运行：
+
+```bash
+python3 ~/.agents/skills/research-result-audit/scripts/diagnose_runs.py --latest 5
+```
+
+### 外部插件依赖说明
+
+`research-ppt` 的底层 PPTX 渲染后端单点绑定在 [research-ppt/SKILL.md](skills/research-ppt/SKILL.md)（当前为 `slide-generator`）；其余 8 个论文调研/写作/绘图/审稿子技能单点绑定在 [ltsf-research/SKILL.md](skills/ltsf-research/SKILL.md) 主路由表（来自 `codex-research` 插件）。在新电脑若暂未安装上述可选插件，不影响核心实验设计与结果审计/体检；安装完插件后可运行 `python3 scripts/check-skill-refs.py` 检查断链与重复绑定。
 
 ## 维护
 
