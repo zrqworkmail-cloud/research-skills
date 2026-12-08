@@ -5,6 +5,7 @@ repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 skills_dir="${1:-$HOME/.agents/skills}"
 
 names=(
+  ltsf-research
   research-experiment-design
   research-result-audit
   research-progress-report

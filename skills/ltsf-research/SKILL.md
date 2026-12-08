@@ -16,7 +16,9 @@ description: 长时序预测科研总控路由：做时序实验、对标 TFB、
 | 查哪些参数能调/不能调、挂起唤醒 | `references/parameter-governance.md` | 冻结方案→`research-experiment-design` |
 | 设计对照/消融、换长窗口、架构封板 | `references/stage-2-3-ablation.md` | 设计→`research-experiment-design`；查账→`research-result-audit` |
 | 跑 TFB 全矩阵主表、画图、写论文/自审 | `references/stage-4-5-benchmark-paper.md` | 审计→`research-result-audit`；图→`figure-designer`；写→`intro-drafter` / `paper-writer` / `paper-polish`；审→`pre-submission-reviewer` |
-| 写组会口播、导师周报、做 PPT、同步 Notion | `references/reporting-and-sync.md` | 汇报→`research-progress-report`；PPT→`research-ppt` / `slide-generator` |
+| 写组会口播、导师周报/日报、做 PPT、同步 Notion | `references/reporting-and-sync.md` | 汇报→`research-progress-report`；PPT→`research-ppt` |
+
+> **单点归口与缺失熔断**：外部子技能名仅在本表（及 `research-ppt` 渲染后端）单点绑定；若指定 skill 未安装或已禁用，立即停止并告知用户，严禁自行替换其他 skill。
 
 ## 4 条不可绕过的硬铁门
 

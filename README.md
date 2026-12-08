@@ -4,6 +4,7 @@
 
 | 技能 | 适用场景 | 调用示例 |
 | --- | --- | --- |
+| [ltsf-research](skills/ltsf-research/SKILL.md) | 长时序科研总控、TFB 协议、参数治理与子技能路由 | 按 TFB 协议与五级参数治理设计一轮消融并汇报。 |
 | [research-experiment-design](skills/research-experiment-design/SKILL.md) | 受控消融、基线复用、冻结协议 | 用 `$research-experiment-design` 设计一组能单独检验几何步长的对照。 |
 | [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、配对复算、归档核验 | 用 `$research-result-audit` 核对这批三种子结果是否达到预定门槛。 |
 | [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `$research-progress-report` 接着上次组会整理本月进展。 |
@@ -21,7 +22,7 @@ bash scripts/link-research-skills.sh
 
 脚本将技能链接到 `~/.agents/skills/`，重复运行会保留指向同一位置的链接。若已有同名技能，先核对旧版再迁移。原生 Windows 可将 `skills/` 下所需的技能目录复制到 `%USERPROFILE%\.agents\skills\`。使用链接安装时，更新 checkout 即可更新技能；复制安装时，更新后重新复制。
 
-`research-ppt` 的 PPTX 导出使用 [PPT Master](https://github.com/hugohe3/ppt-master)。已有安装可直接复用。新机器可执行 `npx skills add hugohe3/ppt-master --skill ppt-master -g`，并依照上游说明安装导出依赖。
+`research-ppt` 的底层 PPTX 渲染后端单点绑定在 [research-ppt/SKILL.md](skills/research-ppt/SKILL.md) 中（当前为 `slide-generator`）；其余外部子技能单点绑定在 [ltsf-research/SKILL.md](skills/ltsf-research/SKILL.md) 主路由表。增删、改名或禁用技能后，运行 `python3 scripts/check-skill-refs.py` 检查断链与重复绑定。
 
 ## 维护
 

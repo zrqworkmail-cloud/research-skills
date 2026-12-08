@@ -3,8 +3,8 @@
 ## Stage 0：问题定义与顶会文献排雷
 
 - **行动**：
-  1. 调用 `deep-research` 冻结 2–3 个可回答的 RQ，必须同时检索**主流推进流派**与**批判/反面证据**（如调优固定基线反杀复杂模块、短窗过拟合分析）。
-  2. 调用 `tech-paper-template` 定位论文类型（Technique vs New Problem），填完 7 格逻辑骨架并通过四项自洽检查（`Limitations → Key Idea → Challenges → Modules → Contributions`）。
+  1. 按主路由表调用文献深研技能，冻结 2–3 个可回答的 RQ，必须同时检索**主流推进流派**与**批判/反面证据**（如调优固定基线反杀复杂模块、短窗过拟合分析）。
+  2. 按主路由表调用论文骨架技能，定位论文类型（Technique vs New Problem），填完 7 格逻辑骨架并通过四项自洽检查（`Limitations → Key Idea → Challenges → Modules → Contributions`）。
 - **准出门槛**：形成带一手核验引用的调研文档与逻辑自洽的论文骨架（落盘至项目 `docs/research/`）。
 - **防坑提醒**：绝不凭模型名字或直觉拍脑袋加模块；凡是近期顶会已证伪的路径（如短窗纯连续可微边界），直接记录避坑不再重踩。
 
