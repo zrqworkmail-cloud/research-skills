@@ -9,6 +9,7 @@
 | [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、loss 曲线与残差健康体检（内置 `scripts/diagnose_runs.py`）、配对复算与归档核验 | 用 `research-result-audit` 体检并核对这批三种子结果是否达到预定门槛。 |
 | [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `research-progress-report` 接着上次组会整理本月进展。 |
 | [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
+| [research-figure](skills/research-figure/SKILL.md) | 科研架构图、张量维度演变图、实验数据图表绘制与审图（统一维度比例尺与标注自检） | 用 `research-figure` 审核或按统一比例尺重绘模块张量维度演变图。 |
 | [long-running-experiments](skills/long-running-experiments/SKILL.md) | 长耗时训练/批量脚本打包、后台启动与完赛轻量验收体检 | 打包这 8 组网格后台跑，跑完后按轻量验收和健康体检回报摘要。 |
 
 ## 任意电脑一键安装（Git）
