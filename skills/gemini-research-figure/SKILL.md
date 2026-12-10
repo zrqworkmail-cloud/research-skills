@@ -21,6 +21,44 @@ description: Gemini 专用科研绘图工作流。使用 Gemini 的图像生成�
 4. 先确认黑白布局和信息层级，再应用参考图风格；不得把参考图中的科学内容移植到当前任务。
 5. 同一论文系列尽量固定字体、线宽、箭头、边框和功能色语义。
 
+## 科研字体与数学公式排版（强制）
+
+本节与 GPT科研绘图 Skill 共用同一套基础排版标准。Gemini 可以保留自身的视觉生成风格，但不得改变字体和数学排版规则。
+
+### 字体指定
+
+- 中文统一使用**思源黑体（Source Han Sans SC）**；英文统一使用 **Times New Roman**。
+- 数学公式采用 Times New Roman 字体风格。若公式引擎缺少必要数学字形，只允许使用 TeX Gyre Termes Math、XITS Math 等 Times 风格兼容数学字体补足，整张图保持一致；不得无说明地混用 Cambria Math 或 Computer Modern。
+- 中英文混排按字符类别分别指定字体。目标环境缺少字体时先配置字体，不得静默替换；PDF 尽可能嵌入字体，SVG 声明字体族并检查实际显示。
+- 字号以论文最终排版尺寸为准：图标题建议 10–12 pt，模块标题 8.5–10 pt，公式 8–10 pt，常规标签与注释 7–9 pt，辅助说明原则上不低于 6.5 pt。按画布和期刊版式调整，但必须保持清晰层级；信息过多时拆分子图。
+
+### 普通文字的粗体与斜体
+
+- 粗体用于图标题、模块标题和关键分区标题；普通节点名称、变量解释、图例和辅助注释默认使用常规字重。
+- 普通中文说明和英文注释默认正体，不得为了装饰而整行斜体。斜体主要用于数学变量，或来源明确要求斜体的专有术语。
+- 不得随意叠加粗体、斜体、下划线和颜色；强调优先通过位置、留白、分组和克制的功能色完成。
+- 文字粗体 / 斜体不能改变公式符号的数学含义；公式字形必须遵循下方规则。
+
+### 数学符号的粗体、斜体与正体
+
+- 标量变量、参数和变量索引使用斜体，例如 \(x,t,\alpha,\lambda\)。
+- 向量使用粗斜体，例如 \(\boldsymbol{x},\boldsymbol{h}\)；矩阵使用粗斜体大写字母，例如 \(\boldsymbol{W},\boldsymbol{A}\)。
+- 高阶张量使用粗无衬线体，例如 \(\mathsf{\mathbf{X}}\)；若原论文已有明确约定则沿用原约定。整篇论文必须一致。
+- 集合可使用花体，例如 \(\mathcal{X}\)；实数域等数域使用黑板粗体，例如 \(\mathbb{R}\)。
+- 函数名和标准运算符使用正体，例如 \(\sin\)、\(\log\)、\(\operatorname{softmax}\)、\(\operatorname{ReLU}\)、\(\max\)、\(\min\)、\(\arg\max\)、\(\operatorname{diag}\)、\(\operatorname{tr}\)。
+- 说明性下标 / 上标使用正体，例如 \(x_{\mathrm{in}}\)、\(x_{\mathrm{out}}\)、\(r_{\mathrm{ref}}\)；索引型下标使用斜体，例如 \(x_i\)、\(h_t\)、\(W_{ij}\)。
+- 单位、文字缩写和说明性文字使用正体，例如 \(\mathrm{ms}\)、\(\mathrm{Hz}\)。微分符号、虚数单位和自然常数使用正体，例如 \(\mathrm{d}t\)、\(\mathrm{i}\)、\(\mathrm{e}^{x}\)。
+- 公式中的粗体表示向量、矩阵或张量等对象类型，不得仅为强调而将标量变量加粗。需要强调公式项时使用颜色标记、框选或旁注。
+- 若论文或源码已有明确数学字形约定，优先保留原约定，不得为了统一外观改变数学含义。
+
+### 专业公式排版
+
+- 所有公式必须使用 LaTeX 或等价的专业数学排版引擎；禁止把公式作为普通字符串拼接，也禁止用 Unicode 上下标、空格或手动缩进模拟数学结构。
+- 分数使用上下堆叠的分数线；根式、求和、积分、极限、矩阵、范数和分段函数使用规范结构。
+- 多行公式使用 aligned / split 等规范对齐方式；括号随内容高度伸缩，等号、上下限、分数线、根号和矩阵括号正确对齐。
+- 公式与中文解释保持适当留白；注释引线准确指向符号，不得穿过公式或遮挡上下标。
+- 渲染后逐项检查希腊字母、正斜体、粗细、上下标、分数、根式、矩阵括号、函数名和运算符。
+
 ## When to Use
 
 - Drawing or redesigning model architecture diagrams and tensor dimension evolution flowcharts (e.g., Fig.2 method overview) as editable SVG vector graphics
@@ -58,7 +96,8 @@ Also verify that the chosen visual reference fits the figure type, that only vis
 Inspect every rendered SVG, 3D scene, or chart against this checklist:
 
 - **Math and Scale**: Verify end-to-end shape math and check for silent scale drift (especially undersized Query matrices, oversized narrow output heads, or mismatched paired slabs).
-- **Labels and Typography**: Check for typos, mismatched bilingual terms (e.g., `slope` vs. `shift`), missing symmetric edge labels, overlapping text, or viewport clipping.
+- **Labels and Typography**: Check for typos, mismatched bilingual terms (e.g., `slope` vs. `shift`), missing symmetric edge labels, overlapping text, or viewport clipping. Chinese must use Source Han Sans SC; English must use Times New Roman.
+- **Mathematical Typography**: Check bold / italic / upright semantics for scalars, vectors, matrices, tensors, operators, indices, and text labels; verify professional LaTeX-style fractions, roots, scalable brackets, aligned equations, and subscripts / superscripts.
 - **SVG & Publication Clarity**: Confirm `.svg` opens cleanly with editable text, exact `viewBox` bounds (no clipped margins), high-contrast clean backgrounds, distinct colors plus line/marker styles on multi-curve data plots, and unobstructed legends.
 
 
