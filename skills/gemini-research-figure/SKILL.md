@@ -7,6 +7,12 @@ description: Gemini 专用科研绘图工作流。使用 Gemini 的图像生成�
 
 本技能是独立的 Gemini 科研绘图版本。默认以可编辑 SVG 作为静态科研图的交付格式；在确有概念插图或用户明确要求快速栅格草稿时，使用 Gemini 图像生成能力。所有数学、比例、张量维度和排版均须经过独立核验。
 
+## 视觉参考图库
+
+绘图前先检查仓库中的 [科研绘图参考图库](../../references/figure-gallery/README.md)，查看用户明确认可的参考图及其风格说明。优先沿用适合当前图形类型的布局、分区、配色、节点样式、箭头组织和字体层级，保持同一论文系列的视觉一致性。
+
+参考图库只提供视觉启发，不提供当前任务的科学内容。不得复制参考图中的算法结构、公式、变量、连接关系或实验结果；当前图的技术内容仍必须以当前论文、Notion、源码和数据为准。若没有合适参考图，再使用本 Skill 的默认视觉规范。
+
 ## When to Use
 
 - Drawing or redesigning model architecture diagrams and tensor dimension evolution flowcharts (e.g., Fig.2 method overview) as editable SVG vector graphics
