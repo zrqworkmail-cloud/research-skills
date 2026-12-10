@@ -11,7 +11,8 @@ names=(
   research-result-audit
   research-progress-report
   research-ppt
-  research-figure
+  gpt-research-figure
+  gemini-research-figure
 )
 
 for name in "${names[@]}"; do
