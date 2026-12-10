@@ -13,6 +13,14 @@ description: Gemini 专用科研绘图工作流。使用 Gemini 的图像生成�
 
 参考图库只提供视觉启发，不提供当前任务的科学内容。不得复制参考图中的算法结构、公式、变量、连接关系或实验结果；当前图的技术内容仍必须以当前论文、Notion、源码和数据为准。若没有合适参考图，再使用本 Skill 的默认视觉规范。
 
+## 参考图应用步骤（强制）
+
+1. 从图库中选出 1–2 张与当前图形类型最接近的参考图；不要只因配色相似就选用不相关的构图。
+2. 拆解可迁移的视觉规则：分区方式、阅读方向、模块密度、节点形状、连线方式、背景色、字体层级和图注位置。
+3. 在绘图规格中说明采用和不采用哪些规则；若没有合适参考，明确说明并使用本 Skill 默认规范。
+4. 先确认黑白布局和信息层级，再应用参考图风格；不得把参考图中的科学内容移植到当前任务。
+5. 同一论文系列尽量固定字体、线宽、箭头、边框和功能色语义。
+
 ## When to Use
 
 - Drawing or redesigning model architecture diagrams and tensor dimension evolution flowcharts (e.g., Fig.2 method overview) as editable SVG vector graphics
@@ -32,6 +40,8 @@ Default to **SVG vector output** for all static figures so every line, shape, an
 
 ### 2. Lock Specifications Before Drawing
 
+Before drawing, inspect `references/figure-gallery/README.md` and the selected reference images. Record the visual rules to reuse and keep scientific content strictly grounded in the current source.
+
 Verify these rules before generating or coding:
 
 1. **Unified Dimension-to-Length Scale**: Use one global unit-to-length scale across the entire figure and across all figures in the same paper series. Every tensor block (including auxiliary matrices like Query, Key, Value, concatenated slabs, and paired output slabs) must strictly match its labeled numerical dimensions.
@@ -42,6 +52,8 @@ Verify these rules before generating or coding:
 6. **Concrete Numerical Slices and Verified Data**: For explanatory tensor diagrams, show a small concrete slice (e.g., `t=0`, `C=3`) with highlighted output rows and callout boxes. For data plots, trace 100% of numbers to verified metrics and state dataset, horizon, and single-seed vs. multi-seed (mean and std) scope.
 
 ### 3. Self-Audit Before Delivery
+
+Also verify that the chosen visual reference fits the figure type, that only visual grammar was reused, and that the figure remains stylistically consistent with the paper series.
 
 Inspect every rendered SVG, 3D scene, or chart against this checklist:
 
