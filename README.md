@@ -4,6 +4,7 @@
 
 | 技能 | 适用场景 | 调用示例 |
 | --- | --- | --- |
+| [paper-reading](skills/paper-reading/SKILL.md) | 循序渐进的交互式论文陪读：每轮一个知识点，逐步理解方法、公式、图表和实验，支持费曼式理解检查与续读 | 用 `paper-reading` 陪我读这篇论文，每次只讲一个知识点，等我理解后再继续。 |
 | [ltsf-research](skills/ltsf-research/SKILL.md) | 长时序科研总控、TFB 协议、参数治理与子技能路由 | 按 TFB 协议与五级参数治理设计一轮消融并汇报。 |
 | [research-experiment-design](skills/research-experiment-design/SKILL.md) | 受控消融、基线复用、冻结协议 | 用 `research-experiment-design` 设计一组能单独检验几何步长的对照。 |
 | [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、loss 曲线与残差健康体检（内置 `scripts/diagnose_runs.py`）、配对复算与归档核验 | 用 `research-result-audit` 体检并核对这批三种子结果是否达到预定门槛。 |
