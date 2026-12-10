@@ -13,6 +13,10 @@
 | [gemini-research-figure](skills/gemini-research-figure/SKILL.md) | Gemini 专用科研绘图：可编辑 SVG、张量维度图、实验图表与 Gemini 概念插图草稿 | 用 `gemini-research-figure` 审核或按统一比例尺重绘模块张量维度演变图。 |
 | [long-running-experiments](skills/long-running-experiments/SKILL.md) | 长耗时训练/批量脚本打包、后台启动与完赛轻量验收体检 | 打包这 8 组网格后台跑，跑完后按轻量验收和健康体检回报摘要。 |
 
+## 科研绘图参考图库
+
+已确认的优秀科研图参考统一收录在 [`references/figure-gallery/`](references/figure-gallery/README.md)。后续使用 `gpt-research-figure` 或 `gemini-research-figure` 绘图前，应先浏览该图库，借鉴用户认可的视觉风格；参考图只提供视觉启发，不提供当前项目的科学内容。
+
 ## 任意电脑一键安装（Git）
 
 ### Linux / macOS / WSL / Windows（通用 Python 安装器，推荐）
@@ -41,4 +45,4 @@ python3 ~/.agents/skills/research-result-audit/scripts/diagnose_runs.py --latest
 
 - 通用流程和可公开示例放本库。项目数据、结果、权重和私有模板放各项目自己的工作区或归档。
 - 本机项目路径、报告入口与特定协议可写在 `~/.config/research-skills/projects.md`。汇报技能按任务查阅相关条目。
-- 新增技能时同步更新索引及安装脚本，并核对技能名、相对引用和安装行为。
+- 新增技能时同步更新索引及相对引用，并核对安装行为。
