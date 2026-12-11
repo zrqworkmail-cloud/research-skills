@@ -13,6 +13,7 @@
 | [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
 | [gpt-research-figure](skills/gpt-research-figure/SKILL.md) | GPT / ChatGPT 专用科研绘图：精确 SVG、公式注释、张量维度图、实验图表与 GPT ImageGen 概念插图 | 用 `gpt-research-figure` 按学术配色重绘模型模块图，并逐项核对变量与张量维度。 |
 | [gemini-research-figure](skills/gemini-research-figure/SKILL.md) | Gemini 专用科研绘图：可编辑 SVG、张量维度图、实验图表与 Gemini 概念插图草稿 | 用 `gemini-research-figure` 审核或按统一比例尺重绘模块张量维度演变图。 |
+| [experiment-monitoring](skills/experiment-monitoring/SKILL.md) | 为本地、集群或远端实验创建只读监视器，展示实时进度、队列和实测耗时 | 用 `experiment-monitoring` 为当前队列生成并验证实时监视器。 |
 | [long-running-experiments](skills/long-running-experiments/SKILL.md) | 长耗时训练/批量脚本打包、后台启动与完赛轻量验收体检 | 打包这 8 组网格后台跑，跑完后按轻量验收和健康体检回报摘要。 |
 
 ## 科研阶段流转

@@ -28,6 +28,7 @@ description: >
 | 设计模型、特征、参数、数据处理、消融或对照 | research-experiment-design | 生命周期治理 reference；协议问题只读 tfb-protocol.md |
 | 管理参数权限、设计/数据/边界台账 | ltsf-research | 只读 research-lifecycle-governance.md 或 parameter-governance.md 中必要的一份 |
 | 实现后检查形状、数值、梯度、边界和单元测试 | research-experiment-design | 先查对应项目代码；实验运行后转 research-result-audit |
+| 为当前实验创建、适配或排查只读监视器 | experiment-monitoring | 从现有清单、调度器和运行产物取证，可在任意阶段使用 |
 | 训练或批量运行超过 1 分钟的实验 | long-running-experiments | 必须已有批准的实验计划；完赛后转 research-result-audit |
 | 审计运行、复算指标、分析曲线/残差 | research-result-audit | 需要修改实验方案时回到 research-experiment-design |
 | 画 GPT 科研图 | gpt-research-figure | 仅读取当前图所需来源 |

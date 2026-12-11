@@ -1,0 +1,4 @@
+interface:
+  display_name: "实验监视器"
+  short_description: "适配本机、集群和远端实验的只读监视器，核验真实进度、状态与计时"
+  default_prompt: "用 $experiment-monitoring 为当前实验生成并验证一个实时监视器。"
