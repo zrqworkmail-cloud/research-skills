@@ -60,6 +60,10 @@ description: >
 
 持续记录：材料与版本、当前章节/公式、已讲与已理解内容（分开）、未解问题、已核对源码/测试及版本差异、下一最小知识点。同一对话直接续读；新对话无法恢复时先确认上次位置，不猜测。默认不写外部笔记，用户明确要求时才保存。
 
+## 跨阶段治理与决策
+
+当论文阅读涉及用户自己的 Idea、模型设计或实现决策时，按需参考仓库中的 `skills/ltsf-research/references/research-lifecycle-governance.md`，将论文参数/数据定义映射到设计与代码台账。遇到会改变科学设计的选择，提供候选和权衡并等待用户确认；不要把解释论文自动变成批准实施。
+
 ## 参考方法
 
 借鉴方法论，不复制原文或实现：[DeepRead](https://github.com/alirezarezvani/claude-skills/tree/main/research/deepread)（论点/证据与费曼学习，MIT）；[DeepPaperNote](https://github.com/917Dhj/DeepPaperNote)（证据优先，MIT）；[DailyPaper Skills](https://github.com/huangkiki/dailypaper-skills/tree/main/skills/paper-reader)（论文、公式和图表阅读，Apache-2.0）。
