@@ -3,7 +3,8 @@
 面向 Antigravity 与 Codex 共用的跨平台科研实验、健康体检、汇报与演示技能库。每个技能独立存放在 `skills/<name>/`，工作流写在 `SKILL.md`，按需查阅的资料放在 `references/`，自带只读工具脚本放在 `scripts/`。
 
 | 技能 | 适用场景 | 调用示例 |
-| --- | --- | --- |
+| --- | --- | --- | 
+| [research-router](skills/research-router/SKILL.md) | 科研技能总入口：按阶段只加载必要 Skill，管理 Plan Mode、阶段门禁和主动交接 | 用 `research-router` 判断当前科研任务应该进入哪个阶段和 Skill。 |
 | [paper-reading](skills/paper-reading/SKILL.md) | 循序渐进的交互式论文陪读：每轮一个知识点，逐步理解方法、公式、图表和实验，支持费曼式理解检查与续读 | 用 `paper-reading` 陪我读这篇论文，每次只讲一个知识点，等我理解后再继续。 |
 | [ltsf-research](skills/ltsf-research/SKILL.md) | 长时序科研总控、TFB 协议、参数治理与子技能路由 | 按 TFB 协议与五级参数治理设计一轮消融并汇报。 |
 | [research-experiment-design](skills/research-experiment-design/SKILL.md) | 受控消融、基线复用、冻结协议 | 用 `research-experiment-design` 设计一组能单独检验几何步长的对照。 |
@@ -13,6 +14,10 @@
 | [gpt-research-figure](skills/gpt-research-figure/SKILL.md) | GPT / ChatGPT 专用科研绘图：精确 SVG、公式注释、张量维度图、实验图表与 GPT ImageGen 概念插图 | 用 `gpt-research-figure` 按学术配色重绘模型模块图，并逐项核对变量与张量维度。 |
 | [gemini-research-figure](skills/gemini-research-figure/SKILL.md) | Gemini 专用科研绘图：可编辑 SVG、张量维度图、实验图表与 Gemini 概念插图草稿 | 用 `gemini-research-figure` 审核或按统一比例尺重绘模块张量维度演变图。 |
 | [long-running-experiments](skills/long-running-experiments/SKILL.md) | 长耗时训练/批量脚本打包、后台启动与完赛轻量验收体检 | 打包这 8 组网格后台跑，跑完后按轻量验收和健康体检回报摘要。 |
+
+## 科研阶段流转
+
+默认先由 `research-router` 判断当前阶段，只加载一个主 Skill。科研主链为：Idea/文献 → 方案设计 → 实现验收 → 训练执行 → 结果审计 → 定型/论文 → 汇报归档。阶段完成后必须报告证据、未决项和下一阶段，并询问是否进入；不会未经确认自动执行下一阶段。
 
 ## 科研全生命周期治理
 
