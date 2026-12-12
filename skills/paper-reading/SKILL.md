@@ -159,7 +159,7 @@ description: >
 - 候选规格未合并到代码、未通过测试或未做实验时，必须明确标为候选/未验证，不得描述为当前实现。
 - 发现此前回答或图片存在符号错误时，明确更正错误、给出正确符号及其来源；后续统一使用正确版本，不以“只是记法不同”掩盖实质差异。
 
-**FATG-Mamba 当前代码版的示例（仅作为该版本的项目映射，不推广为其他项目的通用符号）：** \\(d^R_{b,k}\\) 对应代码 \`right_steps\`，\\(d^L_{b,k}\\) 对应 \`left_steps\`，\\(W_{b,k}\\) 对应 \`width\`，\\(l_{b,k},r_{b,k}\\) 对应 \`left,right\`，\\(\beta_{b,k}\\) 对应 \`beta\`；右边界原始分数使用 \`slope_scores\`，左推进比例原始分数使用 \`overlap_scores\`。数学符号仍以用户指定的 FATG-Mamba 学习版符号表为准。该仓库还存在候选 \`left_anchor_v2\` 规格，必须与当前代码版 legacy_v1 分开讲解。 
+**FATG-Mamba 当前代码版的示例（仅作为该版本的项目映射，不推广为其他项目的通用符号）：** $d^R_{b,k}$ 对应代码 `right_steps`，$d^L_{b,k}$ 对应 `left_steps`，$W_{b,k}$ 对应 `width`，$l_{b,k},r_{b,k}$ 对应 `left,right`，$\beta_{b,k}$ 对应 `beta`；右边界原始分数使用 `slope_scores`，左推进比例原始分数使用 `overlap_scores`。数学符号仍以用户指定的 FATG-Mamba 学习版符号表为准。该仓库还存在候选 `left_anchor_v2` 规格，必须与当前代码版 legacy_v1 分开讲解。
 
 ## 5. 源码、图表与实验核验
 
