@@ -1,6 +1,6 @@
 # V2 图元与连接语法
 
-默认尺寸、颜色、线型读取 `assets/style-tokens.json`。本文件是图元设计规格，实际 SVG 库另行建设。用真实输入输出和端口决定图元，不要用形状暗示不存在的数学操作。
+默认尺寸、颜色、线型读取 `assets/style-tokens.json`。本文件是图元设计规格；实际 SVG 组件及端口见 `assets/primitives/index.json`，用法见 `references/primitive-library.md`。用真实输入输出和端口决定图元，不要用形状暗示不存在的数学操作。
 
 | 图元 | 造型 | 语义与限制 |
 | --- | --- | --- |

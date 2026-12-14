@@ -1,0 +1,1695 @@
+{
+  "version": "2.0",
+  "units": "pt",
+  "coordinate_origin": "upper left",
+  "style": "assets/style-tokens.json",
+  "components": [
+    {
+      "id": "linear",
+      "category": "01_network",
+      "label": "Linear",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Affine projection; do not imply a particular rank.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/linear.svg"
+    },
+    {
+      "id": "mlp",
+      "category": "01_network",
+      "label": "MLP",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Multilayer perceptron; disclose layers only when known.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/mlp.svg"
+    },
+    {
+      "id": "ffn",
+      "category": "01_network",
+      "label": "FFN",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Feed-forward network.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/ffn.svg"
+    },
+    {
+      "id": "conv1d",
+      "category": "01_network",
+      "label": "Conv1D",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "One-dimensional convolution.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/conv1d.svg"
+    },
+    {
+      "id": "layernorm",
+      "category": "01_network",
+      "label": "LayerNorm",
+      "width_pt": 52,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 50,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Layer normalization; specify axes in the composed figure.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/layernorm.svg"
+    },
+    {
+      "id": "rmsnorm",
+      "category": "01_network",
+      "label": "RMSNorm",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Root mean square normalization.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/rmsnorm.svg"
+    },
+    {
+      "id": "gelu",
+      "category": "01_network",
+      "label": "GELU",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Elementwise GELU.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/gelu.svg"
+    },
+    {
+      "id": "silu",
+      "category": "01_network",
+      "label": "SiLU",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Elementwise SiLU.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/silu.svg"
+    },
+    {
+      "id": "relu",
+      "category": "01_network",
+      "label": "ReLU",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Elementwise ReLU.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/relu.svg"
+    },
+    {
+      "id": "tanh",
+      "category": "01_network",
+      "label": "Tanh",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Bounded signed activation.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/tanh.svg"
+    },
+    {
+      "id": "sigmoid",
+      "category": "01_network",
+      "label": "Sigmoid",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Bounded activation.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/sigmoid.svg"
+    },
+    {
+      "id": "softmax",
+      "category": "01_network",
+      "label": "Softmax",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Normalization over a specified axis.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/softmax.svg"
+    },
+    {
+      "id": "mean_pool",
+      "category": "01_network",
+      "label": "Mean Pool",
+      "width_pt": 52,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 50,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Reduction over a specified axis.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/mean_pool.svg"
+    },
+    {
+      "id": "patch_encoder",
+      "category": "01_network",
+      "label": "Patch Encoder",
+      "width_pt": 70,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 68,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Encode patches, not necessarily adaptive.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/patch_encoder.svg"
+    },
+    {
+      "id": "ssm",
+      "category": "01_network",
+      "label": "SSM",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "State-space sequence block; do not imply Mamba-specific internals.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/ssm.svg"
+    },
+    {
+      "id": "offset_head",
+      "category": "01_network",
+      "label": "Offset Head",
+      "width_pt": 62,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "features",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "logits",
+          "x": 60,
+          "y": 12,
+          "direction": "out",
+          "kind": "control"
+        }
+      ],
+      "meaning": "Predict raw control logits, not physical displacement.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/offset_head.svg"
+    },
+    {
+      "id": "safety_box",
+      "category": "01_network",
+      "label": "Safety Box",
+      "width_pt": 56,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "geometry",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "geometry"
+        },
+        {
+          "name": "budget",
+          "x": 54,
+          "y": 12,
+          "direction": "out",
+          "kind": "control"
+        }
+      ],
+      "meaning": "Compute feasible budget from geometry; not a learned layer.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/safety_box.svg"
+    },
+    {
+      "id": "deformation",
+      "category": "01_network",
+      "label": "Deformation",
+      "width_pt": 62,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "reference",
+          "x": 2,
+          "y": 8,
+          "direction": "in",
+          "kind": "geometry"
+        },
+        {
+          "name": "offset",
+          "x": 2,
+          "y": 16,
+          "direction": "in",
+          "kind": "control"
+        },
+        {
+          "name": "geometry",
+          "x": 60,
+          "y": 12,
+          "direction": "out",
+          "kind": "geometry"
+        }
+      ],
+      "meaning": "Apply specified offsets to reference geometry.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/deformation.svg"
+    },
+    {
+      "id": "shared_weights",
+      "category": "01_network",
+      "label": "Shared Weights",
+      "width_pt": 74,
+      "height_pt": 24,
+      "ports": [],
+      "meaning": "Shared parameters annotation; no implied data flow.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/shared_weights.svg"
+    },
+    {
+      "id": "dropout",
+      "category": "01_network",
+      "label": "Dropout",
+      "width_pt": 50,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 48,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Training-time stochastic regularization.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/dropout.svg"
+    },
+    {
+      "id": "self_attention",
+      "category": "01_network",
+      "label": "Self-Attention",
+      "width_pt": 74,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 72,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Single source; expand Q/K/V only when necessary.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/self_attention.svg"
+    },
+    {
+      "id": "projection_down",
+      "category": "01_network",
+      "label": "Projection",
+      "width_pt": 62,
+      "height_pt": 26,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 13,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 60,
+          "y": 13,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Projection with contraction/expansion only when verified.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/projection_down.svg"
+    },
+    {
+      "id": "projection_up",
+      "category": "01_network",
+      "label": "Projection",
+      "width_pt": 62,
+      "height_pt": 26,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 13,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 60,
+          "y": 13,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Projection with contraction/expansion only when verified.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/projection_up.svg"
+    },
+    {
+      "id": "cross_attention",
+      "category": "01_network",
+      "label": "Cross-Attention",
+      "width_pt": 86,
+      "height_pt": 38,
+      "ports": [
+        {
+          "name": "Q",
+          "x": 2,
+          "y": 7,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "K",
+          "x": 2,
+          "y": 19,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "V",
+          "x": 2,
+          "y": 31,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 84,
+          "y": 19,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Three explicit inputs; output count follows Q, not K/V.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/cross_attention.svg"
+    },
+    {
+      "id": "repeated_layers",
+      "category": "01_network",
+      "label": "Repeated Layers",
+      "width_pt": 76,
+      "height_pt": 34,
+      "ports": [
+        {
+          "name": "in",
+          "x": 2,
+          "y": 19.5,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 58,
+          "y": 19.5,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Use only for true repetition; replace N with actual count.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/01_network/repeated_layers.svg"
+    },
+    {
+      "id": "single_token",
+      "category": "02_tensor",
+      "label": "Single Token",
+      "width_pt": 16,
+      "height_pt": 16,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 8,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 13,
+          "y": 8,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "One token glyph; its internal dimension is not shown.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/single_token.svg"
+    },
+    {
+      "id": "token_strip",
+      "category": "02_tensor",
+      "label": "Token Sequence",
+      "width_pt": 62,
+      "height_pt": 30,
+      "ports": [
+        {
+          "name": "in",
+          "x": 4,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 52,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Schematic token strip; glyph count is not model sequence length.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/token_strip.svg"
+    },
+    {
+      "id": "query_strip",
+      "category": "02_tensor",
+      "label": "Learned Queries",
+      "width_pt": 62,
+      "height_pt": 30,
+      "ports": [
+        {
+          "name": "in",
+          "x": 4,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 52,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Schematic token strip; glyph count is not model sequence length.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/query_strip.svg"
+    },
+    {
+      "id": "key_strip",
+      "category": "02_tensor",
+      "label": "Keys",
+      "width_pt": 62,
+      "height_pt": 30,
+      "ports": [
+        {
+          "name": "in",
+          "x": 4,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 52,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Schematic token strip; glyph count is not model sequence length.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/key_strip.svg"
+    },
+    {
+      "id": "value_strip",
+      "category": "02_tensor",
+      "label": "Values",
+      "width_pt": 62,
+      "height_pt": 30,
+      "ports": [
+        {
+          "name": "in",
+          "x": 4,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 52,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Schematic token strip; glyph count is not model sequence length.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/value_strip.svg"
+    },
+    {
+      "id": "feature_vector",
+      "category": "02_tensor",
+      "label": "Feature Vector",
+      "width_pt": 46,
+      "height_pt": 30,
+      "ports": [
+        {
+          "name": "in",
+          "x": 5,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 41,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact illustrative vector shape, not trained values.",
+      "example": "1 x 6",
+      "file": "assets/primitives/02_tensor/feature_vector.svg"
+    },
+    {
+      "id": "feature_matrix",
+      "category": "02_tensor",
+      "label": "Feature Matrix",
+      "width_pt": 46,
+      "height_pt": 44,
+      "ports": [
+        {
+          "name": "in",
+          "x": 5,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 41,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact illustrative matrix; one highlighted column.",
+      "example": "3 x 6",
+      "file": "assets/primitives/02_tensor/feature_matrix.svg"
+    },
+    {
+      "id": "channel_stack",
+      "category": "02_tensor",
+      "label": "Channel Stack",
+      "width_pt": 48,
+      "height_pt": 50,
+      "ports": [
+        {
+          "name": "in",
+          "x": 5,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 35,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Three planes shown by planar displacement; do not imply 3D spatial data.",
+      "example": "3 x 3 x 4",
+      "file": "assets/primitives/02_tensor/channel_stack.svg"
+    },
+    {
+      "id": "geometry_pair",
+      "category": "02_tensor",
+      "label": "Geometry Pair",
+      "width_pt": 58,
+      "height_pt": 32,
+      "ports": [
+        {
+          "name": "in",
+          "x": 13,
+          "y": 6,
+          "direction": "in",
+          "kind": "geometry"
+        },
+        {
+          "name": "out",
+          "x": 46,
+          "y": 6,
+          "direction": "out",
+          "kind": "geometry"
+        }
+      ],
+      "meaning": "Center and width pair, not actual boundary coordinates.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/geometry_pair.svg"
+    },
+    {
+      "id": "offset_pair",
+      "category": "02_tensor",
+      "label": "Offset Pair",
+      "width_pt": 58,
+      "height_pt": 32,
+      "ports": [
+        {
+          "name": "in",
+          "x": 13,
+          "y": 6,
+          "direction": "in",
+          "kind": "control"
+        },
+        {
+          "name": "out",
+          "x": 46,
+          "y": 6,
+          "direction": "out",
+          "kind": "control"
+        }
+      ],
+      "meaning": "Two offsets; units and normalized/actual state must be labeled in final figure.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/offset_pair.svg"
+    },
+    {
+      "id": "scalar",
+      "category": "02_tensor",
+      "label": "Scalar",
+      "width_pt": 24,
+      "height_pt": 26,
+      "ports": [
+        {
+          "name": "in",
+          "x": 7,
+          "y": 8,
+          "direction": "in",
+          "kind": "scalar"
+        },
+        {
+          "name": "out",
+          "x": 17,
+          "y": 8,
+          "direction": "out",
+          "kind": "scalar"
+        }
+      ],
+      "meaning": "One scalar, no value asserted.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/02_tensor/scalar.svg"
+    },
+    {
+      "id": "add",
+      "category": "03_operator",
+      "label": "Addition",
+      "width_pt": 24,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 12,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 21,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Addition; specify elementwise or other semantics.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/03_operator/add.svg"
+    },
+    {
+      "id": "subtract",
+      "category": "03_operator",
+      "label": "Subtraction",
+      "width_pt": 24,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 12,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 21,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Input a minus input b.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/03_operator/subtract.svg"
+    },
+    {
+      "id": "multiply",
+      "category": "03_operator",
+      "label": "Elementwise Product",
+      "width_pt": 24,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 12,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 21,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Elementwise product, not matrix multiplication.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/03_operator/multiply.svg"
+    },
+    {
+      "id": "matmul",
+      "category": "03_operator",
+      "label": "Matrix Product",
+      "width_pt": 24,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 12,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 21,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Matrix product; specify compatible dimensions.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/03_operator/matmul.svg"
+    },
+    {
+      "id": "concat",
+      "category": "03_operator",
+      "label": "Concatenation",
+      "width_pt": 24,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 12,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 21,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Concatenate along explicitly specified axis.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/03_operator/concat.svg"
+    },
+    {
+      "id": "divide",
+      "category": "03_operator",
+      "label": "Division",
+      "width_pt": 24,
+      "height_pt": 24,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 12,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 21,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Input a divided by input b.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/03_operator/divide.svg"
+    },
+    {
+      "id": "slice",
+      "category": "04_transform",
+      "label": "Slice",
+      "width_pt": 74,
+      "height_pt": 48,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 14.0,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 71,
+          "y": 14.0,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact toy shapes, Slice; adapt axes and values to source.",
+      "example": "3 x 4 -> 3 x 2",
+      "file": "assets/primitives/04_transform/slice.svg"
+    },
+    {
+      "id": "broadcast",
+      "category": "04_transform",
+      "label": "Broadcast",
+      "width_pt": 74,
+      "height_pt": 48,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 8.0,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 71,
+          "y": 14.0,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact toy shapes, Expand; adapt axes and values to source.",
+      "example": "1 x 3 -> 3 x 3",
+      "file": "assets/primitives/04_transform/broadcast.svg"
+    },
+    {
+      "id": "transpose",
+      "category": "04_transform",
+      "label": "Transpose",
+      "width_pt": 68,
+      "height_pt": 48,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 11.0,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 65,
+          "y": 14.0,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact toy shapes, Swap axes; adapt axes and values to source.",
+      "example": "2 x 3 -> 3 x 2",
+      "file": "assets/primitives/04_transform/transpose.svg"
+    },
+    {
+      "id": "mean_reduce",
+      "category": "04_transform",
+      "label": "Mean Reduction",
+      "width_pt": 86,
+      "height_pt": 48,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 14.0,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 83,
+          "y": 8.0,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact toy shapes, Mean; adapt axes and values to source.",
+      "example": "3 x 4 -> 1 x 4",
+      "file": "assets/primitives/04_transform/mean_reduce.svg"
+    },
+    {
+      "id": "reshape",
+      "category": "04_transform",
+      "label": "Reshape",
+      "width_pt": 92,
+      "height_pt": 42,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 11.0,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 89,
+          "y": 8.0,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Exact toy shapes, Reshape; adapt axes and values to source.",
+      "example": "2 x 3 -> 1 x 6",
+      "file": "assets/primitives/04_transform/reshape.svg"
+    },
+    {
+      "id": "concat_vectors",
+      "category": "04_transform",
+      "label": "Vector Concatenation",
+      "width_pt": 83,
+      "height_pt": 41,
+      "ports": [
+        {
+          "name": "a",
+          "x": 3,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b",
+          "x": 3,
+          "y": 19,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 80,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Two distinct vectors concatenate, not sum.",
+      "example": "1 x 3 plus 1 x 2 -> 1 x 5",
+      "file": "assets/primitives/04_transform/concat_vectors.svg"
+    },
+    {
+      "id": "time_series",
+      "category": "05_time_series",
+      "label": "Time Series",
+      "width_pt": 112,
+      "height_pt": 32,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 9,
+          "direction": "out",
+          "kind": "series_bundle"
+        }
+      ],
+      "meaning": "Synthetic illustrative signal glyph; output port denotes the series bundle, not a sample. Redraw from data for experiments.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/05_time_series/time_series.svg"
+    },
+    {
+      "id": "multichannel",
+      "category": "05_time_series",
+      "label": "Multichannel Series",
+      "width_pt": 112,
+      "height_pt": 68,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 27,
+          "direction": "out",
+          "kind": "series_bundle"
+        }
+      ],
+      "meaning": "Synthetic illustrative signal glyph; output port denotes the series bundle, not a sample. Redraw from data for experiments.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/05_time_series/multichannel.svg"
+    },
+    {
+      "id": "multiscale",
+      "category": "05_time_series",
+      "label": "Multiscale Series",
+      "width_pt": 112,
+      "height_pt": 68,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 27,
+          "direction": "out",
+          "kind": "series_bundle"
+        }
+      ],
+      "meaning": "Synthetic illustrative signal glyph; output port denotes the series bundle, not a sample. Redraw from data for experiments.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/05_time_series/multiscale.svg"
+    },
+    {
+      "id": "trend_residual",
+      "category": "05_time_series",
+      "label": "Trend and Residual",
+      "width_pt": 112,
+      "height_pt": 50,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 18,
+          "direction": "out",
+          "kind": "series_bundle"
+        }
+      ],
+      "meaning": "Synthetic illustrative signal glyph; output port denotes the series bundle, not a sample. Redraw from data for experiments.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/05_time_series/trend_residual.svg"
+    },
+    {
+      "id": "fixed_windows",
+      "category": "06_geometry",
+      "label": "Fixed Windows",
+      "width_pt": 112,
+      "height_pt": 66,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 52,
+          "direction": "out",
+          "kind": "geometry"
+        }
+      ],
+      "meaning": "Equal-length adjacent nonoverlapping illustrative intervals.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/fixed_windows.svg"
+    },
+    {
+      "id": "overlap_windows",
+      "category": "06_geometry",
+      "label": "Overlapping Windows",
+      "width_pt": 112,
+      "height_pt": 66,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 52,
+          "direction": "out",
+          "kind": "geometry"
+        }
+      ],
+      "meaning": "Overlapping ordered intervals on a shared axis.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/overlap_windows.svg"
+    },
+    {
+      "id": "adaptive_windows",
+      "category": "06_geometry",
+      "label": "Adaptive Windows",
+      "width_pt": 112,
+      "height_pt": 66,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 52,
+          "direction": "out",
+          "kind": "geometry"
+        }
+      ],
+      "meaning": "Nonuniform overlapping example, fixed count; not trained output.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/adaptive_windows.svg"
+    },
+    {
+      "id": "anchored_windows",
+      "category": "06_geometry",
+      "label": "Anchored Windows",
+      "width_pt": 112,
+      "height_pt": 66,
+      "ports": [
+        {
+          "name": "out",
+          "x": 108,
+          "y": 52,
+          "direction": "out",
+          "kind": "geometry"
+        }
+      ],
+      "meaning": "First left and last right endpoints locked; inner offsets only.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/anchored_windows.svg"
+    },
+    {
+      "id": "boundary_center",
+      "category": "06_geometry",
+      "label": "Boundary and Center",
+      "width_pt": 112,
+      "height_pt": 55,
+      "ports": [],
+      "meaning": "One interval, center is midpoint and width is endpoint difference.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/boundary_center.svg"
+    },
+    {
+      "id": "boundary_offset",
+      "category": "06_geometry",
+      "label": "Boundary Offset",
+      "width_pt": 112,
+      "height_pt": 52,
+      "ports": [],
+      "meaning": "Reference vs updated interval on same axis; arrows indicate inward example, not actual trained motion.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/boundary_offset.svg"
+    },
+    {
+      "id": "safety_interval",
+      "category": "06_geometry",
+      "label": "Safety Interval",
+      "width_pt": 112,
+      "height_pt": 50,
+      "ports": [],
+      "meaning": "Illustrative symmetric allowed range; point is actual selected offset, not model data.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/safety_interval.svg"
+    },
+    {
+      "id": "interpolation_samples",
+      "category": "06_geometry",
+      "label": "Interpolation Samples",
+      "width_pt": 112,
+      "height_pt": 42,
+      "ports": [],
+      "meaning": "Equal-spaced sampling locations in an interval; no interpolation values asserted.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/06_geometry/interpolation_samples.svg"
+    },
+    {
+      "id": "data_arrow",
+      "category": "07_connection",
+      "label": "Data Arrow",
+      "width_pt": 56,
+      "height_pt": 12,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 6,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 53,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Solid forward data flow.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/data_arrow.svg"
+    },
+    {
+      "id": "control_arrow",
+      "category": "07_connection",
+      "label": "Control Arrow",
+      "width_pt": 56,
+      "height_pt": 12,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 6,
+          "direction": "in",
+          "kind": "control"
+        },
+        {
+          "name": "out",
+          "x": 53,
+          "y": 6,
+          "direction": "out",
+          "kind": "control"
+        }
+      ],
+      "meaning": "Dashed control line only when legend defines it.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/control_arrow.svg"
+    },
+    {
+      "id": "elbow_arrow",
+      "category": "07_connection",
+      "label": "Elbow Arrow",
+      "width_pt": 56,
+      "height_pt": 32,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 27,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 53,
+          "y": 6,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Orthogonal routing around objects.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/elbow_arrow.svg"
+    },
+    {
+      "id": "split",
+      "category": "07_connection",
+      "label": "Signal Split",
+      "width_pt": 56,
+      "height_pt": 34,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 17,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out_top",
+          "x": 53,
+          "y": 7,
+          "direction": "out",
+          "kind": "tensor"
+        },
+        {
+          "name": "out_bottom",
+          "x": 53,
+          "y": 27,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "One signal duplicated; not two different inputs.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/split.svg"
+    },
+    {
+      "id": "residual",
+      "category": "07_connection",
+      "label": "Residual Route",
+      "width_pt": 72,
+      "height_pt": 35,
+      "ports": [
+        {
+          "name": "in",
+          "x": 3,
+          "y": 30,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "out",
+          "x": 69,
+          "y": 30,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Bypass path; connect to explicit add or actual residual operation.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/residual.svg"
+    },
+    {
+      "id": "crossing",
+      "category": "07_connection",
+      "label": "Unconnected Crossing",
+      "width_pt": 44,
+      "height_pt": 38,
+      "ports": [
+        {
+          "name": "a_in",
+          "x": 3,
+          "y": 19,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "a_out",
+          "x": 41,
+          "y": 19,
+          "direction": "out",
+          "kind": "tensor"
+        },
+        {
+          "name": "b_in",
+          "x": 22,
+          "y": 3,
+          "direction": "in",
+          "kind": "tensor"
+        },
+        {
+          "name": "b_out",
+          "x": 22,
+          "y": 35,
+          "direction": "out",
+          "kind": "tensor"
+        }
+      ],
+      "meaning": "Bridge denotes crossing without connection; prefer avoiding crossings.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/crossing.svg"
+    },
+    {
+      "id": "region",
+      "category": "07_connection",
+      "label": "Function Region",
+      "width_pt": 86,
+      "height_pt": 42,
+      "ports": [],
+      "meaning": "Functional grouping only, not a computation or a data port.",
+      "example": "schematic; adapt to verified model",
+      "file": "assets/primitives/07_connection/region.svg"
+    }
+  ]
+}
