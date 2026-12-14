@@ -1,0 +1,219 @@
+[
+  {
+    "id": 1,
+    "module": 1,
+    "title": "Multivariate History",
+    "source": "PatchTST Fig. 1(a); TimeMixer Fig. 1",
+    "transfer": "Independent waveform rows, consistent channel axis",
+    "scientific_contract": "Input [B,96,C]; post-RevIN if enabled; shown curves illustrative.",
+    "file": "01_multivariate_history.svg",
+    "math_source": [
+      "\\mathsf{\\mathbf{X}}\\ [B,96,C]"
+    ]
+  },
+  {
+    "id": 2,
+    "module": 1,
+    "title": "Overlapping Patch Extraction",
+    "source": "HDMixer Fig. 3; PatchTST Fig. 1",
+    "transfer": "Aligned point samples and rectangular windows; exact stride",
+    "scientific_contract": "First three patches have 4 samples, stride 1; partial excerpt; no padding.",
+    "file": "02_overlapping_patch_extraction.svg",
+    "math_source": []
+  },
+  {
+    "id": 3,
+    "module": 1,
+    "title": "Shared Patch MLP",
+    "source": "Mamba Fig. 3; PatchTST Fig. 1",
+    "transfer": "Trapezoid only for dimension change; activation as circle; shared weights",
+    "scientific_contract": "Linear 4 to 32, GELU, Linear 32 to 32, weights shared over all patches and channels.",
+    "file": "03_shared_patch_mlp.svg",
+    "math_source": [
+      "4",
+      "4\\to32",
+      "32\\to32",
+      "32"
+    ]
+  },
+  {
+    "id": 4,
+    "module": 1,
+    "title": "Base Token Sequence",
+    "source": "CVPR-Figure Attention Tokens; PatchTST Fig. 1",
+    "transfer": "Token strips arranged by channel and time; persistent blue provenance",
+    "scientific_contract": "Base tokens Z [B,93,C,32]; each cell denotes one 32-D token; not 32 raw points.",
+    "file": "04_base_token_sequence.svg",
+    "math_source": [
+      "\\mathsf{\\mathbf{Z}}\\ [B,93,C,32]"
+    ]
+  },
+  {
+    "id": 5,
+    "module": 1,
+    "title": "Base Center Grid",
+    "source": "HDMixer Fig. 3; original coordinate glyph",
+    "transfer": "Point centers and a separate count-only dependency, not feature values",
+    "scientific_contract": "Coordinates c_i=i+1.5, i=0,...,92, from fixed P/stride and N0=93.",
+    "file": "05_base_center_grid.svg",
+    "math_source": [
+      "c_i=i+1.5,\\quad i=0,\\ldots,92"
+    ]
+  },
+  {
+    "id": 6,
+    "module": 2,
+    "title": "Cross-Channel Statistics",
+    "source": "HDMixer Fig. 2; original tensor reduction",
+    "transfer": "Explicit axis-oriented reduction and concatenated mean/std vectors",
+    "scientific_contract": "At each base patch, reduce over C; mean/std both D=32, concatenate to 64.",
+    "file": "06_cross_channel_statistics.svg",
+    "math_source": [
+      "C",
+      "32+32",
+      "[B,93,C,32]\\;\\to\\;[B,93,64]"
+    ]
+  },
+  {
+    "id": 7,
+    "module": 2,
+    "title": "Position-Conditioned Features",
+    "source": "CVPR-Figure Pipeline 4-stage",
+    "transfer": "Parallel feature and position paths meet at a visible addition",
+    "scientific_contract": "Summary Linear 64 to 32; relative centers Linear 1 to 32; broadcast position across batch.",
+    "file": "07_position_conditioned_features.svg",
+    "math_source": [
+      "64\\to32",
+      "1\\to32",
+      "\\mathbf{F}\\ [B,93,32]"
+    ]
+  },
+  {
+    "id": 8,
+    "module": 2,
+    "title": "Learned Queries and Cross-Attention",
+    "source": "CVPR-Figure Attention Tokens; FigGenie AI",
+    "transfer": "Colored source tokens flank a narrow attention region; outputs follow queries",
+    "scientific_contract": "Learned Q [32,32] expands to [B,32,32]; F supplies K and V [B,93,32]; four heads; output [B,32,32].",
+    "file": "08_learned_queries_and_cross_attention.svg",
+    "math_source": [
+      "[32,32]",
+      "Q:[B,32,32]\\quad K,V:[B,93,32]"
+    ]
+  },
+  {
+    "id": 9,
+    "module": 2,
+    "title": "Two Geometry Scores",
+    "source": "CVPR-Figure Module Detail; Mamba Fig. 3",
+    "transfer": "Projection to paired output strips; avoid generic long text blocks",
+    "scientific_contract": "Linear 32 to 2; slope and overlap logits for each of 32 queries; zero initialized head.",
+    "file": "09_two_geometry_scores.svg",
+    "math_source": [
+      "32\\to2",
+      "[B,32,2]\\;\\;\\mathrm{(logits)}"
+    ]
+  },
+  {
+    "id": 10,
+    "module": 2,
+    "title": "Right-Boundary Advancement",
+    "source": "HDMixer Fig. 3; original FATG geometry",
+    "transfer": "Same-coordinate windows and measured right-boundary step",
+    "scientific_contract": "Three actual synthetic windows from 32; d^R is distance between consecutive right edges, not width.",
+    "file": "10_right_boundary_advancement.svg",
+    "math_source": [
+      "d_k^R",
+      "r_{k-1}",
+      "r_k"
+    ]
+  },
+  {
+    "id": 11,
+    "module": 2,
+    "title": "Left Step and Width Recurrence",
+    "source": "HDMixer Fig. 3; original FATG geometry",
+    "transfer": "Aligned window bars; bracket for width and separate left-step measure",
+    "scientific_contract": "Left advance beta times previous width; new width = previous width - left advance + right advance.",
+    "file": "11_left_step_and_width_recurrence.svg",
+    "math_source": [
+      "d_k^L",
+      "W_k",
+      "W_k=(1-\\beta_k)W_{k-1}+d_k^R"
+    ]
+  },
+  {
+    "id": 12,
+    "module": 3,
+    "title": "Temporal Context per Channel",
+    "source": "HDMixer Fig. 2; original tensor reduction",
+    "transfer": "Long token rows collapse along time while channel identity remains",
+    "scientific_contract": "Temporal mean over N0=93, preserves C and D=32; not channel mean or local context.",
+    "file": "12_temporal_context_per_channel.svg",
+    "math_source": [
+      "[B,93,C,32]\\to[B,C,32]"
+    ]
+  },
+  {
+    "id": 13,
+    "module": 3,
+    "title": "Geometry-Conditioned Concatenation",
+    "source": "HDMixer Fig. 2; CVPR-Figure Pipeline",
+    "transfer": "Parallel tensor strips converge along feature axis; show replicated positions",
+    "scientific_contract": "Broadcast context across K=32 and normalized center/width across C; concat 32+2=34.",
+    "file": "13_geometry_conditioned_concatenation.svg",
+    "math_source": [
+      "[B,C,32,34]\\quad (32+2)"
+    ]
+  },
+  {
+    "id": 14,
+    "module": 3,
+    "title": "Shared Offset Head",
+    "source": "Mamba Fig. 3; CVPR-Figure Module Detail",
+    "transfer": "Compact projection blocks and circular activation; two signed outputs",
+    "scientific_contract": "Shared Linear 34 to 32, GELU, Linear 32 to 2, Tanh; not actual offsets until scaled by caps.",
+    "file": "14_shared_offset_head.svg",
+    "math_source": [
+      "34\\to32",
+      "32\\to2",
+      "(u_l,u_r)\\in[-1,1]^2"
+    ]
+  },
+  {
+    "id": 15,
+    "module": 3,
+    "title": "Certified Offset Box",
+    "source": "HDMixer Fig. 3; original FATG safety-box glyph",
+    "transfer": "True Cartesian allowed displacement domain with actual point and zero center",
+    "scientific_contract": "Local certified example: per-window left/right cap from source-replicated FP64 test; not checkpoint output.",
+    "file": "15_certified_offset_box.svg",
+    "math_source": [
+      "x",
+      "y",
+      "|x|\\leq b_l,\\quad |y|\\leq b_r"
+    ]
+  },
+  {
+    "id": 16,
+    "module": 3,
+    "title": "Scale Offsets and Update",
+    "source": "CVPR-Figure Module Detail; Mamba Fig. 3",
+    "transfer": "Circle operators with explicit cap input and visible reference bypass",
+    "scientific_contract": "Broadcast caps across C; multiply Tanh outputs by cap; add to reference boundaries; recompute all six fields.",
+    "file": "16_scale_offsets_and_update.svg",
+    "math_source": [
+      "l^{\\prime}=l+x,\\quad r^{\\prime}=r+y"
+    ]
+  },
+  {
+    "id": 17,
+    "module": 3,
+    "title": "Channel-Wise Geometry",
+    "source": "HDMixer Fig. 3; original FATG before/after",
+    "transfer": "Reference and two channel rows on one time axis; no magnified fake changes",
+    "scientific_contract": "All 32 windows plotted with identical scale; fixed first-left and last-right; synthetic data, not a checkpoint.",
+    "file": "17_channel_wise_geometry.svg",
+    "math_source": []
+  }
+]
