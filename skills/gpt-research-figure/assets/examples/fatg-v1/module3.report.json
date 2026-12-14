@@ -1,0 +1,24 @@
+{
+  "status": "PASS_WITH_WARNINGS",
+  "errors": [],
+  "warnings": [
+    "Font fallback: Times New Roman -> Tinos"
+  ],
+  "checks": {
+    "nodes": 10,
+    "edges": 11,
+    "text_labels": 36,
+    "width_pt": 496.0,
+    "height_pt": 240.0
+  },
+  "fonts": {
+    "Times New Roman": "Tinos",
+    "Times New Roman Bold": "Tinos"
+  },
+  "manual_review_required": [
+    "verify actual model equations, dimensions, branch semantics and references",
+    "inspect rendered output at target print width",
+    "inspect crossings, arrowheads and precise font glyph coverage",
+    "confirm scientific figures are not confused with schematic examples"
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "title": "Module 1   Dense Base-Patch Encoding",
+  "width_pt": 496,
+  "height_pt": 174,
+  "nodes": [
+    {
+      "id": "series",
+      "label": "Input",
+      "x": 12,
+      "y": 36,
+      "w": 86,
+      "h": 64,
+      "role": "input",
+      "ports": [
+        {
+          "name": "out",
+          "x": 86,
+          "y": 24,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "out": [
+          "B",
+          96,
+          "C"
+        ]
+      },
+      "glyph": "series"
+    },
+    {
+      "id": "unfold",
+      "label": "Unfold",
+      "x": 116,
+      "y": 36,
+      "w": 90,
+      "h": 64,
+      "role": "input",
+      "ports": [
+        {
+          "name": "in",
+          "x": 0,
+          "y": 24,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "out",
+          "x": 90,
+          "y": 24,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          "B",
+          96,
+          "C"
+        ],
+        "out": [
+          "B",
+          93,
+          "C",
+          4
+        ]
+      },
+      "glyph": "unfold"
+    },
+    {
+      "id": "encode",
+      "label": "Shared MLP",
+      "x": 225,
+      "y": 42,
+      "w": 82,
+      "h": 36,
+      "role": "feature",
+      "ports": [
+        {
+          "name": "in",
+          "x": 0,
+          "y": 18,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "out",
+          "x": 82,
+          "y": 18,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          "B",
+          93,
+          "C",
+          4
+        ],
+        "out": [
+          "B",
+          93,
+          "C",
+          32
+        ]
+      },
+      "glyph": "encode"
+    },
+    {
+      "id": "tokens",
+      "label": "Base Tokens",
+      "x": 326,
+      "y": 36,
+      "w": 108,
+      "h": 64,
+      "role": "feature",
+      "ports": [
+        {
+          "name": "in",
+          "x": 0,
+          "y": 24,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "count",
+          "x": 54,
+          "y": 64,
+          "direction": "out",
+          "kind": "scalar",
+          "side": "bottom"
+        },
+        {
+          "name": "out",
+          "x": 108,
+          "y": 24,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          "B",
+          93,
+          "C",
+          32
+        ],
+        "count": [],
+        "out": [
+          "B",
+          93,
+          "C",
+          32
+        ]
+      },
+      "glyph": "tokens"
+    },
+    {
+      "id": "centers",
+      "label": "Base Centers",
+      "x": 326,
+      "y": 114,
+      "w": 108,
+      "h": 34,
+      "role": "geometry",
+      "ports": [
+        {
+          "name": "count",
+          "x": 54,
+          "y": 0,
+          "direction": "in",
+          "kind": "scalar",
+          "side": "top"
+        },
+        {
+          "name": "out",
+          "x": 108,
+          "y": 17,
+          "direction": "out",
+          "kind": "geometry",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "count": [],
+        "out": [
+          93
+        ]
+      },
+      "glyph": "centers"
+    }
+  ],
+  "edges": [
+    {
+      "src": "series.out",
+      "dst": "unfold.in"
+    },
+    {
+      "src": "unfold.out",
+      "dst": "encode.in"
+    },
+    {
+      "src": "encode.out",
+      "dst": "tokens.in"
+    },
+    {
+      "src": "tokens.count",
+      "dst": "centers.count"
+    }
+  ],
+  "external_inputs": []
+}

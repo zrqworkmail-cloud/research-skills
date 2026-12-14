@@ -1,0 +1,420 @@
+{
+  "title": "Module 2   Shared Adaptive Window Geometry",
+  "width_pt": 496,
+  "height_pt": 210,
+  "nodes": [
+    {
+      "id": "z",
+      "label": "Base Tokens",
+      "x": 12,
+      "y": 56,
+      "w": 65,
+      "h": 38,
+      "role": "input",
+      "ports": [
+        {
+          "name": "out",
+          "x": 65,
+          "y": 17,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "out": [
+          "B",
+          93,
+          "C",
+          32
+        ]
+      },
+      "glyph": "zsmall"
+    },
+    {
+      "id": "centers",
+      "label": "Base Centers",
+      "x": 12,
+      "y": 124,
+      "w": 65,
+      "h": 34,
+      "role": "geometry",
+      "ports": [
+        {
+          "name": "out",
+          "x": 65,
+          "y": 9,
+          "direction": "out",
+          "kind": "geometry",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "out": [
+          93
+        ]
+      },
+      "glyph": "tau_small"
+    },
+    {
+      "id": "stats",
+      "label": "Mean / Std",
+      "x": 95,
+      "y": 54,
+      "w": 72,
+      "h": 38,
+      "role": "feature",
+      "ports": [
+        {
+          "name": "in",
+          "x": 0,
+          "y": 19,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "out",
+          "x": 72,
+          "y": 19,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          "B",
+          93,
+          "C",
+          32
+        ],
+        "out": [
+          "B",
+          93,
+          32
+        ]
+      },
+      "glyph": "stats"
+    },
+    {
+      "id": "position",
+      "label": "Position",
+      "x": 95,
+      "y": 124,
+      "w": 72,
+      "h": 24,
+      "role": "geometry",
+      "ports": [
+        {
+          "name": "in",
+          "x": 0,
+          "y": 12,
+          "direction": "in",
+          "kind": "geometry",
+          "side": "left"
+        },
+        {
+          "name": "out",
+          "x": 72,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          93
+        ],
+        "out": [
+          93,
+          32
+        ]
+      },
+      "glyph": "position"
+    },
+    {
+      "id": "sum",
+      "label": "Add",
+      "x": 185,
+      "y": 63,
+      "w": 20,
+      "h": 20,
+      "role": "feature",
+      "ports": [
+        {
+          "name": "content",
+          "x": 0,
+          "y": 10,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "pos",
+          "x": 10,
+          "y": 20,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "bottom"
+        },
+        {
+          "name": "out",
+          "x": 20,
+          "y": 10,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "content": [
+          "B",
+          93,
+          32
+        ],
+        "pos": [
+          93,
+          32
+        ],
+        "out": [
+          "B",
+          93,
+          32
+        ]
+      },
+      "glyph": "sum"
+    },
+    {
+      "id": "query",
+      "label": "Learned Queries",
+      "x": 157,
+      "y": 25,
+      "w": 72,
+      "h": 24,
+      "role": "geometry",
+      "ports": [
+        {
+          "name": "out",
+          "x": 72,
+          "y": 3,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "out": [
+          "B",
+          32,
+          32
+        ]
+      },
+      "glyph": "queries"
+    },
+    {
+      "id": "attn",
+      "primitive": "cross_attention",
+      "x": 238,
+      "y": 61,
+      "shapes": {
+        "Q": [
+          "B",
+          32,
+          32
+        ],
+        "K": [
+          "B",
+          93,
+          32
+        ],
+        "V": [
+          "B",
+          93,
+          32
+        ],
+        "out": [
+          "B",
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "id": "head",
+      "label": "Score Head",
+      "x": 340,
+      "y": 68,
+      "w": 46,
+      "h": 24,
+      "role": "innovation",
+      "ports": [
+        {
+          "name": "in",
+          "x": 0,
+          "y": 12,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "out",
+          "x": 46,
+          "y": 12,
+          "direction": "out",
+          "kind": "tensor",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          "B",
+          32,
+          32
+        ],
+        "out": [
+          "B",
+          32,
+          2
+        ]
+      },
+      "glyph": "head2"
+    },
+    {
+      "id": "recur",
+      "label": "Recurrence",
+      "x": 405,
+      "y": 53,
+      "w": 79,
+      "h": 54,
+      "role": "innovation",
+      "ports": [
+        {
+          "name": "scores",
+          "x": 0,
+          "y": 27,
+          "direction": "in",
+          "kind": "tensor",
+          "side": "left"
+        },
+        {
+          "name": "anchor",
+          "x": 0,
+          "y": 47,
+          "direction": "in",
+          "kind": "geometry",
+          "side": "left"
+        },
+        {
+          "name": "out",
+          "x": 39.5,
+          "y": 54,
+          "direction": "out",
+          "kind": "geometry",
+          "side": "bottom"
+        }
+      ],
+      "shapes": {
+        "scores": [
+          "B",
+          32,
+          2
+        ],
+        "anchor": [
+          93
+        ],
+        "out": [
+          "B",
+          32
+        ]
+      },
+      "glyph": "recur"
+    },
+    {
+      "id": "geometry",
+      "label": "Shared Windows",
+      "x": 405,
+      "y": 130,
+      "w": 79,
+      "h": 54,
+      "role": "innovation",
+      "ports": [
+        {
+          "name": "in",
+          "x": 39.5,
+          "y": 0,
+          "direction": "in",
+          "kind": "geometry",
+          "side": "top"
+        },
+        {
+          "name": "out",
+          "x": 79,
+          "y": 21,
+          "direction": "out",
+          "kind": "geometry",
+          "side": "right"
+        }
+      ],
+      "shapes": {
+        "in": [
+          "B",
+          32
+        ],
+        "out": [
+          "B",
+          32
+        ]
+      },
+      "glyph": "geometry"
+    }
+  ],
+  "edges": [
+    {
+      "src": "z.out",
+      "dst": "stats.in"
+    },
+    {
+      "src": "stats.out",
+      "dst": "sum.content"
+    },
+    {
+      "src": "centers.out",
+      "dst": "position.in"
+    },
+    {
+      "src": "position.out",
+      "dst": "sum.pos"
+    },
+    {
+      "src": "query.out",
+      "dst": "attn.Q"
+    },
+    {
+      "src": "sum.out",
+      "dst": "attn.K"
+    },
+    {
+      "src": "sum.out",
+      "dst": "attn.V"
+    },
+    {
+      "src": "attn.out",
+      "dst": "head.in"
+    },
+    {
+      "src": "head.out",
+      "dst": "recur.scores"
+    },
+    {
+      "src": "centers.out",
+      "dst": "recur.anchor"
+    },
+    {
+      "src": "recur.out",
+      "dst": "geometry.in"
+    }
+  ],
+  "external_inputs": []
+}
