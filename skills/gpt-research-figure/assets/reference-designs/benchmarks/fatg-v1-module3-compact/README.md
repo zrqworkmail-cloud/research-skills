@@ -18,4 +18,4 @@
 
 ## 迁移入口
 
-[构图规范](../../../references/layout-patterns.md) · [图元语法](../../../references/visual-grammar.md) · [质量审查](../../../references/quality-review.md) · [参考映射](../../../references/reference-design-library.md)
+[构图规范](../../../../references/layout-patterns.md) · [图元语法](../../../../references/visual-grammar.md) · [质量审查](../../../../references/quality-review.md) · [参考映射](../../../../references/reference-design-library.md)
