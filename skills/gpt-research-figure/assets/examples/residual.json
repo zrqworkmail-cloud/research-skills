@@ -1,0 +1,11 @@
+{
+  "title": "Residual block",
+  "nodes": [
+    {"id":"input","primitive":"token_strip","shapes":{"out":["B","N","D"]}},
+    {"id":"map","primitive":"mlp","shapes":{"in":["B","N","D"],"out":["B","N","D"]}},
+    {"id":"sum","primitive":"add","shapes":{"a":["B","N","D"],"b":["B","N","D"],"out":["B","N","D"]}},
+    {"id":"output","label":"Output","role":"feature","ports":[{"name":"in","x":0,"y":12,"direction":"in","kind":"tensor","side":"left"}],"shapes":{"in":["B","N","D"]}}
+  ],
+  "external_inputs":["input.in"],
+  "edges":[{"src":"input.out","dst":"map.in"},{"src":"map.out","dst":"sum.a"},{"src":"input.out","dst":"sum.b"},{"src":"sum.out","dst":"output.in"}]
+}

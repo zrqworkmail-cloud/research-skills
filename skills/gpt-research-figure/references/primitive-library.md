@@ -20,4 +20,4 @@
 
 在 Skill 根目录运行 `python scripts/build_primitives.py`，只依赖 Python 标准库和本地 style-tokens.json。生成单独 SVG 与 index.json。端口范围、SVG XML 解析和 ID 唯一性在生成时校验；每张图最终仍须渲染检查文字、箭头、缩印、科学正确性。SVG 的英文首选 Times New Roman，可兼容 Tinos、Liberation Serif；缺失字体应披露，不分发字体文件。中文仍按原规范使用思源黑体，复杂数学公式采用专业引擎。
 
-独立图元已与十套 V2 架构模板配合使用；参见 `references/template-library.md` 和 `assets/templates/index.json`。通用自动布局及综合审查工具仍未建成。
+独立图元已与十套 V2 架构模板配合使用；参见 `references/template-library.md` 和 `assets/templates/index.json`。已提供声明式 DAG 组装与配对 SVG/manifest 审查工具，见 `references/automation.md`；不保证任意拓扑的全局最优布局或完整科学验证。

@@ -29,7 +29,7 @@ description: GPT / ChatGPT 专用科研绘图工作流。用于设计、生成�
 - [布局模板规范](references/layout-patterns.md)：按网络拓扑选择排版。
 - [质量审查](references/quality-review.md)：最终渲染及交付硬闸门。
 
-V2 图元库已提供 67 个独立 SVG 与端口索引。绘制架构、模块及机制图时优先检索 [图元库使用规范](references/primitive-library.md) 和 [图元索引](assets/primitives/index.json)，按需加载组件并根据已核实的科学内容修改；需要重建时运行 `python scripts/build_primitives.py`。V2 已提供十套可编辑论文架构模板：根据真实拓扑读取 [模板库使用规范](references/template-library.md) 与 [模板索引](assets/templates/index.json)，按需加载 SVG 并调整真实结构、维度、端口与最终栏宽；可运行 `python scripts/build_templates.py` 重建示例。固定模板生成器不等于通用自动布局或综合自动审查。架构图使用 V2 默认颜色、尺寸；教学及实验数据图仍遵循原对应规范。用户指定风格和既有数学语义优先，所有例外记录原因。独立包通过 [参考图库入口](references/reference-gallery.md) 访问共享图库。
+V2 图元库已提供 67 个独立 SVG 与端口索引。绘制架构、模块及机制图时优先检索 [图元库使用规范](references/primitive-library.md) 和 [图元索引](assets/primitives/index.json)，按需加载组件并根据已核实的科学内容修改；需要重建时运行 `python scripts/build_primitives.py`。V2 已提供十套可编辑论文架构模板：根据真实拓扑读取 [模板库使用规范](references/template-library.md) 与 [模板索引](assets/templates/index.json)，按需加载 SVG 并调整真实结构、维度、端口与最终栏宽；可运行 `python scripts/build_templates.py` 重建示例。V2 提供声明式网络自动组装、配对清单审查和 PNG 渲染工具；使用前读取 [自动组装与审查规范](references/automation.md)。对已核验的网络图，运行 `python scripts/compose_figure.py <spec.json> <out.svg>`，再运行 `python scripts/validate_figure.py <out.svg> --report <report.json>` 和 `python scripts/render_figure.py <out.svg> <preview.png>`；保留 SVG 与同名 manifest。程序支持 DAG 分层对齐和正交避障、端口与已声明形状检查、字号/颜色/文字碰撞审查。人工核验科学语义、公式和最终渲染不可省略；复杂图仍需手工编排。架构图使用 V2 默认颜色、尺寸；教学及实验数据图仍遵循原对应规范。用户指定风格和既有数学语义优先，所有例外记录原因。独立包通过 [参考图库入口](references/reference-gallery.md) 访问共享图库。
 
 ## 视觉参考图库
 
@@ -233,7 +233,7 @@ GPT ImageGen 输出的是栅格图像，不等于可编辑 SVG。需要精确标
 5. 根据图类型选择 SVG、Python 数据绘图或 GPT ImageGen。
 6. 先完成清晰的黑白版式草图；优先按真实拓扑选择 V2 架构模板，再从图元索引选择实际需要的组件，按真实张量形状、语义和端口重新参数化并连接；按参考图库中选定的视觉规则进行风格化，再完善颜色、字号、箭头和图注。
 7. 渲染预览并按 100% 与论文最终缩印尺寸检查文字、上下标、连线、边界和裁切；核验核心贡献可见、旁路完整、示意不误导。
-8. 按 `references/quality-review.md` 根据检查结果迭代，不能只凭代码生成成功就认定图已通过审查。
+8. 对自动组装图运行 `scripts/validate_figure.py`，修复全部错误并复核警告；按 `references/quality-review.md` 和实际渲染结果迭代，不能只凭程序检查成功认定科学正确或视觉合格。
 9. 交付可编辑源文件及预览图，并说明哪些部分是示意、哪些来自源码或实测。
 
 ## 8. 交付要求

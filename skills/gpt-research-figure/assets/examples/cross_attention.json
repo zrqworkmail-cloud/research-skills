@@ -1,0 +1,12 @@
+{
+  "title":"Cross-Attention",
+  "nodes":[
+    {"id":"queries","primitive":"query_strip","shapes":{"out":["B","Nq","D"]}},
+    {"id":"keys","primitive":"key_strip","shapes":{"out":["B","Nk","D"]}},
+    {"id":"values","primitive":"value_strip","shapes":{"out":["B","Nk","D"]}},
+    {"id":"attn","primitive":"cross_attention","shapes":{"Q":["B","Nq","D"],"K":["B","Nk","D"],"V":["B","Nk","D"],"out":["B","Nq","D"]}},
+    {"id":"output","label":"Output","ports":[{"name":"in","x":0,"y":12,"direction":"in","kind":"tensor","side":"left"}],"shapes":{"in":["B","Nq","D"]}}
+  ],
+  "external_inputs":["queries.in","keys.in","values.in"],
+  "edges":[{"src":"queries.out","dst":"attn.Q"},{"src":"keys.out","dst":"attn.K"},{"src":"values.out","dst":"attn.V"},{"src":"attn.out","dst":"output.in"}]
+}
