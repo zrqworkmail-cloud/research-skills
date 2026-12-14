@@ -1,0 +1,3070 @@
+{
+  "version": "2.0",
+  "units": "pt",
+  "style": "assets/style-tokens.json",
+  "templates": [
+    {
+      "id": "01_pipeline",
+      "title": "Pipeline",
+      "usage": "Overview: token input, projection, sequence backbone and prediction head.",
+      "note": "Illustrative topology; token strips are schematic.",
+      "file": "assets/templates/01_pipeline.svg",
+      "width_pt": 426,
+      "height_pt": 90,
+      "nodes": {
+        "input": {
+          "x": 10,
+          "y": 40,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "label_override": "Input"
+        },
+        "embed": {
+          "x": 86,
+          "y": 34,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "linear"
+        },
+        "core": {
+          "x": 172,
+          "y": 34,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "ssm"
+        },
+        "head": {
+          "x": 258,
+          "y": 34,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "mlp"
+        },
+        "output": {
+          "x": 350,
+          "y": 40,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "role_override": "feature",
+          "label_override": "Output"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              62,
+              46
+            ],
+            [
+              88,
+              46
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "input.out",
+          "dst": "embed.in"
+        },
+        {
+          "points": [
+            [
+              134,
+              46
+            ],
+            [
+              174,
+              46
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "embed.out",
+          "dst": "core.in"
+        },
+        {
+          "points": [
+            [
+              220,
+              46
+            ],
+            [
+              260,
+              46
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "core.out",
+          "dst": "head.in"
+        },
+        {
+          "points": [
+            [
+              306,
+              46
+            ],
+            [
+              354,
+              46
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "head.out",
+          "dst": "output.in"
+        }
+      ],
+      "regions": [
+        {
+          "x": 159,
+          "y": 22,
+          "width_pt": 76,
+          "height_pt": 46,
+          "title": "Backbone",
+          "role": "innovation"
+        }
+      ],
+      "annotations": [
+        {
+          "x": 197.0,
+          "y": 33,
+          "text": "Backbone",
+          "size_pt": 9,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 111,
+          "y": 29,
+          "text": "Projection",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 283,
+          "y": 29,
+          "text": "Prediction head",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "02_dual_branch",
+      "title": "Dual-Branch Fusion",
+      "usage": "Two independent features are transformed, aligned and concatenated.",
+      "note": "Illustrative; align batch, sequence and other non-concatenated axes.",
+      "file": "assets/templates/02_dual_branch.svg",
+      "width_pt": 430,
+      "height_pt": 136,
+      "nodes": {
+        "content": {
+          "x": 10,
+          "y": 28,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "label_override": "Content"
+        },
+        "content_map": {
+          "x": 96,
+          "y": 22,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "mlp"
+        },
+        "geometry": {
+          "x": 10,
+          "y": 86,
+          "width_pt": 58,
+          "height_pt": 32,
+          "ports": [
+            {
+              "name": "in",
+              "x": 13,
+              "y": 6,
+              "direction": "in",
+              "kind": "geometry"
+            },
+            {
+              "name": "out",
+              "x": 46,
+              "y": 6,
+              "direction": "out",
+              "kind": "geometry"
+            }
+          ],
+          "primitive": "geometry_pair"
+        },
+        "geometry_map": {
+          "x": 96,
+          "y": 80,
+          "width_pt": 70,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 0,
+              "y": 12.0,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "out",
+              "x": 70,
+              "y": 12.0,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Normalize",
+          "role": "geometry"
+        },
+        "join": {
+          "x": 224,
+          "y": 80,
+          "width_pt": 24,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "a",
+              "x": 3,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "b",
+              "x": 12,
+              "y": 3,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 21,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "concat"
+        },
+        "mix": {
+          "x": 278,
+          "y": 80,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "linear"
+        },
+        "output": {
+          "x": 356,
+          "y": 86,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "role_override": "feature",
+          "label_override": "Fused"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              62,
+              34
+            ],
+            [
+              98,
+              34
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "content.out",
+          "dst": "content_map.in"
+        },
+        {
+          "points": [
+            [
+              144,
+              34
+            ],
+            [
+              236,
+              34
+            ],
+            [
+              236,
+              83
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "content_map.out",
+          "dst": "join.b"
+        },
+        {
+          "points": [
+            [
+              56,
+              92
+            ],
+            [
+              96,
+              92.0
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "geometry.out",
+          "dst": "geometry_map.in"
+        },
+        {
+          "points": [
+            [
+              166,
+              92.0
+            ],
+            [
+              227,
+              92
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "geometry_map.out",
+          "dst": "join.a"
+        },
+        {
+          "points": [
+            [
+              245,
+              92
+            ],
+            [
+              280,
+              92
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "join.out",
+          "dst": "mix.in"
+        },
+        {
+          "points": [
+            [
+              326,
+              92
+            ],
+            [
+              360,
+              92
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "mix.out",
+          "dst": "output.in"
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 178,
+          "y": 28,
+          "text": "Content",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 195,
+          "y": 87,
+          "text": "Geometry",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 236,
+          "y": 111,
+          "text": "Concat",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "03_residual",
+      "title": "Residual Connection",
+      "usage": "Residual addition of transformed and original compatible tensors.",
+      "note": "Illustrative; residual addition requires compatible tensor shapes.",
+      "file": "assets/templates/03_residual.svg",
+      "width_pt": 330,
+      "height_pt": 100,
+      "nodes": {
+        "input": {
+          "x": 10,
+          "y": 52,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "label_override": "Input"
+        },
+        "transform": {
+          "x": 104,
+          "y": 46,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "mlp"
+        },
+        "add": {
+          "x": 198,
+          "y": 46,
+          "width_pt": 24,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "a",
+              "x": 3,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "b",
+              "x": 12,
+              "y": 3,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 21,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "add"
+        },
+        "output": {
+          "x": 256,
+          "y": 52,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "role_override": "feature",
+          "label_override": "Output"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              62,
+              58
+            ],
+            [
+              106,
+              58
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "input.out",
+          "dst": "transform.in"
+        },
+        {
+          "points": [
+            [
+              152,
+              58
+            ],
+            [
+              201,
+              58
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "transform.out",
+          "dst": "add.a"
+        },
+        {
+          "points": [
+            [
+              219,
+              58
+            ],
+            [
+              260,
+              58
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "add.out",
+          "dst": "output.in"
+        },
+        {
+          "points": [
+            [
+              80,
+              58
+            ],
+            [
+              80,
+              26
+            ],
+            [
+              210,
+              26
+            ],
+            [
+              210,
+              49
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "branch_from": "input.out",
+          "dst": "add.b"
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 145,
+          "y": 23,
+          "text": "Skip",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "04_cross_attention",
+      "title": "Cross-Attention",
+      "usage": "Separate Q/K/V sources with query-aligned output.",
+      "note": "Illustrative; output sequence length follows Q, not K or V.",
+      "file": "assets/templates/04_cross_attention.svg",
+      "width_pt": 304,
+      "height_pt": 149,
+      "nodes": {
+        "query": {
+          "x": 10,
+          "y": 24,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "query_strip"
+        },
+        "key": {
+          "x": 10,
+          "y": 62,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "key_strip"
+        },
+        "value": {
+          "x": 10,
+          "y": 100,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "value_strip"
+        },
+        "attn": {
+          "x": 118,
+          "y": 49,
+          "width_pt": 86,
+          "height_pt": 38,
+          "ports": [
+            {
+              "name": "Q",
+              "x": 2,
+              "y": 7,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "K",
+              "x": 2,
+              "y": 19,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "V",
+              "x": 2,
+              "y": 31,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 84,
+              "y": 19,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "cross_attention"
+        },
+        "output": {
+          "x": 234,
+          "y": 62,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "role_override": "feature",
+          "label_override": "Output"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              62,
+              30
+            ],
+            [
+              96,
+              30
+            ],
+            [
+              96,
+              56
+            ],
+            [
+              120,
+              56
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "query.out",
+          "dst": "attn.Q"
+        },
+        {
+          "points": [
+            [
+              62,
+              68
+            ],
+            [
+              120,
+              68
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "key.out",
+          "dst": "attn.K"
+        },
+        {
+          "points": [
+            [
+              62,
+              106
+            ],
+            [
+              96,
+              106
+            ],
+            [
+              96,
+              80
+            ],
+            [
+              120,
+              80
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "value.out",
+          "dst": "attn.V"
+        },
+        {
+          "points": [
+            [
+              202,
+              68
+            ],
+            [
+              238,
+              68
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "attn.out",
+          "dst": "output.in"
+        }
+      ],
+      "regions": [],
+      "annotations": []
+    },
+    {
+      "id": "05_state_scan",
+      "title": "Recurrent State Scan",
+      "usage": "Three illustrative state updates with shared parameters and one input/output at each step.",
+      "note": "Schematic unrolling; the state length and sequence length are not specified.",
+      "file": "assets/templates/05_state_scan.svg",
+      "width_pt": 390,
+      "height_pt": 136,
+      "nodes": {
+        "cell1": {
+          "x": 42,
+          "y": 55,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "state_in",
+              "x": 0,
+              "y": 12,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "state_out",
+              "x": 50,
+              "y": 12,
+              "direction": "out",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "input",
+              "x": 25,
+              "y": 0,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "output",
+              "x": 25,
+              "y": 24,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "SSM",
+          "role": "feature"
+        },
+        "x1": {
+          "x": 45,
+          "y": 25,
+          "width_pt": 44,
+          "height_pt": 17,
+          "ports": [
+            {
+              "name": "out",
+              "x": 22,
+              "y": 17,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Input",
+          "role": "input"
+        },
+        "y1": {
+          "x": 45,
+          "y": 94,
+          "width_pt": 44,
+          "height_pt": 17,
+          "ports": [
+            {
+              "name": "in",
+              "x": 22,
+              "y": 0,
+              "direction": "in",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Output",
+          "role": "feature"
+        },
+        "cell2": {
+          "x": 166,
+          "y": 55,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "state_in",
+              "x": 0,
+              "y": 12,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "state_out",
+              "x": 50,
+              "y": 12,
+              "direction": "out",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "input",
+              "x": 25,
+              "y": 0,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "output",
+              "x": 25,
+              "y": 24,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "SSM",
+          "role": "feature"
+        },
+        "x2": {
+          "x": 169,
+          "y": 25,
+          "width_pt": 44,
+          "height_pt": 17,
+          "ports": [
+            {
+              "name": "out",
+              "x": 22,
+              "y": 17,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Input",
+          "role": "input"
+        },
+        "y2": {
+          "x": 169,
+          "y": 94,
+          "width_pt": 44,
+          "height_pt": 17,
+          "ports": [
+            {
+              "name": "in",
+              "x": 22,
+              "y": 0,
+              "direction": "in",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Output",
+          "role": "feature"
+        },
+        "cell3": {
+          "x": 290,
+          "y": 55,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "state_in",
+              "x": 0,
+              "y": 12,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "state_out",
+              "x": 50,
+              "y": 12,
+              "direction": "out",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "input",
+              "x": 25,
+              "y": 0,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "output",
+              "x": 25,
+              "y": 24,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "SSM",
+          "role": "feature"
+        },
+        "x3": {
+          "x": 293,
+          "y": 25,
+          "width_pt": 44,
+          "height_pt": 17,
+          "ports": [
+            {
+              "name": "out",
+              "x": 22,
+              "y": 17,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Input",
+          "role": "input"
+        },
+        "y3": {
+          "x": 293,
+          "y": 94,
+          "width_pt": 44,
+          "height_pt": 17,
+          "ports": [
+            {
+              "name": "in",
+              "x": 22,
+              "y": 0,
+              "direction": "in",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Output",
+          "role": "feature"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              67,
+              42
+            ],
+            [
+              67,
+              55
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "x1.out",
+          "dst": "cell1.input"
+        },
+        {
+          "points": [
+            [
+              67,
+              79
+            ],
+            [
+              67,
+              94
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "cell1.output",
+          "dst": "y1.in"
+        },
+        {
+          "points": [
+            [
+              191,
+              42
+            ],
+            [
+              191,
+              55
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "x2.out",
+          "dst": "cell2.input"
+        },
+        {
+          "points": [
+            [
+              191,
+              79
+            ],
+            [
+              191,
+              94
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "cell2.output",
+          "dst": "y2.in"
+        },
+        {
+          "points": [
+            [
+              315,
+              42
+            ],
+            [
+              315,
+              55
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "x3.out",
+          "dst": "cell3.input"
+        },
+        {
+          "points": [
+            [
+              315,
+              79
+            ],
+            [
+              315,
+              94
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "cell3.output",
+          "dst": "y3.in"
+        },
+        {
+          "points": [
+            [
+              8,
+              67
+            ],
+            [
+              42,
+              67
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true
+        },
+        {
+          "points": [
+            [
+              92,
+              67
+            ],
+            [
+              166,
+              67
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "cell1.state_out",
+          "dst": "cell2.state_in"
+        },
+        {
+          "points": [
+            [
+              216,
+              67
+            ],
+            [
+              290,
+              67
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "cell2.state_out",
+          "dst": "cell3.state_in"
+        },
+        {
+          "points": [
+            [
+              340,
+              67
+            ],
+            [
+              382,
+              67
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 22,
+          "y": 60,
+          "text": "Initial",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 129,
+          "y": 61,
+          "text": "State",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 253,
+          "y": 61,
+          "text": "State",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 360,
+          "y": 60,
+          "text": "State",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 195,
+          "y": 121,
+          "text": "Shared cell parameters",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "06_gated_ssm",
+      "title": "Gated SSM",
+      "usage": "A Mamba-style illustrative sequence branch and an independent gate with explicit elementwise product.",
+      "note": "Illustrative; exact Mamba version, projections and residuals must be verified.",
+      "file": "assets/templates/06_gated_ssm.svg",
+      "width_pt": 468,
+      "height_pt": 126,
+      "nodes": {
+        "input": {
+          "x": 8,
+          "y": 79,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "label_override": "Input"
+        },
+        "p1": {
+          "x": 100,
+          "y": 31,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "linear"
+        },
+        "conv": {
+          "x": 160,
+          "y": 31,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "conv1d"
+        },
+        "act": {
+          "x": 220,
+          "y": 31,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "silu"
+        },
+        "ssm": {
+          "x": 280,
+          "y": 31,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "ssm"
+        },
+        "p2": {
+          "x": 100,
+          "y": 73,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "linear"
+        },
+        "gate": {
+          "x": 170,
+          "y": 73,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "silu"
+        },
+        "mul": {
+          "x": 352,
+          "y": 73,
+          "width_pt": 24,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "a",
+              "x": 3,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "b",
+              "x": 12,
+              "y": 3,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 21,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "multiply"
+        },
+        "output": {
+          "x": 400,
+          "y": 73,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "linear"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              60,
+              85
+            ],
+            [
+              102,
+              85
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "input.out",
+          "dst": "p2.in"
+        },
+        {
+          "points": [
+            [
+              80,
+              85
+            ],
+            [
+              80,
+              43
+            ],
+            [
+              102,
+              43
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "branch_from": "input.out",
+          "dst": "p1.in"
+        },
+        {
+          "points": [
+            [
+              148,
+              43
+            ],
+            [
+              162,
+              43
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "p1.out",
+          "dst": "conv.in"
+        },
+        {
+          "points": [
+            [
+              208,
+              43
+            ],
+            [
+              222,
+              43
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "conv.out",
+          "dst": "act.in"
+        },
+        {
+          "points": [
+            [
+              268,
+              43
+            ],
+            [
+              282,
+              43
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "act.out",
+          "dst": "ssm.in"
+        },
+        {
+          "points": [
+            [
+              148,
+              85
+            ],
+            [
+              172,
+              85
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "p2.out",
+          "dst": "gate.in"
+        },
+        {
+          "points": [
+            [
+              218,
+              85
+            ],
+            [
+              355,
+              85
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "gate.out",
+          "dst": "mul.a"
+        },
+        {
+          "points": [
+            [
+              373,
+              85
+            ],
+            [
+              402,
+              85
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "mul.out",
+          "dst": "output.in"
+        },
+        {
+          "points": [
+            [
+              328,
+              43
+            ],
+            [
+              364,
+              43
+            ],
+            [
+              364,
+              76
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "ssm.out",
+          "dst": "mul.b"
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 230,
+          "y": 27,
+          "text": "Sequence branch",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 245,
+          "y": 81,
+          "text": "Gate",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "07_multiscale",
+      "title": "Multi-Scale Fusion",
+      "usage": "Three input scales, each with an independent encoder and sequence block, then a fusion operator.",
+      "note": "Illustrative; resampling/alignment and the real fusion operation must be specified.",
+      "file": "assets/templates/07_multiscale.svg",
+      "width_pt": 474,
+      "height_pt": 165,
+      "nodes": {
+        "scales": {
+          "x": 10,
+          "y": 50,
+          "width_pt": 112,
+          "height_pt": 68,
+          "ports": [
+            {
+              "name": "out",
+              "x": 108,
+              "y": 27,
+              "direction": "out",
+              "kind": "series_bundle"
+            }
+          ],
+          "primitive": "multiscale"
+        },
+        "patch0": {
+          "x": 154,
+          "y": 26,
+          "width_pt": 70,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 68,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "patch_encoder"
+        },
+        "ssm0": {
+          "x": 246,
+          "y": 26,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "ssm"
+        },
+        "patch1": {
+          "x": 154,
+          "y": 65,
+          "width_pt": 70,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 68,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "patch_encoder"
+        },
+        "ssm1": {
+          "x": 246,
+          "y": 65,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "ssm"
+        },
+        "patch2": {
+          "x": 154,
+          "y": 104,
+          "width_pt": 70,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 68,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "patch_encoder"
+        },
+        "ssm2": {
+          "x": 246,
+          "y": 104,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "ssm"
+        },
+        "fusion": {
+          "x": 340,
+          "y": 52,
+          "width_pt": 56,
+          "height_pt": 50,
+          "ports": [
+            {
+              "name": "fine",
+              "x": 0,
+              "y": 10,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "medium",
+              "x": 0,
+              "y": 25,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "coarse",
+              "x": 0,
+              "y": 40,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "out",
+              "x": 56,
+              "y": 25,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Fusion",
+          "role": "innovation"
+        },
+        "output": {
+          "x": 414,
+          "y": 65,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 0,
+              "y": 12.0,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "out",
+              "x": 50,
+              "y": 12.0,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Output",
+          "role": "feature"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              222,
+              38
+            ],
+            [
+              248,
+              38
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "patch0.out",
+          "dst": "ssm0.in"
+        },
+        {
+          "points": [
+            [
+              222,
+              77
+            ],
+            [
+              248,
+              77
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "patch1.out",
+          "dst": "ssm1.in"
+        },
+        {
+          "points": [
+            [
+              222,
+              116
+            ],
+            [
+              248,
+              116
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "patch2.out",
+          "dst": "ssm2.in"
+        },
+        {
+          "points": [
+            [
+              118,
+              77
+            ],
+            [
+              136,
+              77
+            ],
+            [
+              136,
+              38
+            ],
+            [
+              156,
+              38
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "scales.out",
+          "dst": "patch0.in",
+          "selection": "fine"
+        },
+        {
+          "points": [
+            [
+              136,
+              77
+            ],
+            [
+              156,
+              77
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "branch_from": "scales.out",
+          "dst": "patch1.in",
+          "selection": "medium"
+        },
+        {
+          "points": [
+            [
+              136,
+              77
+            ],
+            [
+              136,
+              116
+            ],
+            [
+              156,
+              116
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "branch_from": "scales.out",
+          "dst": "patch2.in",
+          "selection": "coarse"
+        },
+        {
+          "points": [
+            [
+              294,
+              38
+            ],
+            [
+              320,
+              38
+            ],
+            [
+              320,
+              62
+            ],
+            [
+              340,
+              62
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "ssm0.out",
+          "dst": "fusion.fine"
+        },
+        {
+          "points": [
+            [
+              294,
+              77
+            ],
+            [
+              340,
+              77
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "ssm1.out",
+          "dst": "fusion.medium"
+        },
+        {
+          "points": [
+            [
+              294,
+              116
+            ],
+            [
+              320,
+              116
+            ],
+            [
+              320,
+              92
+            ],
+            [
+              340,
+              92
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "ssm2.out",
+          "dst": "fusion.coarse"
+        },
+        {
+          "points": [
+            [
+              396,
+              77
+            ],
+            [
+              414,
+              77.0
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "fusion.out",
+          "dst": "output.in"
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 190,
+          "y": 23,
+          "text": "Fine",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 190,
+          "y": 62,
+          "text": "Medium",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 190,
+          "y": 101,
+          "text": "Coarse",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 136,
+          "y": 23,
+          "text": "Select scales",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "08_overview_inset",
+      "title": "Overview and Inset",
+      "usage": "Compact overview with a clearly marked partial detail of one component.",
+      "note": "Illustrative; dashed leaders mark the inset, not data flow.",
+      "file": "assets/templates/08_overview_inset.svg",
+      "width_pt": 450,
+      "height_pt": 204,
+      "nodes": {
+        "input": {
+          "x": 12,
+          "y": 44,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "label_override": "Input"
+        },
+        "adaptive": {
+          "x": 105,
+          "y": 38,
+          "width_pt": 96,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 0,
+              "y": 12.0,
+              "direction": "in",
+              "kind": "context-dependent"
+            },
+            {
+              "name": "out",
+              "x": 96,
+              "y": 12.0,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Adaptive Patching",
+          "role": "innovation"
+        },
+        "backbone": {
+          "x": 246,
+          "y": 38,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "ssm"
+        },
+        "head": {
+          "x": 338,
+          "y": 38,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "mlp"
+        },
+        "features": {
+          "x": 84,
+          "y": 130,
+          "width_pt": 62,
+          "height_pt": 30,
+          "ports": [
+            {
+              "name": "in",
+              "x": 4,
+              "y": 6,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 52,
+              "y": 6,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "token_strip",
+          "label_override": "Features"
+        },
+        "offset": {
+          "x": 162,
+          "y": 124,
+          "width_pt": 62,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "features",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "logits",
+              "x": 60,
+              "y": 12,
+              "direction": "out",
+              "kind": "control"
+            }
+          ],
+          "primitive": "offset_head"
+        },
+        "tanh": {
+          "x": 242,
+          "y": 124,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "tanh"
+        },
+        "controls": {
+          "x": 310,
+          "y": 130,
+          "width_pt": 58,
+          "height_pt": 32,
+          "ports": [
+            {
+              "name": "in",
+              "x": 13,
+              "y": 6,
+              "direction": "in",
+              "kind": "control"
+            },
+            {
+              "name": "out",
+              "x": 46,
+              "y": 6,
+              "direction": "out",
+              "kind": "control"
+            }
+          ],
+          "primitive": "offset_pair"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              64,
+              50
+            ],
+            [
+              105,
+              50.0
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "input.out",
+          "dst": "adaptive.in"
+        },
+        {
+          "points": [
+            [
+              201,
+              50.0
+            ],
+            [
+              248,
+              50
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "adaptive.out",
+          "dst": "backbone.in"
+        },
+        {
+          "points": [
+            [
+              294,
+              50
+            ],
+            [
+              340,
+              50
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "backbone.out",
+          "dst": "head.in"
+        },
+        {
+          "points": [
+            [
+              105,
+              62
+            ],
+            [
+              72,
+              91
+            ]
+          ],
+          "auxiliary": true,
+          "arrowhead": false
+        },
+        {
+          "points": [
+            [
+              201,
+              62
+            ],
+            [
+              378,
+              91
+            ]
+          ],
+          "auxiliary": true,
+          "arrowhead": false
+        },
+        {
+          "points": [
+            [
+              136,
+              136
+            ],
+            [
+              164,
+              136
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "features.out",
+          "dst": "offset.features"
+        },
+        {
+          "points": [
+            [
+              222,
+              136
+            ],
+            [
+              244,
+              136
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "offset.logits",
+          "dst": "tanh.in"
+        },
+        {
+          "points": [
+            [
+              290,
+              136
+            ],
+            [
+              323,
+              136
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "tanh.out",
+          "dst": "controls.in"
+        }
+      ],
+      "regions": [
+        {
+          "x": 72,
+          "y": 91,
+          "width_pt": 306,
+          "height_pt": 94,
+          "title": "Offset Prediction (Partial Detail)",
+          "role": "innovation"
+        }
+      ],
+      "annotations": [
+        {
+          "x": 225.0,
+          "y": 102,
+          "text": "Offset Prediction (Partial Detail)",
+          "size_pt": 9,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 338,
+          "y": 174,
+          "text": "Normalized",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "09_before_after",
+      "title": "Adaptive Windows: Before / After",
+      "usage": "Compare reference and updated overlapping windows on identical schematic time axes.",
+      "note": "Same illustrative time scale and count; these are not trained boundaries.",
+      "file": "assets/templates/09_before_after.svg",
+      "width_pt": 304,
+      "height_pt": 117,
+      "nodes": {
+        "reference": {
+          "x": 16,
+          "y": 32,
+          "width_pt": 112,
+          "height_pt": 66,
+          "ports": [
+            {
+              "name": "out",
+              "x": 108,
+              "y": 52,
+              "direction": "out",
+              "kind": "geometry"
+            }
+          ],
+          "primitive": "overlap_windows"
+        },
+        "adaptive": {
+          "x": 176,
+          "y": 32,
+          "width_pt": 112,
+          "height_pt": 66,
+          "ports": [
+            {
+              "name": "out",
+              "x": 108,
+              "y": 52,
+              "direction": "out",
+              "kind": "geometry"
+            }
+          ],
+          "primitive": "adaptive_windows"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              132,
+              56
+            ],
+            [
+              168,
+              56
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 72,
+          "y": 26,
+          "text": "Reference",
+          "size_pt": 8,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 232,
+          "y": 26,
+          "text": "Adaptive",
+          "size_pt": 8,
+          "bold": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "id": "10_bounded_deformation",
+      "title": "Bounded Boundary Deformation",
+      "usage": "Generic bounded signed offsets multiplied by a geometric budget, then applied to the unchanged reference.",
+      "note": "Schematic; dashed arrow = budget; anchor/config inputs to budget are omitted here.",
+      "file": "assets/templates/10_bounded_deformation.svg",
+      "width_pt": 478,
+      "height_pt": 167,
+      "nodes": {
+        "reference": {
+          "x": 16,
+          "y": 30,
+          "width_pt": 70,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "out",
+              "x": 70,
+              "y": 12,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Reference",
+          "role": "reference"
+        },
+        "features": {
+          "x": 10,
+          "y": 105,
+          "width_pt": 72,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "out",
+              "x": 72,
+              "y": 12,
+              "direction": "out",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Fused Features",
+          "role": "input"
+        },
+        "budget": {
+          "x": 142,
+          "y": 50,
+          "width_pt": 56,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "geometry",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "geometry"
+            },
+            {
+              "name": "budget",
+              "x": 54,
+              "y": 12,
+              "direction": "out",
+              "kind": "control"
+            }
+          ],
+          "primitive": "safety_box"
+        },
+        "offset": {
+          "x": 98,
+          "y": 105,
+          "width_pt": 62,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "features",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "logits",
+              "x": 60,
+              "y": 12,
+              "direction": "out",
+              "kind": "control"
+            }
+          ],
+          "primitive": "offset_head"
+        },
+        "tanh": {
+          "x": 180,
+          "y": 105,
+          "width_pt": 50,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 2,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 48,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "tanh"
+        },
+        "mul": {
+          "x": 276,
+          "y": 105,
+          "width_pt": 24,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "a",
+              "x": 3,
+              "y": 12,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "b",
+              "x": 12,
+              "y": 3,
+              "direction": "in",
+              "kind": "tensor"
+            },
+            {
+              "name": "out",
+              "x": 21,
+              "y": 12,
+              "direction": "out",
+              "kind": "tensor"
+            }
+          ],
+          "primitive": "multiply"
+        },
+        "deform": {
+          "x": 360,
+          "y": 105,
+          "width_pt": 62,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "reference",
+              "x": 2,
+              "y": 8,
+              "direction": "in",
+              "kind": "geometry"
+            },
+            {
+              "name": "offset",
+              "x": 2,
+              "y": 16,
+              "direction": "in",
+              "kind": "control"
+            },
+            {
+              "name": "geometry",
+              "x": 60,
+              "y": 12,
+              "direction": "out",
+              "kind": "geometry"
+            }
+          ],
+          "primitive": "deformation"
+        },
+        "output": {
+          "x": 436,
+          "y": 105,
+          "width_pt": 36,
+          "height_pt": 24,
+          "ports": [
+            {
+              "name": "in",
+              "x": 0,
+              "y": 12,
+              "direction": "in",
+              "kind": "context-dependent"
+            }
+          ],
+          "label": "Output",
+          "role": "feature"
+        }
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              86,
+              42
+            ],
+            [
+              104,
+              42
+            ],
+            [
+              104,
+              62
+            ],
+            [
+              144,
+              62
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "reference.out",
+          "dst": "budget.geometry"
+        },
+        {
+          "points": [
+            [
+              104,
+              42
+            ],
+            [
+              338,
+              42
+            ],
+            [
+              338,
+              113
+            ],
+            [
+              362,
+              113
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "branch_from": "reference.out",
+          "dst": "deform.reference"
+        },
+        {
+          "points": [
+            [
+              82,
+              117
+            ],
+            [
+              100,
+              117
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "features.out",
+          "dst": "offset.features"
+        },
+        {
+          "points": [
+            [
+              158,
+              117
+            ],
+            [
+              182,
+              117
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "offset.logits",
+          "dst": "tanh.in"
+        },
+        {
+          "points": [
+            [
+              228,
+              117
+            ],
+            [
+              279,
+              117
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "tanh.out",
+          "dst": "mul.a"
+        },
+        {
+          "points": [
+            [
+              196,
+              62
+            ],
+            [
+              288,
+              62
+            ],
+            [
+              288,
+              108
+            ]
+          ],
+          "auxiliary": true,
+          "arrowhead": true,
+          "src": "budget.budget",
+          "dst": "mul.b"
+        },
+        {
+          "points": [
+            [
+              297,
+              117
+            ],
+            [
+              322,
+              117
+            ],
+            [
+              322,
+              121
+            ],
+            [
+              362,
+              121
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "mul.out",
+          "dst": "deform.offset"
+        },
+        {
+          "points": [
+            [
+              420,
+              117
+            ],
+            [
+              436,
+              117
+            ]
+          ],
+          "auxiliary": false,
+          "arrowhead": true,
+          "src": "deform.geometry",
+          "dst": "output.in"
+        }
+      ],
+      "regions": [],
+      "annotations": [
+        {
+          "x": 218,
+          "y": 37,
+          "text": "Unmodified reference",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 241,
+          "y": 57,
+          "text": "Budget",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 254,
+          "y": 112,
+          "text": "Signed",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "x": 288,
+          "y": 137,
+          "text": "Actual offsets",
+          "size_pt": 7,
+          "bold": false,
+          "anchor": "middle"
+        }
+      ]
+    }
+  ]
+}
