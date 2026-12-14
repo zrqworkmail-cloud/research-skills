@@ -1,0 +1,147 @@
+[
+  {
+    "id": "m0",
+    "tex": "\\mathbf{Z}:[B,93,C,32]",
+    "size": 7
+  },
+  {
+    "id": "m1",
+    "tex": "1",
+    "size": 6.5
+  },
+  {
+    "id": "m2",
+    "tex": "2",
+    "size": 6.5
+  },
+  {
+    "id": "m3",
+    "tex": "C",
+    "size": 6.5
+  },
+  {
+    "id": "m4",
+    "tex": "\\mathrm{Mean}_{N_0}",
+    "size": 7
+  },
+  {
+    "id": "m5",
+    "tex": "[B,C,32]",
+    "size": 7
+  },
+  {
+    "id": "m6",
+    "tex": "[B,C,K,32]",
+    "size": 7
+  },
+  {
+    "id": "m7",
+    "tex": "6\\ \\mathrm{fields}\\ [B,K]",
+    "size": 7
+  },
+  {
+    "id": "m8",
+    "tex": "[93]",
+    "size": 7
+  },
+  {
+    "id": "m9",
+    "tex": "[B,C,K,2]",
+    "size": 7
+  },
+  {
+    "id": "m10",
+    "tex": "32+2",
+    "size": 7
+  },
+  {
+    "id": "m11",
+    "tex": "[B,C,K,34]",
+    "size": 7
+  },
+  {
+    "id": "m12",
+    "tex": "34\\to32",
+    "size": 7
+  },
+  {
+    "id": "m13",
+    "tex": "32\\to2",
+    "size": 7
+  },
+  {
+    "id": "m14",
+    "tex": "(u_l,u_r)",
+    "size": 7
+  },
+  {
+    "id": "m15",
+    "tex": "x",
+    "size": 7
+  },
+  {
+    "id": "m16",
+    "tex": "y",
+    "size": 7
+  },
+  {
+    "id": "m17",
+    "tex": "b_r",
+    "size": 6.5
+  },
+  {
+    "id": "m18",
+    "tex": "-b_r",
+    "size": 6.5
+  },
+  {
+    "id": "m19",
+    "tex": "-b_l",
+    "size": 6.5
+  },
+  {
+    "id": "m20",
+    "tex": "b_l",
+    "size": 6.5
+  },
+  {
+    "id": "m21",
+    "tex": "b_l,b_r:[B,K]\\ \\mathrm{each}",
+    "size": 7
+  },
+  {
+    "id": "m22",
+    "tex": "(x,y)",
+    "size": 7
+  },
+  {
+    "id": "m23",
+    "tex": "\\ell^\\prime=\\ell+x",
+    "size": 8
+  },
+  {
+    "id": "m24",
+    "tex": "r^\\prime=r+y",
+    "size": 8
+  },
+  {
+    "id": "m25",
+    "tex": "[B,C,K]\\ \\mathrm{each}",
+    "size": 7.5
+  },
+  {
+    "id": "m26",
+    "tex": "K=32\\ \\mathrm{(fixed)}",
+    "size": 7
+  },
+  {
+    "id": "m27",
+    "tex": "\\ell_k",
+    "size": 7
+  },
+  {
+    "id": "m28",
+    "tex": "r_k",
+    "size": 7
+  }
+]

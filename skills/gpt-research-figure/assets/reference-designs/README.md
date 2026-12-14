@@ -71,6 +71,12 @@
 | [16 缩放偏移与更新](studies/fatg-v1/16_scale_offsets_and_update.svg) | T01, P02 | 圆形乘加与参考几何旁路 | cap 广播乘 Tanh；更新六个几何字段 |
 | [17 逐通道几何](studies/fatg-v1/17_channel_wise_geometry.svg) | P04 | 参考与变形同轴并列；自主几何 | K=32 固定；首左末右锁定；合成数值 |
 
+## B01 用户认可的阶段性构图基准
+
+![模块三紧凑版](benchmarks/fatg-v1-module3-compact/module3_compact.svg)
+
+[FATG-Mamba v1 模块三紧凑版](benchmarks/fatg-v1-module3-compact/README.md) · [数学源码](benchmarks/fatg-v1-module3-compact/math_source.json) · [审查报告](benchmarks/fatg-v1-module3-compact/audit.json)。原 SVG 逐字节保留并重跑原生成器与审查；从第二种构图发展为当前认可版，适用于同系列视觉一致性及其他模型的构图迁移。合成样例与字体替代不作为真实数据或默认规则。
+
 ## 使用边界
 
 先选择适合当前拓扑的原图并实际浏览；再为关键图元填写参考 ID、具体借鉴的形状/组织/连接方式、禁止迁移的算法以及科学证据。未成功浏览时记录原因，按已核实描述降级，不称风格已验证。独立样板是提案，不是自动组装端口库或论文终稿。组合图前重新确认字号、端口、张量轴、留白及实际缩印；移除研究样板的编号和长来源页脚，不能照搬样板的示意量。外部参考新收录须核验版权；用户认可的共享原图另走共享图库规则。

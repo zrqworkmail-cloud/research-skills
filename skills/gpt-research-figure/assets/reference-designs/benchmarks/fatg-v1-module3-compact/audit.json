@@ -1,0 +1,47 @@
+{
+  "tests": {
+    "K=32": true,
+    "base first-left and last-right anchor": true,
+    "right-step worst case": true,
+    "left-step worst case": true,
+    "overlap worst case": true,
+    "stored right-step worst case": true,
+    "stored left-step worst case": true,
+    "window width worst case": true,
+    "endpoint coverage worst case": true,
+    "box point inside": true,
+    "channel offsets within caps": true,
+    "fixed anchors in displayed channels": true,
+    "font minimum": true,
+    "three-lane windows do not overlap in same lane": true
+  },
+  "synthetic_example": {
+    "window": 10,
+    "channel": 1,
+    "left_cap": 0.16562309223509394,
+    "right_cap": 0.0720772952487391,
+    "x": 0.1358109356327759,
+    "y": -0.059824155056453776,
+    "certification_factor": 0.5
+  },
+  "figsize_mm": [
+    174.97777777777776,
+    83.96111111111111
+  ],
+  "font": {
+    "requested": "Times New Roman",
+    "rendered": "Tinos",
+    "math": "STIX MathText (vector paths with TeX source)"
+  },
+  "ordinary_labels": 45,
+  "math_labels": 29,
+  "arrow_count": 19,
+  "scientific_source": "FATG-Mamba/fatg_mamba/bntd.py BNTDGeometry.forward and certified_budget, source checked through AgentHub in preceding refinement",
+  "scope": "Manual compact SVG, independent numeric checks; not the generic manifest validator.",
+  "inkscape_bbox": {
+    "labels_detected": 74,
+    "labels_expected": 74,
+    "overlap_pairs": [],
+    "outside_canvas": []
+  }
+}

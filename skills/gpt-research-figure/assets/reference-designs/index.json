@@ -347,5 +347,38 @@
       "status": "design-proposal; not final publication approval"
     }
   ],
-  "archive_note": "Exact 17 independent SVG studies and generator from FATG_reference_component_studies.zip; examples are design-review specimens, not port-certified production primitives. Archived source footers preserve prior study wording; source verification status in this registry supersedes any older claim."
+  "archive_note": "Exact 17 independent SVG studies and generator from FATG_reference_component_studies.zip; examples are design-review specimens, not port-certified production primitives. Archived source footers preserve prior study wording; source verification status in this registry supersedes any older claim.",
+  "benchmarks": [
+    {
+      "id": "B01",
+      "name": "FATG-Mamba v1 Module 3 compact",
+      "status": "user-accepted-stage-baseline; not peer-reviewed publication approval",
+      "date": "2026-12-14",
+      "file": "benchmarks/fatg-v1-module3-compact/module3_compact.svg",
+      "readme": "benchmarks/fatg-v1-module3-compact/README.md",
+      "audit": "benchmarks/fatg-v1-module3-compact/audit.json",
+      "math_source": "benchmarks/fatg-v1-module3-compact/math_source.json",
+      "svg_blob": "9271cb80f99e65f2cb0138f7396cfb31a8cb08da",
+      "dimensions_pt": [
+        496,
+        238
+      ],
+      "source_studies": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "source_design_ids": [
+        "T01",
+        "T03",
+        "P02",
+        "P04"
+      ],
+      "transfer": "Compact semantic grouping, aggregate tensor ports, integrate true constraint visualization, one output overview and local inset, preserve readable type",
+      "limitations": "Synthetic geometry; Tinos/STIX fallback; independent manual checks not generic manifest validator; do not reuse scientific topology."
+    }
+  ]
 }
