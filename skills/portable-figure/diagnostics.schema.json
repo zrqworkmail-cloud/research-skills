@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "enum": [
+        "portable-diagnostics/1"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "synthetic",
+            "owner",
+            "published"
+          ]
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "kind",
+        "citation",
+        "rights"
+      ],
+      "additionalProperties": false
+    },
+    "epochs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9999
+      },
+      "minItems": 2,
+      "maxItems": 40
+    },
+    "losses": {
+      "type": "object",
+      "properties": {
+        "train": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": -1000000000000.0,
+                "exclusiveMaximum": 1000000000000.0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 40
+        },
+        "validation": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": -1000000000000.0,
+                "exclusiveMaximum": 1000000000000.0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 40
+        }
+      },
+      "required": [
+        "train",
+        "validation"
+      ],
+      "additionalProperties": false
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "enum": [
+            "MSE"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "min"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "run": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+        }
+      },
+      "required": [
+        "metric",
+        "direction",
+        "id",
+        "unit",
+        "run"
+      ],
+      "additionalProperties": false
+    },
+    "ablations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 10,
+            "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+          },
+          "horizon": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          },
+          "baseline": {
+            "type": "number",
+            "exclusiveMinimum": -1000000000000.0,
+            "exclusiveMaximum": 1000000000000.0
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": -1000000000000.0,
+                "exclusiveMaximum": 1000000000000.0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "horizon",
+          "baseline",
+          "score"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 6
+    },
+    "matrices": {
+      "type": "object",
+      "properties": {
+        "axis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+          },
+          "minItems": 2,
+          "maxItems": 8
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+          },
+          "minItems": 2,
+          "maxItems": 8
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "mode": {
+          "enum": [
+            "common",
+            "separate"
+          ]
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 9,
+                "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+              },
+              "range": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": -1000000000000.0,
+                  "exclusiveMaximum": 1000000000000.0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "matrix": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": -1000000000000.0,
+                        "exclusiveMaximum": 1000000000000.0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "minItems": 2,
+                  "maxItems": 8
+                },
+                "minItems": 2,
+                "maxItems": 8
+              }
+            },
+            "required": [
+              "name",
+              "range",
+              "matrix"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "axis",
+        "rows",
+        "labels",
+        "unit",
+        "mode",
+        "panels"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "origin",
+    "epochs",
+    "losses",
+    "baseline",
+    "ablations",
+    "matrices"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,913 @@
+{
+  "schema": "portable-runs/1",
+  "origin": {
+    "kind": "synthetic",
+    "citation": "Deterministic drawing exercise. No actual experiments or hidden measurements.",
+    "rights": "Original illustrative records. No third-party paper, artwork or target results."
+  },
+  "dataset": "ToySeries",
+  "protocol": {
+    "id": "fixedA",
+    "split": "test",
+    "splitKey": "fixed contiguous forecast blocks in a fictitious series",
+    "history": 120,
+    "timeUnit": "step",
+    "targets": "all outputs",
+    "transform": "z-score on training only; inverse at scoring",
+    "fitSpace": "train",
+    "metricSpace": "native",
+    "reduction": "micro-elements",
+    "selection": "validation",
+    "seedMeaning": "one-independent-fit"
+  },
+  "horizons": [
+    96,
+    192,
+    336,
+    720
+  ],
+  "seeds": [
+    13,
+    23,
+    37,
+    43,
+    53
+  ],
+  "methods": [
+    {
+      "id": "Base",
+      "role": "reference",
+      "config": "Design A, fixed budget"
+    },
+    {
+      "id": "Joint",
+      "role": "candidate",
+      "config": "Design B, fixed budget"
+    },
+    {
+      "id": "NoMix",
+      "role": "ablation",
+      "config": "Design B with mixing removed"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "MSE",
+      "direction": "min",
+      "unit": "quantity squared",
+      "decimals": 3
+    },
+    {
+      "id": "MAE",
+      "direction": "min",
+      "unit": "quantity",
+      "decimals": 3
+    }
+  ],
+  "inference": {
+    "mode": "paired-t95",
+    "pairing": "Synthetic aligned blocks by seed id; illustrative paired t intervals, not evidence.",
+    "normalDifferences": true
+  },
+  "scores": [
+    {
+      "method": "Base",
+      "horizon": 96,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run0H96S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.278,
+        "MAE": 0.284772
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 96,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run0H96S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.262,
+        "MAE": 0.270788
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 96,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run0H96S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.286,
+        "MAE": 0.291764
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 96,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run0H96S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.27,
+        "MAE": 0.27778
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 96,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run0H96S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.284,
+        "MAE": 0.290016
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 192,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run0H192S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.329,
+        "MAE": 0.319146
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 192,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run0H192S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.313,
+        "MAE": 0.305162
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 192,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run0H192S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.337,
+        "MAE": 0.326138
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 192,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run0H192S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.321,
+        "MAE": 0.312154
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 192,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run0H192S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.335,
+        "MAE": 0.32439
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 336,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run0H336S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.4,
+        "MAE": 0.367
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 336,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run0H336S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.384,
+        "MAE": 0.353016
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 336,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run0H336S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.408,
+        "MAE": 0.373992
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 336,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run0H336S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.392,
+        "MAE": 0.360008
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 336,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run0H336S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.406,
+        "MAE": 0.372244
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 720,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run0H720S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.459,
+        "MAE": 0.406766
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 720,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run0H720S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.443,
+        "MAE": 0.392782
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 720,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run0H720S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.467,
+        "MAE": 0.413758
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 720,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run0H720S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.451,
+        "MAE": 0.399774
+      }
+    },
+    {
+      "method": "Base",
+      "horizon": 720,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run0H720S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.465,
+        "MAE": 0.41201
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 96,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run1H96S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.245,
+        "MAE": 0.26353
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 96,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run1H96S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.21,
+        "MAE": 0.23674
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 96,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run1H96S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.249,
+        "MAE": 0.267826
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 96,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run1H96S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.238,
+        "MAE": 0.257212
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 96,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run1H96S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.235,
+        "MAE": 0.25799
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 192,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run1H192S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.318,
+        "MAE": 0.312732
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 192,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run1H192S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.283,
+        "MAE": 0.285942
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 192,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run1H192S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.322,
+        "MAE": 0.317028
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 192,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run1H192S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.311,
+        "MAE": 0.306414
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 192,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run1H192S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.308,
+        "MAE": 0.307192
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 336,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run1H336S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.419,
+        "MAE": 0.380806
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 336,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run1H336S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.384,
+        "MAE": 0.354016
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 336,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run1H336S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.423,
+        "MAE": 0.385102
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 336,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run1H336S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.412,
+        "MAE": 0.374488
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 336,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run1H336S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.409,
+        "MAE": 0.375266
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 720,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run1H720S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.438,
+        "MAE": 0.393612
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 720,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run1H720S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.403,
+        "MAE": 0.366822
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 720,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run1H720S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.442,
+        "MAE": 0.397908
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 720,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run1H720S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.431,
+        "MAE": 0.387294
+      }
+    },
+    {
+      "method": "Joint",
+      "horizon": 720,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run1H720S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.428,
+        "MAE": 0.388072
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 96,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run2H96S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.3,
+        "MAE": 0.3016
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 96,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run2H96S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.315,
+        "MAE": 0.30851
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 96,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run2H96S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.322,
+        "MAE": 0.318028
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 96,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run2H96S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.299,
+        "MAE": 0.299326
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 96,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run2H96S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.328,
+        "MAE": 0.321672
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 192,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run2H192S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.351,
+        "MAE": 0.335974
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 192,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run2H192S23",
+      "status": "failed",
+      "reason": "Illustrated non-convergence",
+      "values": {
+        "MSE": null,
+        "MAE": null
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 192,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run2H192S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.373,
+        "MAE": 0.352402
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 192,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run2H192S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.35,
+        "MAE": 0.3337
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 192,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run2H192S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.379,
+        "MAE": 0.356046
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 336,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run2H336S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.422,
+        "MAE": 0.383828
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 336,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run2H336S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.437,
+        "MAE": 0.390738
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 336,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run2H336S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.444,
+        "MAE": 0.400256
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 336,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run2H336S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.421,
+        "MAE": 0.381554
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 336,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run2H336S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.45,
+        "MAE": 0.4039
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 720,
+      "seed": 13,
+      "protocol": "fixedA",
+      "run": "run2H720S13",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.481,
+        "MAE": 0.423594
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 720,
+      "seed": 23,
+      "protocol": "fixedA",
+      "run": "run2H720S23",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.496,
+        "MAE": 0.430504
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 720,
+      "seed": 37,
+      "protocol": "fixedA",
+      "run": "run2H720S37",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.503,
+        "MAE": 0.440022
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 720,
+      "seed": 43,
+      "protocol": "fixedA",
+      "run": "run2H720S43",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.48,
+        "MAE": 0.42132
+      }
+    },
+    {
+      "method": "NoMix",
+      "horizon": 720,
+      "seed": 53,
+      "protocol": "fixedA",
+      "run": "run2H720S53",
+      "status": "ok",
+      "reason": null,
+      "values": {
+        "MSE": 0.509,
+        "MAE": 0.443666
+      }
+    }
+  ],
+  "hardware": {
+    "id": "ToyBench",
+    "device": "fictional CPU",
+    "software": "fictional engine",
+    "batch": 8,
+    "precision": "float32",
+    "warmup": 20,
+    "repeats": 7,
+    "timing": "forward-ms-per-batch",
+    "sync": true,
+    "horizon": 720
+  },
+  "costs": [
+    {
+      "method": "Base",
+      "hardware": "ToyBench",
+      "params": 26500,
+      "peakMiB": 24,
+      "elapsedMs": [
+        1.82,
+        1.75,
+        1.9,
+        1.77,
+        1.83,
+        1.81,
+        1.8
+      ]
+    },
+    {
+      "method": "Joint",
+      "hardware": "ToyBench",
+      "params": 32100,
+      "peakMiB": 36,
+      "elapsedMs": [
+        2.34,
+        2.4,
+        2.28,
+        2.38,
+        2.45,
+        2.41,
+        2.39
+      ]
+    },
+    {
+      "method": "NoMix",
+      "hardware": "ToyBench",
+      "params": 29200,
+      "peakMiB": 32,
+      "elapsedMs": [
+        2.1,
+        2.15,
+        2.18,
+        2.19,
+        2.16,
+        2.12,
+        2.23
+      ]
+    }
+  ]
+}

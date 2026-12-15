@@ -1,0 +1,35 @@
+{
+  "schema": "portable-runs/1",
+  "origin": {
+    "kind": null,
+    "citation": null,
+    "rights": null
+  },
+  "dataset": null,
+  "protocol": {
+    "id": null,
+    "split": null,
+    "splitKey": null,
+    "history": null,
+    "timeUnit": null,
+    "targets": null,
+    "transform": null,
+    "fitSpace": null,
+    "metricSpace": null,
+    "reduction": null,
+    "selection": null,
+    "seedMeaning": null
+  },
+  "horizons": [],
+  "seeds": [],
+  "methods": [],
+  "metrics": [],
+  "inference": {
+    "mode": null,
+    "pairing": null,
+    "normalDifferences": null
+  },
+  "scores": [],
+  "hardware": null,
+  "costs": []
+}

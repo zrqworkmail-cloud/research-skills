@@ -10,7 +10,7 @@ from pathlib import Path
 ENTRIES = ('generic','astra','gpt','gemini')
 SKIN = Path(__file__).resolve().parent.parent
 EDGE = ('data','control','residual','axis','leader','undirected')
-ROLES = ('node','ink','caption','legend','guide') + EDGE
+ROLES = ('node','ink','caption','legend','guide','tiles') + EDGE
 
 def require(ok, why):
     if not ok:
@@ -81,6 +81,12 @@ def shape(group, row, key):
     number(sw)
     require(sw>=0,'negative stroke')
     a['fill']=colour(fill)
+    # Only non-text strokes may carry alpha. Preserve SVG 1.1 by splitting it off.
+    if isinstance(stroke,str) and re.fullmatch('#[0-9a-fA-F]{8}',stroke):
+        alpha=int(stroke[-2:],16)
+        require(alpha>0,'invisible stroke')
+        a['stroke-opacity']=number(alpha/255)
+        stroke=stroke[:7]
     a['stroke']=colour(stroke)
     require(fill!='none' or stroke!='none','empty paint')
     if stroke!='none':
@@ -129,6 +135,10 @@ def render(spec, entry='generic'):
         else:
             require(not ends,'extra endpoints on non-edge group')
             if role=='node':semantic.add(bid);attrs['data-node']=bid
+        if role=='tiles':
+            require(all(q[0]=='r' and len(q)==10 and q[5]==0 and q[6]!='none' and q[7]=='none' for q in items),
+                    'tiles require square-cornered, opaque, unstroked rectangles')
+            attrs['shape-rendering']='crispEdges'
         g=ET.SubElement(root,'g',attrs)
         for j,row in enumerate(items,1):
             shape(g,row,'item-'+bid+'-'+str(j))

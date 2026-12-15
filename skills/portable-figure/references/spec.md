@@ -20,9 +20,9 @@ spec.schema.json 为 JSON Schema 2020-12。始终使用 UTF-8，数字是视图�
 | 类别 | 必填内容 |
 |---|---|
 | 顶层 | schema 固定 portable-figure/1；title、source、rights、change 为单行文字；mode 为 original、measured-redraw、visual-redraw 或 readable-reflow；view=[W,H]；mm 正数；groups 为绘制顺序数组 |
-| 静态组 | [id, role, [图元…]]；role 为 node、ink、guide、caption 或 legend。node 是可连端点，其他是辅助说明 |
+| 静态组 | [id, role, [图元…]]；role 为 node、ink、guide、caption、legend 或 tiles（1.2 新增，仅不描边、不圆角、实填充的矩形，用 crispEdges 缓解相邻格抗锯齿缝；PDF 和小尺寸须再查）。node 是可连端点，其他是辅助说明 |
 | 连线组 | [id, role, [线段及箭尖…], sourceId, targetId]；role 为 data、control、residual、axis、leader、undirected。端点必须是 node。元组次序代表方向，无向角色保留指定顺序供复核 |
-| 坐标 | 圆心、拐点和锚点均按 view 单位。颜色仅 #RRGGBB 六位或 none；stroke 为 none 时笔宽可用 0。无虚线为 []，有虚线为 [实长,空长,…]，元素正数 |
+| 坐标 | 圆心、拐点和锚点均按 view 单位。颜色为 #RRGGBB 六位或 none；自 1.2 起仅非文字图元的 stroke 还可用 #RRGGBBAA（AA=01..FF，转为 SVG 独立 stroke-opacity）。多重轨迹背景可用 20% 不透明度（33），提示重叠而不声称次数；突出线不靠透明度单独传意，文本/填充仍限六位色。1.1 旧工具不接受八位输入。stroke 为 none 时笔宽可用 0。无虚线为 []，有虚线为 [实长,空长,…]，元素正数 |
 | 标识 | 每组 ID 唯一，以英文字母开头，后续可用英文字母、数字、点、横线和下划线，不超过 96 字符。元素 ID 为 item-组名-组内序号（从 1 开始） |
 
 ~~~text

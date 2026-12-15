@@ -1,6 +1,6 @@
 {
   "schema": "portable-figure-policy/1",
-  "edition": "1.1.0",
+  "edition": "1.2.0",
   "spec": "portable-figure/1",
   "truth": "portable-truth/1",
   "review": [
@@ -22,10 +22,20 @@
     "line": 0.25
   },
   "exampleWidthsMM": [
-    178,
-    85
+    85,
+    160,
+    178
   ],
   "stressRule": "A failing reduction requires a separate reflow or explicit non-approval, not an exception.",
   "providers": [],
-  "offline": true
+  "offline": true,
+  "experimental": {
+    "ledger": "portable-runs/1",
+    "diagnostic": "portable-diagnostics/1",
+    "references": [
+      "references/6-experiments.md",
+      "references/7-experiment-layout.md",
+      "references/8-tables.md"
+    ]
+  }
 }

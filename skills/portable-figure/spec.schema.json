@@ -79,7 +79,8 @@
                   "ink",
                   "caption",
                   "legend",
-                  "guide"
+                  "guide",
+                  "tiles"
                 ]
               },
               {
@@ -190,7 +191,7 @@
             },
             {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}(?:[0-9a-fA-F][1-9a-fA-F]|[1-9a-fA-F]0)?)$"
             },
             {
               "type": "number",
@@ -248,7 +249,7 @@
             },
             {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}(?:[0-9a-fA-F][1-9a-fA-F]|[1-9a-fA-F]0)?)$"
             },
             {
               "type": "number",
@@ -304,7 +305,7 @@
             },
             {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}(?:[0-9a-fA-F][1-9a-fA-F]|[1-9a-fA-F]0)?)$"
             },
             {
               "type": "number",
@@ -360,7 +361,7 @@
             },
             {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}(?:[0-9a-fA-F][1-9a-fA-F]|[1-9a-fA-F]0)?)$"
             },
             {
               "type": "number",
@@ -416,7 +417,7 @@
             },
             {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}(?:[0-9a-fA-F][1-9a-fA-F]|[1-9a-fA-F]0)?)$"
             },
             {
               "type": "number",
