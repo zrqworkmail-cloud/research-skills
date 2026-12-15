@@ -3,7 +3,7 @@ name: portable-figure
 description: 按用户指定的论文、模型架构图与时序展开、主实验和消融、定量图表、原理图或教学场景，生成有来源、可编辑、按实际栏宽检验的科研 SVG 与配套 CSV 或 LaTeX 表格；适用于复刻、并排审查、模型无关图规格和跨工具重绘。通用入口只处理绘图，不能替用户选模型或替代论文事实校验。
 ---
 
-# Portable Figure 1.4 · 科研图从证据到校样
+# Portable Figure 1.5 · 科研图从证据到校样
 
 用同一份规格生成同一幅图。不要把编译器结果相同说成不同模型判断力相同。默认 generic；用户明确指定接口才读取本目录 entrypoints/ 对应的一个入口。任何入口都执行同一 policy.json 和下列四步，不加载别家提示词、不需要会话状态、密钥、训练或联网服务。
 
@@ -12,6 +12,8 @@ description: 按用户指定的论文、模型架构图与时序展开、主实�
 **序列变换与指标计数**：切块、遮蔽、时滞、相位重排、重合点及多指标表先读 [索引、图层和计票规则](references/11-indexing.md)，核对显示位置、尾部复制、填充、计票分母；不要把共享权重画成通道交换。
 
 **实验或表格**：先读 [比较与输入契约](references/6-experiments.md)，再读 [组件、尺寸和配色](references/7-experiment-layout.md)、[表格](references/8-tables.md)。保留实际缺失、重复层级、划分与出处；不凭图片造运行记录。使用 scripts/experiments.py，表格保留可编辑源。主实验与诊断示例都是自造数据。任何角色都不能绕开同一协议。有关成对差值、硬件、灰度、重复统计与不适用范围，以这一入口的文档为准。
+
+**实验表、主文与补件对照**：按 [同源排版](references/12-publication.md) 从已核台账做主表、配对差、删除项和资源；只有印刷值时用 [同键与舍入核查](references/13-print-checks.md)，不编造重复运行。多面板、放大图、分层网络、统计色条和文字疑碰，按 [图形组件与字形核验](references/14-visual-parts.md) 逐项执行。
 
 ## 0　先确认任务和使用权
 
@@ -47,6 +49,8 @@ python scripts/event_paths.py assets/event-pair.json --mm 85 --out pair-85
 python scripts/component_sums.py assets/component-sums.json
 python scripts/index_study.py assets/index-example.json --mm 85 --out index-85
 python scripts/scorecard.py assets/scorecard.json
+python scripts/tablebook.py assets/run-example.json --switches assets/switch-example.json --out pages
+python scripts/print_check.py assets/print-example.json
 python -m unittest discover -s tests -v
 ~~~
 
@@ -63,7 +67,7 @@ python scripts/audit.py assets/template.json --truth assets/template-truth.json 
 python scripts/dual_proof.py assets/template.json --truth assets/template-truth.json --chrome /path/to/chromium --out proof-new --other-mm 178
 ~~~
 
-Pillow、NumPy、SciPy 只用于可选参考比较，jsonschema 只用于可选验证。不能运行就写清具体未覆盖项，不能假装有某模型或渲染器。
+Pillow 另用于可选的隔离字形检查；NumPy、SciPy 只用于可选参考比较，jsonschema 只用于可选验证。不能运行就写清具体未覆盖项，不能假装有某模型或渲染器。
 
 ## 4　交付
 

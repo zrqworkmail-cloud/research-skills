@@ -1,0 +1,13 @@
+{
+  "schema": "portable-switches/1",
+  "protocol": "fixedA",
+  "control": "Joint",
+  "budget": "Toy budget held fixed. Parameter totals differ across variants.",
+  "heldFixed": "Same split, horizons, output metric, selection policy and seed IDs.",
+  "changes": [
+    {
+      "method": "NoMix",
+      "disabled": "Mix"
+    }
+  ]
+}

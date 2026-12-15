@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="artboard" width="85mm" height="89.781944mm" viewBox="0 0 240.944882 254.5" role="img" aria-labelledby="title description" data-kind="original">
+  <title id="title">Paired gain in MSE</title>
+  <desc id="description">Deterministic drawing exercise. No actual experiments or hidden measurements. | Original illustrative records. No third-party paper, artwork or target results. | New typesetting from declared ledger. Values rounded for display; see record and caption.</desc>
+  <g id="group-paper" data-role="ink">
+    <rect id="item-paper-1" x="0" y="0" width="240.944882" height="254.5" fill="#FFFFFF" stroke="none" />
+  </g>
+  <g id="group-intro" data-role="caption">
+    <text id="item-intro-1" x="5" y="12" font-size="9.4" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Paired gain in MSE</text>
+    <text id="item-intro-2" x="5" y="24" font-size="8" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">SYNTHETIC / ToySeries / test / native</text>
+  </g>
+  <g id="group-headers" data-role="caption">
+    <polyline id="item-headers-1" points="5,30 235.944882,30" fill="none" stroke="#172836" stroke-width="0.85" stroke-linejoin="round" />
+    <text id="item-headers-2" x="5" y="42" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="700" font-style="normal" text-anchor="start" fill="#125D92" xml:space="preserve">H</text>
+    <text id="item-headers-3" x="39.447216" y="42" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="700" font-style="normal" text-anchor="start" fill="#125D92" xml:space="preserve">Method</text>
+    <text id="item-headers-4" x="113.033633" y="42" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="700" font-style="normal" text-anchor="end" fill="#125D92" xml:space="preserve">Gain</text>
+    <text id="item-headers-5" x="157.265649" y="42" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="700" font-style="normal" text-anchor="end" fill="#125D92" xml:space="preserve">Lo95</text>
+    <text id="item-headers-6" x="201.497666" y="42" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="700" font-style="normal" text-anchor="end" fill="#125D92" xml:space="preserve">Hi95</text>
+    <text id="item-headers-7" x="235.944882" y="42" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="700" font-style="normal" text-anchor="end" fill="#125D92" xml:space="preserve">Pairs</text>
+    <polyline id="item-headers-8" points="5,47 235.944882,47" fill="none" stroke="#172836" stroke-width="0.55" stroke-linejoin="round" />
+  </g>
+  <g id="group-record1" data-role="node" data-node="record1">
+    <text id="item-record1-1" x="5" y="59" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">96</text>
+    <text id="item-record1-2" x="39.447216" y="59" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Joint</text>
+    <text id="item-record1-3" x="113.033633" y="59" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0406</text>
+    <text id="item-record1-4" x="157.265649" y="59" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0291</text>
+    <text id="item-record1-5" x="201.497666" y="59" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0521</text>
+    <text id="item-record1-6" x="235.944882" y="59" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record2" data-role="node" data-node="record2">
+    <text id="item-record2-1" x="5" y="71" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">96</text>
+    <text id="item-record2-2" x="39.447216" y="71" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">NoMix</text>
+    <text id="item-record2-3" x="113.033633" y="71" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0368</text>
+    <text id="item-record2-4" x="157.265649" y="71" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0519</text>
+    <text id="item-record2-5" x="201.497666" y="71" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0217</text>
+    <text id="item-record2-6" x="235.944882" y="71" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record3" data-role="node" data-node="record3">
+    <polyline id="item-record3-1" points="5,73 235.944882,73" fill="none" stroke="#ADBDC6" stroke-width="0.35" stroke-linejoin="round" />
+    <text id="item-record3-2" x="5" y="87" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">192</text>
+    <text id="item-record3-3" x="39.447216" y="87" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Joint</text>
+    <text id="item-record3-4" x="113.033633" y="87" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0186</text>
+    <text id="item-record3-5" x="157.265649" y="87" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0071</text>
+    <text id="item-record3-6" x="201.497666" y="87" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0301</text>
+    <text id="item-record3-7" x="235.944882" y="87" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record4" data-role="node" data-node="record4">
+    <text id="item-record4-1" x="5" y="99" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">192</text>
+    <text id="item-record4-2" x="39.447216" y="99" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">NoMix</text>
+    <text id="item-record4-3" x="113.033633" y="99" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0327</text>
+    <text id="item-record4-4" x="157.265649" y="99" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#475C69" xml:space="preserve">NA</text>
+    <text id="item-record4-5" x="201.497666" y="99" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#475C69" xml:space="preserve">NA</text>
+    <text id="item-record4-6" x="235.944882" y="99" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">4/5</text>
+  </g>
+  <g id="group-record5" data-role="node" data-node="record5">
+    <polyline id="item-record5-1" points="5,101 235.944882,101" fill="none" stroke="#ADBDC6" stroke-width="0.35" stroke-linejoin="round" />
+    <text id="item-record5-2" x="5" y="115" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">336</text>
+    <text id="item-record5-3" x="39.447216" y="115" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Joint</text>
+    <text id="item-record5-4" x="113.033633" y="115" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0114</text>
+    <text id="item-record5-5" x="157.265649" y="115" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0229</text>
+    <text id="item-record5-6" x="201.497666" y="115" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0001</text>
+    <text id="item-record5-7" x="235.944882" y="115" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record6" data-role="node" data-node="record6">
+    <text id="item-record6-1" x="5" y="127" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">336</text>
+    <text id="item-record6-2" x="39.447216" y="127" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">NoMix</text>
+    <text id="item-record6-3" x="113.033633" y="127" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0368</text>
+    <text id="item-record6-4" x="157.265649" y="127" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0519</text>
+    <text id="item-record6-5" x="201.497666" y="127" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0217</text>
+    <text id="item-record6-6" x="235.944882" y="127" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record7" data-role="node" data-node="record7">
+    <polyline id="item-record7-1" points="5,129 235.944882,129" fill="none" stroke="#ADBDC6" stroke-width="0.35" stroke-linejoin="round" />
+    <text id="item-record7-2" x="5" y="143" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">720</text>
+    <text id="item-record7-3" x="39.447216" y="143" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Joint</text>
+    <text id="item-record7-4" x="113.033633" y="143" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0286</text>
+    <text id="item-record7-5" x="157.265649" y="143" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0171</text>
+    <text id="item-record7-6" x="201.497666" y="143" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0401</text>
+    <text id="item-record7-7" x="235.944882" y="143" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record8" data-role="node" data-node="record8">
+    <text id="item-record8-1" x="5" y="155" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">720</text>
+    <text id="item-record8-2" x="39.447216" y="155" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">NoMix</text>
+    <text id="item-record8-3" x="113.033633" y="155" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0368</text>
+    <text id="item-record8-4" x="157.265649" y="155" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0519</text>
+    <text id="item-record8-5" x="201.497666" y="155" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0217</text>
+    <text id="item-record8-6" x="235.944882" y="155" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record9" data-role="node" data-node="record9">
+    <polyline id="item-record9-1" points="5,157 235.944882,157" fill="none" stroke="#ADBDC6" stroke-width="0.35" stroke-linejoin="round" />
+    <text id="item-record9-2" x="5" y="171" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">macro</text>
+    <text id="item-record9-3" x="39.447216" y="171" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Joint</text>
+    <text id="item-record9-4" x="113.033633" y="171" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0191</text>
+    <text id="item-record9-5" x="157.265649" y="171" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0076</text>
+    <text id="item-record9-6" x="201.497666" y="171" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">0.0306</text>
+    <text id="item-record9-7" x="235.944882" y="171" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">5/5</text>
+  </g>
+  <g id="group-record10" data-role="node" data-node="record10">
+    <text id="item-record10-1" x="5" y="183" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">macro</text>
+    <text id="item-record10-2" x="39.447216" y="183" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">NoMix</text>
+    <text id="item-record10-3" x="113.033633" y="183" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">−0.0327</text>
+    <text id="item-record10-4" x="157.265649" y="183" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#475C69" xml:space="preserve">NA</text>
+    <text id="item-record10-5" x="201.497666" y="183" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#475C69" xml:space="preserve">NA</text>
+    <text id="item-record10-6" x="235.944882" y="183" font-size="8.1" font-family="Liberation Mono, Courier New, monospace" font-weight="400" font-style="normal" text-anchor="end" fill="#172836" xml:space="preserve">4/5</text>
+  </g>
+  <g id="group-notes" data-role="caption">
+    <polyline id="item-notes-1" points="5,188 235.944882,188" fill="none" stroke="#172836" stroke-width="0.85" stroke-linejoin="round" />
+    <text id="item-notes-2" x="5" y="199.5" font-size="8" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Unit: quantity squared</text>
+    <text id="item-notes-3" x="5" y="211" font-size="8" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Positive gain favors method over Base.</text>
+    <text id="item-notes-4" x="5" y="222.5" font-size="8" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Pointwise 95 pct t limits if eligible.</text>
+    <text id="item-notes-5" x="5" y="234" font-size="8" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Pairs = aligned/planned seeds. NA = unavailable.</text>
+    <text id="item-notes-6" x="5" y="245.5" font-size="8" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Macro uses complete seed blocks.</text>
+  </g>
+</svg>

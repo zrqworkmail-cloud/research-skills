@@ -1,0 +1,85 @@
+{
+  "schema": "portable-print-check/1",
+  "origin": "synthetic",
+  "rounding": "nearest-fixed-decimals",
+  "left": {
+    "location": "Synthetic main grid",
+    "scope": {
+      "method": "Variant",
+      "metric": "MAE",
+      "unit": "sensor unit",
+      "split": "test",
+      "transform": "native",
+      "protocol": "same fixed toy settings; horizon in steps",
+      "repeats": "five independent fits; arithmetic mean per key"
+    },
+    "cells": [
+      {
+        "dataset": "ToyA",
+        "horizon": 8,
+        "support": 12,
+        "status": "ok",
+        "printed": "0.200"
+      },
+      {
+        "dataset": "ToyA",
+        "horizon": 16,
+        "support": 24,
+        "status": "ok",
+        "printed": "0.300"
+      },
+      {
+        "dataset": "ToyB",
+        "horizon": 8,
+        "support": 4,
+        "status": "ok",
+        "printed": "0.500"
+      }
+    ],
+    "average": {
+      "rule": "by-support",
+      "printed": "0.290",
+      "denominator": 40
+    }
+  },
+  "right": {
+    "location": "Synthetic second view",
+    "scope": {
+      "method": "Variant",
+      "metric": "MAE",
+      "unit": "sensor unit",
+      "split": "test",
+      "transform": "native",
+      "protocol": "same fixed toy settings; horizon in steps",
+      "repeats": "five independent fits; arithmetic mean per key"
+    },
+    "cells": [
+      {
+        "dataset": "ToyB",
+        "horizon": 8,
+        "support": 4,
+        "status": "ok",
+        "printed": "0.5001"
+      },
+      {
+        "dataset": "ToyA",
+        "horizon": 16,
+        "support": 24,
+        "status": "ok",
+        "printed": "0.300"
+      },
+      {
+        "dataset": "ToyA",
+        "horizon": 8,
+        "support": 12,
+        "status": "ok",
+        "printed": "0.200"
+      }
+    ],
+    "average": {
+      "rule": "by-support",
+      "printed": "0.29001",
+      "denominator": 40
+    }
+  }
+}
