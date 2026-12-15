@@ -2,7 +2,7 @@
 import sys,json,hashlib,subprocess,argparse,shutil,math
 from pathlib import Path
 from draw import render, require
-from audit import screen
+from audit import screen, css_review
 from playwright.sync_api import sync_playwright
 
 def write(path,data):
@@ -83,6 +83,7 @@ class Proof:
             # CSS text boxes can include ascenders and descent beyond actual paint.
             data={'mm':mm,'pixelWidth':px,'browserTextOutside':bounds,'requests':len(self.net),
                   'inkSHA256':hashlib.sha256(ink.read_bytes()).hexdigest(),'browserSHA256':hashlib.sha256(img.read_bytes()).hexdigest()}
+            data['cssReview']=css_review(spec,truth,measured)
             outdata['views'].append(data)
         outdata['scope']+=' Chromium box flags are nominal CSS extents. Inspect both PNGs and the final print manually. A clean run is not user acceptance.'
         write(out/'screen.json',outdata)
@@ -101,5 +102,8 @@ def main(argv=None):
     with Proof(a.chrome)as job:
         data=job.one(read(a.spec),read(a.truth),a.out,int(a.other_mm)if a.other_mm.is_integer()else a.other_mm,a.dpi)
     print(data['screen'],'; browser text boxes outside page:',[len(v['browserTextOutside'])for v in data['views']])
-    return int(data['screen']!='clear-for-visual-review'or any(v['browserTextOutside']for v in data['views']))
+    flags=[{k:len(x)for k,x in v['cssReview'].items()}for v in data['views']]
+    print('Nominal browser boxes needing inspection:',flags)
+    return int(data['screen']!='clear-for-visual-review'or any(v['browserTextOutside']for v in data['views'])
+               or any(any(x.values())for x in flags))
 if __name__=='__main__':sys.exit(main())

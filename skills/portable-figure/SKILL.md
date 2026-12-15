@@ -1,11 +1,13 @@
 ---
 name: portable-figure
-description: 按用户指定的论文、主实验和消融、定量图表、原理图或教学场景，生成有来源、可编辑、按实际栏宽检验的科研 SVG 与配套 CSV 或 LaTeX 表格；适用于复刻、并排审查、模型无关图规格和跨工具重绘。通用入口只处理绘图，不能替用户选模型或替代论文事实校验。
+description: 按用户指定的论文、模型架构图与时序展开、主实验和消融、定量图表、原理图或教学场景，生成有来源、可编辑、按实际栏宽检验的科研 SVG 与配套 CSV 或 LaTeX 表格；适用于复刻、并排审查、模型无关图规格和跨工具重绘。通用入口只处理绘图，不能替用户选模型或替代论文事实校验。
 ---
 
-# Portable Figure 1.2 · 科研图从证据到校样
+# Portable Figure 1.3 · 科研图从证据到校样
 
 用同一份规格生成同一幅图。不要把编译器结果相同说成不同模型判断力相同。默认 generic；用户明确指定接口才读取本目录 entrypoints/ 对应的一个入口。任何入口都执行同一 policy.json 和下列四步，不加载别家提示词、不需要会话状态、密钥、训练或联网服务。
+
+**架构图或局部算子**：按 [端口、时间和作用域](references/9-architecture.md) 先交一份可核的语义图，再换 85/160/178 mm 布局。输入与输出端口、状态复制、训练专用、反馈延迟和共享策略必须单列。可用 scripts/architecture.py，先做可审查的正交草图再验收两引擎，不从图面猜实现。图中涉及更新时刻、轨迹、分量汇总或图表矛盾时读 [轨迹与加法核对](references/10-traces.md)。
 
 **实验或表格**：先读 [比较与输入契约](references/6-experiments.md)，再读 [组件、尺寸和配色](references/7-experiment-layout.md)、[表格](references/8-tables.md)。保留实际缺失、重复层级、划分与出处；不凭图片造运行记录。使用 scripts/experiments.py，表格保留可编辑源。主实验与诊断示例都是自造数据。任何角色都不能绕开同一协议。有关成对差值、硬件、灰度、重复统计与不适用范围，以这一入口的文档为准。
 
@@ -38,6 +40,9 @@ Python 3.10+，生成器与基本检查仅用标准库。以下命令在工作�
 python scripts/draw.py assets/template.json --entry generic -o demo.svg
 python scripts/audit.py assets/template.json --truth assets/template-truth.json --svg demo.svg --mm 85 178
 python scripts/teaching.py assets/cuts.json --out my-cuts --trial 5
+python scripts/architecture.py assets/network.json assets/network-85.json --out network-85
+python scripts/event_paths.py assets/event-pair.json --mm 85 --out pair-85
+python scripts/component_sums.py assets/component-sums.json
 python -m unittest discover -s tests -v
 ~~~
 

@@ -35,6 +35,54 @@ def compare(got,truth):
     extra=multiset(got)-multiset(truth)
     return {'missing':sorted(missing.elements()),'extra':sorted(extra.elements())}
 
+
+def frame_review(words,frames,inside_rules,boxes,eps=1.e-5):
+    """Compartment checks only for items that explicitly declare a text frame.
+
+    Do not apply to arbitrary axes or filled background rectangles. Comparing
+    CSS font boxes and Inkscape ink boxes is a pair of probes, not a proof of
+    the actual fonts used in a different publication environment.
+    """
+    allowed=set()
+    pieces={}
+    leaks=[]
+    for label,box,pad in inside_rules:
+        allowed.add((label,box))
+        _,x,y,w,h,_,_,st,sw,_=frames[box]
+        pad+=sw/2 if st!='none' else 0
+        pieces[box]=(x,y,x+w,y+h)
+        if label not in boxes:continue
+        left,top,right,bottom=boxes[label]
+        if left<x+pad-eps or top<y+pad-eps or right>x+w-pad+eps or bottom>y+h-pad+eps:
+            leaks.append([label,box])
+    intrusions=[]
+    for k in words:
+        if k not in boxes:continue
+        for rect,r in pieces.items():
+            if (k,rect)in allowed:continue
+            if overlap(boxes[k],r,eps):intrusions.append([k,rect])
+    return leaks,intrusions
+
+def css_review(spec,truth,measured):
+    """Nominal browser extents, not painted contours. Return review flags."""
+    words={};frames={}
+    for gid,_,items,*ends in spec['groups']:
+        for n,q in enumerate(items,1):
+            key='item-'+gid+'-'+str(n)
+            if q[0]=='t':words[key]=q[3]
+            if q[0]=='r':frames[key]=q
+    boxes={}
+    for key,x,y,u,v,s in measured:
+        require(key in words and words[key]==s and key not in boxes,'browser label identity differs')
+        require(all(type(z) in (int,float) and math.isfinite(z)for z in (x,y,u,v))and x<u and y<v,
+                'missing browser text extent')
+        boxes[key]=(x,y,u,v)
+    require(set(boxes)==set(words),'browser label set differs')
+    rules=truth.get('inside',[]) if truth else []
+    leaks,intrusions=frame_review(words,frames,rules,boxes,.02)
+    hits=[[a,b]for a,b in combinations(boxes,2) if overlap(boxes[a],boxes[b],.02)]
+    return dict(outsideCell=leaks,foreignCell=intrusions,nominalOverlap=hits)
+
 def screen(spec,truth=None,raw=None,csv_ink=None,widths=None):
     encoded=render(spec)
     if raw is not None:require(raw==encoded,'SVG differs from spec; regenerate or review edits separately')
@@ -89,14 +137,8 @@ def screen(spec,truth=None,raw=None,csv_ink=None,widths=None):
     issues={'missingInk':[],'outside':[],'textOverlap':[],'routeText':[],'properCrossings':crossings,'pathlessEdges':pathless}
     issues['outsideCell']=[]
     if measured:
-        for label,box,pad in inside_rules:
-            if label not in boxes:continue
-            _,x,y,ww,hh,rx,_,st,sw,_=rects[box]
-            if st!='none':pad+=sw/2
-            left,top,right,bottom=boxes[label]
-            if left<x+pad or top<y+pad or right>x+ww-pad or bottom>y+hh-pad:
-                issues['outsideCell'].append([label,box])
-        if issues['outsideCell']:bad.append('outsideCell')
+        issues['outsideCell'],issues['foreignCell']=frame_review(words,rects,inside_rules,boxes)
+        bad.extend(key for key in ('outsideCell','foreignCell')if issues[key])
         if 'item-paper-1' in boxes:
             m=boxes['item-paper-1']
             require(all(abs(x-y)<max(w,h)*1e-4 for x,y in zip(m,[0,0,w,h])),'paper and ink units differ')

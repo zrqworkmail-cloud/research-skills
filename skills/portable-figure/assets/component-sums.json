@@ -1,0 +1,46 @@
+{
+  "schema": "portable-component-sums/1",
+  "source": "Synthetic fixed-place demonstration, not experimental results.",
+  "measure": "Sensor displacement",
+  "unit": "mm",
+  "basis": "All terms are on the original scale; totals are sums, not means. Nearest rounding.",
+  "parts": [
+    "drift",
+    "offset"
+  ],
+  "groups": [
+    {
+      "series": "unit-a",
+      "variant": "direct",
+      "origin": "synthetic event A",
+      "first": 1,
+      "length": 3,
+      "rows": [
+        {
+          "step": 1,
+          "total": "1.400",
+          "components": {
+            "drift": "1.050",
+            "offset": "0.350"
+          }
+        },
+        {
+          "step": 2,
+          "total": "1.194",
+          "components": {
+            "offset": "-0.209",
+            "drift": "1.402"
+          }
+        },
+        {
+          "step": 3,
+          "total": "-0.52",
+          "components": {
+            "drift": "0.078",
+            "offset": "-0.600"
+          }
+        }
+      ]
+    }
+  ]
+}

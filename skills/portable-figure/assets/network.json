@@ -1,0 +1,197 @@
+{
+  "schema": "portable-architecture/1",
+  "title": "A conditional residual update",
+  "source": "Synthetic example. All arrays are vectors of width D. One step means one iteration of the outer sequence.",
+  "rights": "Original training example for local use and adaptation; no external assets or experiment data.",
+  "change": "New conceptual graph, not a trained model or a performance claim.",
+  "nodes": [
+    {
+      "id": "seed",
+      "label": [
+        "Initial",
+        "estimate"
+      ],
+      "type": "io",
+      "evidence": "Initial estimate used on the first step.",
+      "inputs": {},
+      "outputs": {
+        "value": "D"
+      }
+    },
+    {
+      "id": "prior",
+      "label": [
+        "Prior truth",
+        "training only"
+      ],
+      "type": "choice",
+      "evidence": "Optional training input from the preceding step only.",
+      "inputs": {},
+      "outputs": {
+        "copy": "D"
+      }
+    },
+    {
+      "id": "select",
+      "label": [
+        "Select",
+        "source"
+      ],
+      "type": "choice",
+      "evidence": "Use the seed first. Then take the last prediction or, in training only, the preceding target.",
+      "inputs": {
+        "start": "D",
+        "teacher": "D",
+        "prior": "D"
+      },
+      "outputs": {
+        "current": "D",
+        "unchanged": "D"
+      }
+    },
+    {
+      "id": "context",
+      "label": [
+        "Known",
+        "context"
+      ],
+      "type": "io",
+      "evidence": "Available by the current step, not a future input.",
+      "inputs": {},
+      "outputs": {
+        "now": "D"
+      }
+    },
+    {
+      "id": "mix",
+      "label": [
+        "Mix"
+      ],
+      "type": "map",
+      "evidence": "Start with the selected vector, update it three times with the same map and context.",
+      "inputs": {
+        "start": "D",
+        "known": "D"
+      },
+      "outputs": {
+        "last": "D"
+      }
+    },
+    {
+      "id": "add",
+      "label": [
+        "Add",
+        "residual"
+      ],
+      "type": "merge",
+      "evidence": "Add the original selected vector once to the three-step transform.",
+      "inputs": {
+        "delta": "D",
+        "kept": "D"
+      },
+      "outputs": {
+        "result": "D"
+      }
+    },
+    {
+      "id": "estimate",
+      "label": [
+        "Output",
+        "at t"
+      ],
+      "type": "state",
+      "evidence": "The current output may be used as the next estimate.",
+      "inputs": {
+        "value": "D"
+      },
+      "outputs": {
+        "feedback": "D"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "initial",
+      "from": "seed.value",
+      "to": "select.start",
+      "kind": "condition",
+      "mode": "both",
+      "lag": 0,
+      "evidence": "First step only."
+    },
+    {
+      "id": "teaching",
+      "from": "prior.copy",
+      "to": "select.teacher",
+      "kind": "condition",
+      "mode": "train",
+      "lag": 0,
+      "evidence": "Optional access to truth at t−1 in training. Never current truth."
+    },
+    {
+      "id": "process",
+      "from": "select.current",
+      "to": "mix.start",
+      "kind": "data",
+      "mode": "both",
+      "lag": 0,
+      "evidence": "Three internal updates begin from the selected vector."
+    },
+    {
+      "id": "guide",
+      "from": "context.now",
+      "to": "mix.known",
+      "kind": "state",
+      "mode": "both",
+      "lag": 0,
+      "evidence": "Reuse the known context in every application."
+    },
+    {
+      "id": "altered",
+      "from": "mix.last",
+      "to": "add.delta",
+      "kind": "component",
+      "mode": "both",
+      "lag": 0,
+      "evidence": "Only the final update enters this sum."
+    },
+    {
+      "id": "direct",
+      "from": "select.unchanged",
+      "to": "add.kept",
+      "kind": "skip",
+      "mode": "both",
+      "lag": 0,
+      "evidence": "Alias of select.current. One bypass outside all three updates."
+    },
+    {
+      "id": "write",
+      "from": "add.result",
+      "to": "estimate.value",
+      "kind": "data",
+      "mode": "both",
+      "lag": 0,
+      "evidence": "Expose a single same-shape vector."
+    },
+    {
+      "id": "reuse",
+      "from": "estimate.feedback",
+      "to": "select.prior",
+      "kind": "feedback",
+      "mode": "both",
+      "lag": 1,
+      "evidence": "One step of delay after the first output."
+    }
+  ],
+  "scopes": [
+    {
+      "id": "repeat",
+      "members": [
+        "mix"
+      ],
+      "copies": 3,
+      "weights": "shared",
+      "evidence": "Only Mix is repeated with the same parameters. Keep the skip and sum outside the repeat."
+    }
+  ]
+}

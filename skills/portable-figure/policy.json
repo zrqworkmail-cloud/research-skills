@@ -1,6 +1,6 @@
 {
   "schema": "portable-figure-policy/1",
-  "edition": "1.2.0",
+  "edition": "1.3.0",
   "spec": "portable-figure/1",
   "truth": "portable-truth/1",
   "review": [
@@ -36,6 +36,17 @@
       "references/6-experiments.md",
       "references/7-experiment-layout.md",
       "references/8-tables.md"
+    ]
+  },
+  "structure": {
+    "graph": "portable-architecture/1",
+    "layout": "portable-architecture-layout/1",
+    "portReview": "portable-port-review/1",
+    "traces": "portable-event-paths/1",
+    "additive": "portable-component-sums/1",
+    "references": [
+      "references/9-architecture.md",
+      "references/10-traces.md"
     ]
   }
 }

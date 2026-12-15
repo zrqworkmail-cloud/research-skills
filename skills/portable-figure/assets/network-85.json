@@ -1,0 +1,237 @@
+{
+  "schema": "portable-architecture-layout/1",
+  "mm": 85,
+  "height": 294,
+  "boxes": {
+    "seed": [
+      14,
+      27,
+      87,
+      23
+    ],
+    "prior": [
+      129,
+      27,
+      87,
+      23
+    ],
+    "select": [
+      38,
+      72,
+      88,
+      25
+    ],
+    "mix": [
+      38,
+      120,
+      88,
+      24
+    ],
+    "context": [
+      149,
+      120,
+      68,
+      24
+    ],
+    "add": [
+      38,
+      167,
+      88,
+      25
+    ],
+    "estimate": [
+      38,
+      213,
+      88,
+      25
+    ]
+  },
+  "wires": {
+    "initial": [
+      [
+        57.5,
+        50
+      ],
+      [
+        57.5,
+        61
+      ],
+      [
+        67.04,
+        61
+      ],
+      [
+        67.04,
+        72
+      ]
+    ],
+    "teaching": [
+      [
+        172.5,
+        50
+      ],
+      [
+        172.5,
+        61
+      ],
+      [
+        99.6,
+        61
+      ],
+      [
+        99.6,
+        72
+      ]
+    ],
+    "process": [
+      [
+        82.0,
+        97
+      ],
+      [
+        82.0,
+        120
+      ]
+    ],
+    "altered": [
+      [
+        82.0,
+        144
+      ],
+      [
+        82.0,
+        167
+      ]
+    ],
+    "write": [
+      [
+        82.0,
+        192
+      ],
+      [
+        82.0,
+        213
+      ]
+    ],
+    "guide": [
+      [
+        149,
+        132.0
+      ],
+      [
+        126,
+        132.0
+      ]
+    ],
+    "direct": [
+      [
+        38,
+        84.5
+      ],
+      [
+        12,
+        84.5
+      ],
+      [
+        12,
+        179.5
+      ],
+      [
+        38,
+        179.5
+      ]
+    ],
+    "reuse": [
+      [
+        126,
+        225.5
+      ],
+      [
+        233,
+        225.5
+      ],
+      [
+        233,
+        84.5
+      ],
+      [
+        126,
+        84.5
+      ]
+    ]
+  },
+  "notes": [
+    {
+      "id": "mark1",
+      "x": 6,
+      "y": 13,
+      "text": "A conditional residual update",
+      "style": "heading",
+      "anchor": "start"
+    },
+    {
+      "id": "mark2",
+      "x": 234.9448818897638,
+      "y": 13,
+      "text": "SYNTHETIC",
+      "style": "note",
+      "anchor": "end"
+    },
+    {
+      "id": "mark3",
+      "x": 148,
+      "y": 92,
+      "text": "Lag 1",
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "id": "repeat",
+      "x": 149,
+      "y": 165,
+      "text": "Mix ×3 shared",
+      "style": "line",
+      "anchor": "start"
+    },
+    {
+      "id": "mark5",
+      "x": 149,
+      "y": 177,
+      "text": "Same context",
+      "style": "note",
+      "anchor": "start"
+    },
+    {
+      "id": "mark6",
+      "x": 149,
+      "y": 188,
+      "text": "at every mix.",
+      "style": "note",
+      "anchor": "start"
+    },
+    {
+      "id": "mark7",
+      "x": 6,
+      "y": 255,
+      "text": "Identity bypass: keep the selected input.",
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "id": "mark8",
+      "x": 6,
+      "y": 268,
+      "text": "Start with the initial estimate. At inference, the selector",
+      "style": "note",
+      "anchor": "start"
+    },
+    {
+      "id": "mark9",
+      "x": 6,
+      "y": 280,
+      "text": "then takes prior output, not truth. All vectors have width D.",
+      "style": "note",
+      "anchor": "start"
+    }
+  ]
+}

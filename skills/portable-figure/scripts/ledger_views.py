@@ -74,7 +74,8 @@ def profile(d,r,m,mm):
     for v,txt in y_ticks:
         y=ay(v);p.line(x0,y,xf,y,GRAY,.45).label(x0-4,y+2.5,txt,7.4,'end',INK2)
     p.line(x0,t,x0,b,INK2,.55).line(x0,b,xf,b,INK2,.55)
-    for i in h:p.label(ax(i),b+10,i,7.6,'middle')
+    # Reserve a full nominal line below the lowest y tick, including descenders.
+    for i in h:p.label(ax(i),b+13,i,7.6,'middle')
     locations=[]
     for index,method in enumerate(M):
         prev=None
@@ -92,7 +93,7 @@ def profile(d,r,m,mm):
         require(all(math.dist(q,v[0])>4.42 for v in locations[:i]),'coincident scores; use the visibility table or facets, not jitter')
     p.block('markers','ink')
     for q,index,horizon in locations:p.mark(*q,index,COL[index],1.77,False,.76)
-    p.block('notes','caption').label((x0+xf)/2,245,'Forecast horizon (steps)',7.5,'middle')
+    p.block('notes','caption').label((x0+xf)/2,247,'Forecast horizon (steps)',7.5,'middle')
     p.label(4,259,'Gaps: incomplete sets. Check counts in the table.',7.2,color=MUTED)
     return p
 

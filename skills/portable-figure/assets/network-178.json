@@ -1,0 +1,237 @@
+{
+  "schema": "portable-architecture-layout/1",
+  "mm": 178,
+  "height": 202,
+  "boxes": {
+    "seed": [
+      6,
+      30,
+      65,
+      25
+    ],
+    "prior": [
+      6,
+      80,
+      65,
+      25
+    ],
+    "select": [
+      89.0,
+      65,
+      86.64173228346458,
+      26
+    ],
+    "mix": [
+      196.6417322834646,
+      65,
+      86.64173228346458,
+      26
+    ],
+    "add": [
+      304.2834645669292,
+      65,
+      86.64173228346458,
+      26
+    ],
+    "estimate": [
+      411.9251968503937,
+      65,
+      86.64173228346458,
+      26
+    ],
+    "context": [
+      196.6417322834646,
+      23,
+      86.64173228346458,
+      24
+    ]
+  },
+  "wires": {
+    "initial": [
+      [
+        71,
+        42.5
+      ],
+      [
+        80,
+        42.5
+      ],
+      [
+        80,
+        71.5
+      ],
+      [
+        89.0,
+        71.5
+      ]
+    ],
+    "teaching": [
+      [
+        71,
+        92.5
+      ],
+      [
+        80,
+        92.5
+      ],
+      [
+        80,
+        84.5
+      ],
+      [
+        89.0,
+        84.5
+      ]
+    ],
+    "process": [
+      [
+        175.6417322834646,
+        78.0
+      ],
+      [
+        196.6417322834646,
+        78.0
+      ]
+    ],
+    "altered": [
+      [
+        283.2834645669292,
+        78.0
+      ],
+      [
+        304.2834645669292,
+        78.0
+      ]
+    ],
+    "write": [
+      [
+        390.9251968503938,
+        78.0
+      ],
+      [
+        411.9251968503937,
+        78.0
+      ]
+    ],
+    "guide": [
+      [
+        239.9625984251969,
+        47
+      ],
+      [
+        239.9625984251969,
+        65
+      ]
+    ],
+    "direct": [
+      [
+        148.78279527559056,
+        91
+      ],
+      [
+        148.78279527559056,
+        110
+      ],
+      [
+        331.1424015748032,
+        110
+      ],
+      [
+        331.1424015748032,
+        91
+      ]
+    ],
+    "reuse": [
+      [
+        455.246062992126,
+        91
+      ],
+      [
+        455.246062992126,
+        132
+      ],
+      [
+        115.85893700787402,
+        132
+      ],
+      [
+        115.85893700787402,
+        91
+      ]
+    ]
+  },
+  "notes": [
+    {
+      "id": "mark1",
+      "x": 6,
+      "y": 13,
+      "text": "A conditional residual update",
+      "style": "heading",
+      "anchor": "start"
+    },
+    {
+      "id": "mark2",
+      "x": 498.5669291338583,
+      "y": 13,
+      "text": "SYNTHETIC",
+      "style": "note",
+      "anchor": "end"
+    },
+    {
+      "id": "repeat",
+      "x": 304.2834645669292,
+      "y": 33,
+      "text": "Mix ×3 shared",
+      "style": "line",
+      "anchor": "start"
+    },
+    {
+      "id": "mark4",
+      "x": 304.2834645669292,
+      "y": 45,
+      "text": "Same context at every mix.",
+      "style": "note",
+      "anchor": "start"
+    },
+    {
+      "id": "mark5",
+      "x": 250.46259842519686,
+      "y": 104,
+      "text": "Identity bypass",
+      "style": "label",
+      "anchor": "middle"
+    },
+    {
+      "id": "mark6",
+      "x": 304.2834645669292,
+      "y": 126,
+      "text": "Lag 1",
+      "style": "label",
+      "anchor": "middle"
+    },
+    {
+      "id": "mark7",
+      "x": 6,
+      "y": 152,
+      "text": "Each edge carries a vector of width D. Repeat Mix, not the sum or the skip.",
+      "style": "line",
+      "anchor": "start"
+    },
+    {
+      "id": "mark8",
+      "x": 6,
+      "y": 168,
+      "text": "Start with the initial estimate. At inference, each subsequent step uses only the previous output and known context.",
+      "style": "note",
+      "anchor": "start"
+    },
+    {
+      "id": "mark9",
+      "x": 6,
+      "y": 183,
+      "text": "Training may substitute the preceding target for that previous estimate. The current target is never an input.",
+      "style": "note",
+      "anchor": "start"
+    }
+  ]
+}

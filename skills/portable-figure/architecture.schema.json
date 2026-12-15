@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable architecture and layout",
+  "description": "Format screen only. Run scripts/architecture.py for port, mode, visibility, shape, route and repeat checks. Inspect the source and both renderers separately.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,58}$",
+      "not": {
+        "const": "paper"
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "port": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,58}\\.[A-Za-z][A-Za-z0-9_-]{0,58}$"
+    },
+    "ports": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,58}$",
+        "not": {
+          "const": "paper"
+        }
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "type": {
+          "enum": [
+            "io",
+            "map",
+            "state",
+            "merge",
+            "choice",
+            "plain"
+          ]
+        },
+        "inputs": {
+          "$ref": "#/$defs/ports"
+        },
+        "outputs": {
+          "$ref": "#/$defs/ports"
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type",
+        "inputs",
+        "outputs",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/port"
+        },
+        "to": {
+          "$ref": "#/$defs/port"
+        },
+        "kind": {
+          "enum": [
+            "data",
+            "state",
+            "component",
+            "skip",
+            "condition",
+            "feedback"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "train",
+            "infer",
+            "both"
+          ]
+        },
+        "lag": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "kind",
+        "mode",
+        "lag",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "copies": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "weights": {
+          "enum": [
+            "shared",
+            "distinct",
+            "mixed",
+            "not-stated"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "members",
+        "copies",
+        "weights",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number",
+          "exclusiveMinimum": -10000000,
+          "exclusiveMaximum": 10000000
+        },
+        "y": {
+          "type": "number",
+          "exclusiveMinimum": -10000000,
+          "exclusiveMaximum": 10000000
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "style": {
+          "enum": [
+            "heading",
+            "line",
+            "note",
+            "label"
+          ]
+        },
+        "anchor": {
+          "enum": [
+            "start",
+            "middle",
+            "end"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "text",
+        "style",
+        "anchor"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "portable-architecture/1"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/text"
+        },
+        "rights": {
+          "$ref": "#/$defs/text"
+        },
+        "change": {
+          "$ref": "#/$defs/text"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "minItems": 1,
+          "maxItems": 500
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "minItems": 1,
+          "maxItems": 500
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scope"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema",
+        "title",
+        "source",
+        "rights",
+        "change",
+        "nodes",
+        "edges",
+        "scopes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "portable-architecture-layout/1"
+        },
+        "mm": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 300
+        },
+        "height": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 1200
+        },
+        "boxes": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,58}$",
+            "not": {
+              "const": "paper"
+            }
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": -10000000,
+              "exclusiveMaximum": 10000000
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "wires": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,58}$",
+            "not": {
+              "const": "paper"
+            }
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": -10000000,
+                "exclusiveMaximum": 10000000
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2,
+            "maxItems": 25
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema",
+        "mm",
+        "height",
+        "boxes",
+        "wires",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

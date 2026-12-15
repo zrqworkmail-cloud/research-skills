@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="artboard" width="85mm" height="103.716667mm" viewBox="0 0 240.944882 294" role="img" aria-labelledby="title description" data-kind="original">
+  <title id="title">A conditional residual update</title>
+  <desc id="description">Synthetic example. All arrays are vectors of width D. One step means one iteration of the outer sequence. | Original training example for local use and adaptation; no external assets or experiment data. | New conceptual graph, not a trained model or a performance claim.</desc>
+  <g id="group-paper" data-role="ink">
+    <rect id="item-paper-1" x="0" y="0" width="240.944882" height="294" fill="#FFFFFF" stroke="none" />
+  </g>
+  <g id="group-seed" data-role="node" data-node="seed">
+    <rect id="item-seed-1" x="14" y="27" width="87" height="23" fill="#FFFFFF" stroke="#172836" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-seed-2" x="57.5" y="36.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Initial</text>
+    <text id="item-seed-3" x="57.5" y="45.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">estimate</text>
+  </g>
+  <g id="group-prior" data-role="node" data-node="prior">
+    <rect id="item-prior-1" x="129" y="27" width="87" height="23" rx="1.5" fill="#F3ECFA" stroke="#704D8E" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-prior-2" x="172.5" y="36.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Prior truth</text>
+    <text id="item-prior-3" x="172.5" y="45.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">training only</text>
+  </g>
+  <g id="group-select" data-role="node" data-node="select">
+    <rect id="item-select-1" x="38" y="72" width="88" height="25" rx="1.5" fill="#F3ECFA" stroke="#704D8E" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-select-2" x="82" y="82.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Select</text>
+    <text id="item-select-3" x="82" y="91.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">source</text>
+  </g>
+  <g id="group-context" data-role="node" data-node="context">
+    <rect id="item-context-1" x="149" y="120" width="68" height="24" fill="#FFFFFF" stroke="#172836" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-context-2" x="183" y="129.9075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Known</text>
+    <text id="item-context-3" x="183" y="138.9075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">context</text>
+  </g>
+  <g id="group-mix" data-role="node" data-node="mix">
+    <rect id="item-mix-1" x="38" y="120" width="88" height="24" rx="1.5" fill="#E6F0F8" stroke="#125D92" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-mix-2" x="82" y="134.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Mix</text>
+  </g>
+  <g id="group-add" data-role="node" data-node="add">
+    <rect id="item-add-1" x="38" y="167" width="88" height="25" fill="#FFF1DF" stroke="#905018" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-add-2" x="82" y="177.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Add</text>
+    <text id="item-add-3" x="82" y="186.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">residual</text>
+  </g>
+  <g id="group-estimate" data-role="node" data-node="estimate">
+    <rect id="item-estimate-1" x="38" y="213" width="88" height="25" rx="1.5" fill="#E4F3EF" stroke="#08756E" stroke-width="0.65" stroke-linejoin="round" />
+    <text id="item-estimate-2" x="82" y="223.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">Output</text>
+    <text id="item-estimate-3" x="82" y="232.4075" font-size="7.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">at t</text>
+  </g>
+  <g id="arrow-initial" data-role="arrow" data-kind="control" data-source="seed" data-target="select">
+    <polyline id="item-initial-1" points="57.5,50 57.5,61 67.04,61 67.04,69.855" fill="none" stroke="#704D8E" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="1.4 1.35" />
+    <polygon id="item-initial-2" points="65.39,68.7 67.04,72 68.69,68.7" fill="#704D8E" stroke="none" />
+  </g>
+  <g id="arrow-teaching" data-role="arrow" data-kind="control" data-source="prior" data-target="select">
+    <polyline id="item-teaching-1" points="172.5,50 172.5,61 99.6,61 99.6,69.855" fill="none" stroke="#704D8E" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="1.4 1.35" />
+    <polygon id="item-teaching-2" points="97.95,68.7 99.6,72 101.25,68.7" fill="#704D8E" stroke="none" />
+  </g>
+  <g id="arrow-process" data-role="arrow" data-kind="data" data-source="select" data-target="mix">
+    <polyline id="item-process-1" points="82,97 82,117.855" fill="none" stroke="#172836" stroke-width="0.77" stroke-linejoin="round" />
+    <polygon id="item-process-2" points="80.35,116.7 82,120 83.65,116.7" fill="#172836" stroke="none" />
+  </g>
+  <g id="arrow-guide" data-role="arrow" data-kind="data" data-source="context" data-target="mix">
+    <polyline id="item-guide-1" points="149,132 128.145,132" fill="none" stroke="#08756E" stroke-width="0.94" stroke-linejoin="round" />
+    <polygon id="item-guide-2" points="129.3,130.35 126,132 129.3,133.65" fill="#08756E" stroke="none" />
+  </g>
+  <g id="arrow-altered" data-role="arrow" data-kind="data" data-source="mix" data-target="add">
+    <polyline id="item-altered-1" points="82,144 82,164.855" fill="none" stroke="#08756E" stroke-width="0.88" stroke-linejoin="round" />
+    <polygon id="item-altered-2" points="80.35,163.7 82,167 83.65,163.7" fill="#08756E" stroke="none" />
+  </g>
+  <g id="arrow-direct" data-role="arrow" data-kind="residual" data-source="select" data-target="add">
+    <polyline id="item-direct-1" points="38,84.5 12,84.5 12,179.5 35.855,179.5" fill="none" stroke="#125D92" stroke-width="0.75" stroke-linejoin="round" stroke-dasharray="3.6 1.6" />
+    <polygon id="item-direct-2" points="34.7,181.15 38,179.5 34.7,177.85" fill="#125D92" stroke="none" />
+  </g>
+  <g id="arrow-write" data-role="arrow" data-kind="data" data-source="add" data-target="estimate">
+    <polyline id="item-write-1" points="82,192 82,210.855" fill="none" stroke="#172836" stroke-width="0.77" stroke-linejoin="round" />
+    <polygon id="item-write-2" points="80.35,209.7 82,213 83.65,209.7" fill="#172836" stroke="none" />
+  </g>
+  <g id="arrow-reuse" data-role="arrow" data-kind="control" data-source="estimate" data-target="select">
+    <polyline id="item-reuse-1" points="126,225.5 233,225.5 233,84.5 128.145,84.5" fill="none" stroke="#AD4919" stroke-width="0.83" stroke-linejoin="round" stroke-dasharray="4 1.65" />
+    <polygon id="item-reuse-2" points="129.3,82.85 126,84.5 129.3,86.15" fill="#AD4919" stroke="none" />
+  </g>
+  <g id="group-mark1" data-role="caption">
+    <text id="item-mark1-1" x="6" y="13" font-size="9.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">A conditional residual update</text>
+  </g>
+  <g id="group-mark2" data-role="caption">
+    <text id="item-mark2-1" x="234.944882" y="13" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="end" fill="#475C69" xml:space="preserve">SYNTHETIC</text>
+  </g>
+  <g id="group-mark3" data-role="caption">
+    <text id="item-mark3-1" x="148" y="92" font-size="7.4" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#125D92" xml:space="preserve">Lag 1</text>
+  </g>
+  <g id="group-repeat" data-role="caption">
+    <text id="item-repeat-1" x="149" y="165" font-size="8.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Mix ×3 shared</text>
+  </g>
+  <g id="group-mark5" data-role="caption">
+    <text id="item-mark5-1" x="149" y="177" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Same context</text>
+  </g>
+  <g id="group-mark6" data-role="caption">
+    <text id="item-mark6-1" x="149" y="188" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">at every mix.</text>
+  </g>
+  <g id="group-mark7" data-role="caption">
+    <text id="item-mark7-1" x="6" y="255" font-size="7.4" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#125D92" xml:space="preserve">Identity bypass: keep the selected input.</text>
+  </g>
+  <g id="group-mark8" data-role="caption">
+    <text id="item-mark8-1" x="6" y="268" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Start with the initial estimate. At inference, the selector</text>
+  </g>
+  <g id="group-mark9" data-role="caption">
+    <text id="item-mark9-1" x="6" y="280" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">then takes prior output, not truth. All vectors have width D.</text>
+  </g>
+</svg>
