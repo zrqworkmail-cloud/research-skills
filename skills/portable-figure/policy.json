@@ -1,0 +1,31 @@
+{
+  "schema": "portable-figure-policy/1",
+  "edition": "1.1.0",
+  "spec": "portable-figure/1",
+  "truth": "portable-truth/1",
+  "review": [
+    "references/1-geometry.md",
+    "references/2-ink.md",
+    "references/3-proof.md",
+    "references/4-teaching.md",
+    "references/5-transfer.md"
+  ],
+  "evidence": [
+    "measured-redraw",
+    "visual-redraw",
+    "readable-reflow",
+    "original"
+  ],
+  "minimumPt": {
+    "body": 7,
+    "index": 5,
+    "line": 0.25
+  },
+  "exampleWidthsMM": [
+    178,
+    85
+  ],
+  "stressRule": "A failing reduction requires a separate reflow or explicit non-approval, not an exception.",
+  "providers": [],
+  "offline": true
+}

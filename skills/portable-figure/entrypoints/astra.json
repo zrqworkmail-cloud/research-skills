@@ -1,0 +1,6 @@
+{
+  "schema": "portable-entry/1",
+  "name": "astra",
+  "policy": "portable-figure-policy/1",
+  "spec": "portable-figure/1"
+}

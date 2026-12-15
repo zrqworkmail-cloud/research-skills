@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="artboard" width="85mm" height="61.875mm" viewBox="0 0 680 495" role="img" aria-labelledby="title description" data-kind="original">
+  <title id="title">Asynchronous boundaries</title>
+  <desc id="description">Original synthetic teaching fixture. Irregular sample times, normalized values, no learned results. | Original component example; no third-party artwork or data. | One strongest absolute step per channel.</desc>
+  <g id="group-paper" data-role="ink">
+    <rect id="item-paper-1" x="0" y="0" width="680" height="495" fill="#FFFFFF" stroke="none" />
+  </g>
+  <g id="group-head" data-role="caption">
+    <text id="item-head-1" x="20" y="39" font-size="30" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#12263B" xml:space="preserve">Asynchronous boundaries</text>
+    <text id="item-head-2" x="20" y="73" font-size="22" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#4F6074" xml:space="preserve">Synthetic example · largest step per row</text>
+  </g>
+  <g id="group-stream1" data-role="node" data-node="stream1">
+    <rect id="item-stream1-1" x="17" y="97" width="646" height="96" fill="#F3F7FA" stroke="none" />
+    <text id="item-stream1-2" x="29" y="140" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#12263B" xml:space="preserve">A</text>
+    <text id="item-stream1-3" x="29" y="168" font-size="21" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#146855" xml:space="preserve">k=3</text>
+    <polyline id="item-stream1-4" points="104,160.84 135.470588,159.52 166.941176,161.28 198.411765,129.16 261.352941,131.8 324.294118,131.36 355.764706,134 418.705882,133.12 450.176471,134.88 513.117647,130.92 544.588235,132.68 639,131.36" fill="none" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-5" cx="104" cy="160.84" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-6" cx="135.470588" cy="159.52" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-7" cx="166.941176" cy="161.28" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-8" cx="198.411765" cy="129.16" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-9" cx="261.352941" cy="131.8" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-10" cx="324.294118" cy="131.36" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-11" cx="355.764706" cy="134" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-12" cx="418.705882" cy="133.12" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-13" cx="450.176471" cy="134.88" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-14" cx="513.117647" cy="130.92" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-15" cx="544.588235" cy="132.68" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream1-16" cx="639" cy="131.36" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+  </g>
+  <g id="group-auto1" data-role="guide">
+    <polyline id="item-auto1-1" points="182.676471,111 182.676471,179" fill="none" stroke="#146855" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="8 4" />
+    <polygon id="item-auto1-2" points="176.676471,104 188.676471,104 182.676471,113" fill="#146855" stroke="none" />
+  </g>
+  <g id="group-stream2" data-role="node" data-node="stream2">
+    <rect id="item-stream2-1" x="17" y="211" width="646" height="96" fill="#F3F7FA" stroke="none" />
+    <text id="item-stream2-2" x="29" y="254" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#12263B" xml:space="preserve">B</text>
+    <text id="item-stream2-3" x="29" y="282" font-size="21" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#146855" xml:space="preserve">k=8</text>
+    <polyline id="item-stream2-4" points="104,241.84 135.470588,240.08 166.941176,243.6 198.411765,241.4 261.352941,242.28 324.294118,244.92 355.764706,244.04 418.705882,245.36 450.176471,273.96 513.117647,273.08 544.588235,274.4 639,272.2" fill="none" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-5" cx="104" cy="241.84" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-6" cx="135.470588" cy="240.08" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-7" cx="166.941176" cy="243.6" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-8" cx="198.411765" cy="241.4" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-9" cx="261.352941" cy="242.28" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-10" cx="324.294118" cy="244.92" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-11" cx="355.764706" cy="244.04" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-12" cx="418.705882" cy="245.36" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-13" cx="450.176471" cy="273.96" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-14" cx="513.117647" cy="273.08" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-15" cx="544.588235" cy="274.4" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream2-16" cx="639" cy="272.2" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+  </g>
+  <g id="group-auto2" data-role="guide">
+    <polyline id="item-auto2-1" points="434.441176,225 434.441176,293" fill="none" stroke="#146855" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="8 4" />
+    <polygon id="item-auto2-2" points="428.441176,218 440.441176,218 434.441176,227" fill="#146855" stroke="none" />
+  </g>
+  <g id="group-stream3" data-role="node" data-node="stream3">
+    <rect id="item-stream3-1" x="17" y="325" width="646" height="96" fill="#F3F7FA" stroke="none" />
+    <text id="item-stream3-2" x="29" y="368" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#12263B" xml:space="preserve">C</text>
+    <text id="item-stream3-3" x="29" y="396" font-size="21" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#146855" xml:space="preserve">k=5</text>
+    <polyline id="item-stream3-4" points="104,388.84 135.470588,387.52 166.941176,384.88 198.411765,387.52 261.352941,386.2 324.294118,362 355.764706,359.8 418.705882,360.68 450.176471,359.36 513.117647,359.8 544.588235,362 639,357.6" fill="none" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-5" cx="104" cy="388.84" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-6" cx="135.470588" cy="387.52" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-7" cx="166.941176" cy="384.88" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-8" cx="198.411765" cy="387.52" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-9" cx="261.352941" cy="386.2" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-10" cx="324.294118" cy="362" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-11" cx="355.764706" cy="359.8" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-12" cx="418.705882" cy="360.68" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-13" cx="450.176471" cy="359.36" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-14" cx="513.117647" cy="359.8" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-15" cx="544.588235" cy="362" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+    <circle id="item-stream3-16" cx="639" cy="357.6" r="4.95" fill="#FFFFFF" stroke="#12263B" stroke-width="2.65" stroke-linejoin="round" />
+  </g>
+  <g id="group-auto3" data-role="guide">
+    <polyline id="item-auto3-1" points="292.823529,339 292.823529,407" fill="none" stroke="#146855" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="8 4" />
+    <polygon id="item-auto3-2" points="286.823529,332 298.823529,332 292.823529,341" fill="#146855" stroke="none" />
+  </g>
+  <g id="group-key" data-role="legend">
+    <polyline id="item-key-1" points="24,465 59,465" fill="none" stroke="#146855" stroke-width="3.6" stroke-linejoin="round" stroke-dasharray="8 4" />
+    <text id="item-key-2" x="69" y="474" font-size="21" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#146855" xml:space="preserve">Automatic cut</text>
+    <text id="item-key-3" x="282" y="474" font-size="21" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#12263B" xml:space="preserve">k = points before the cut</text>
+  </g>
+</svg>

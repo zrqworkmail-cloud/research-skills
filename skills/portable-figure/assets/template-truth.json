@@ -1,0 +1,49 @@
+{
+  "schema": "portable-truth/1",
+  "nodes": [
+    "in",
+    "map",
+    "sum"
+  ],
+  "edges": [
+    [
+      "data",
+      "in",
+      "map"
+    ],
+    [
+      "data",
+      "map",
+      "sum"
+    ],
+    [
+      "residual",
+      "in",
+      "sum"
+    ]
+  ],
+  "labels": [
+    "Main path and bypass",
+    "Input",
+    "Transform",
+    "Add",
+    "Bypass"
+  ],
+  "inside": [
+    [
+      "item-in-2",
+      "item-in-1",
+      6
+    ],
+    [
+      "item-map-2",
+      "item-map-1",
+      6
+    ],
+    [
+      "item-sum-2",
+      "item-sum-1",
+      6
+    ]
+  ]
+}

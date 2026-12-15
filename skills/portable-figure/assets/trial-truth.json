@@ -1,0 +1,53 @@
+{
+  "schema": "portable-truth/1",
+  "nodes": [
+    "stream1",
+    "stream2",
+    "stream3"
+  ],
+  "edges": [],
+  "labels": [
+    "Asynchronous boundaries",
+    "Synthetic example · largest step per row",
+    "A",
+    "k=3",
+    "B",
+    "k=8",
+    "C",
+    "k=5",
+    "Automatic cut",
+    "Trial k=5 · automatic kept"
+  ],
+  "inside": [
+    [
+      "item-stream1-2",
+      "item-stream1-1",
+      1
+    ],
+    [
+      "item-stream1-3",
+      "item-stream1-1",
+      1
+    ],
+    [
+      "item-stream2-2",
+      "item-stream2-1",
+      1
+    ],
+    [
+      "item-stream2-3",
+      "item-stream2-1",
+      1
+    ],
+    [
+      "item-stream3-2",
+      "item-stream3-1",
+      1
+    ],
+    [
+      "item-stream3-3",
+      "item-stream3-1",
+      1
+    ]
+  ]
+}

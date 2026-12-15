@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="artboard" width="85mm" height="35.75mm" viewBox="0 0 680 286" role="img" aria-labelledby="title description" data-kind="original">
+  <title id="title">An original three-node data path with a curved skip</title>
+  <desc id="description">Original illustrative computation; not an experimental result. | Original component study; no external artwork or data. | Editable reference template with role-specific links.</desc>
+  <g id="group-paper" data-role="ink">
+    <rect id="item-paper-1" x="0" y="0" width="680" height="286" fill="#FFFFFF" stroke="none" />
+  </g>
+  <g id="group-guide" data-role="caption">
+    <text id="item-guide-1" x="20" y="41" font-size="29" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#152A3B" xml:space="preserve">Main path and bypass</text>
+  </g>
+  <g id="arrow-edge1" data-role="arrow" data-kind="data" data-source="in" data-target="map">
+    <polyline id="item-edge1-1" points="167,202 248,202" fill="none" stroke="#134F71" stroke-width="2.65" stroke-linejoin="round" />
+    <polygon id="item-edge1-2" points="246,196.5 258,202 246,207.5" fill="#134F71" stroke="none" />
+  </g>
+  <g id="arrow-edge2" data-role="arrow" data-kind="data" data-source="map" data-target="sum">
+    <polyline id="item-edge2-1" points="421,202 500,202" fill="none" stroke="#134F71" stroke-width="2.65" stroke-linejoin="round" />
+    <polygon id="item-edge2-2" points="498,196.5 510,202 498,207.5" fill="#134F71" stroke="none" />
+  </g>
+  <g id="arrow-skip" data-role="arrow" data-kind="residual" data-source="in" data-target="sum">
+    <path id="item-skip-1" d="M 95,161 C 95,114 158,86 239,86 445,86 580,86 580,151" fill="none" stroke="#9E4C23" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" />
+    <polygon id="item-skip-2" points="574,148 580,160 586,148" fill="#9E4C23" stroke="none" />
+  </g>
+  <g id="group-in" data-role="node" data-node="in">
+    <rect id="item-in-1" x="23" y="161" width="144" height="82" rx="7" fill="#EFF4F8" stroke="#134F71" stroke-width="2" stroke-linejoin="round" />
+    <text id="item-in-2" x="95" y="210" font-size="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#134F71" xml:space="preserve">Input</text>
+  </g>
+  <g id="group-map" data-role="node" data-node="map">
+    <rect id="item-map-1" x="258" y="161" width="163" height="82" rx="7" fill="#E4F2ED" stroke="#0A695D" stroke-width="2" stroke-linejoin="round" />
+    <text id="item-map-2" x="339.5" y="210" font-size="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#0A695D" xml:space="preserve">Transform</text>
+  </g>
+  <g id="group-sum" data-role="node" data-node="sum">
+    <rect id="item-sum-1" x="510" y="161" width="140" height="82" rx="7" fill="#EFF4F8" stroke="#134F71" stroke-width="2" stroke-linejoin="round" />
+    <text id="item-sum-2" x="580" y="210" font-size="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#134F71" xml:space="preserve">Add</text>
+  </g>
+  <g id="group-key" data-role="legend">
+    <text id="item-key-1" x="341" y="128" font-size="22" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#9E4C23" xml:space="preserve">Bypass</text>
+  </g>
+</svg>
