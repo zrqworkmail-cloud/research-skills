@@ -1,6 +1,6 @@
 {
   "schema": "portable-figure-policy/1",
-  "edition": "1.3.0",
+  "edition": "1.4.0",
   "spec": "portable-figure/1",
   "truth": "portable-truth/1",
   "review": [
@@ -47,6 +47,15 @@
     "references": [
       "references/9-architecture.md",
       "references/10-traces.md"
+    ]
+  },
+  "positions": {
+    "index": "portable-index-study/1",
+    "ledger": "portable-index-map/1",
+    "table": "portable-scorecard/1",
+    "tally": "portable-score-tally/1",
+    "references": [
+      "references/11-indexing.md"
     ]
   }
 }

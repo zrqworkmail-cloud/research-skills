@@ -1,0 +1,121 @@
+{
+  "schema": "portable-scorecard/1",
+  "source": "Independent synthetic illustration. No trial results.",
+  "split": "synthetic",
+  "protocol": "A single fictional evaluation on four conditions",
+  "precision": "printed",
+  "methods": [
+    "North",
+    "South"
+  ],
+  "metrics": {
+    "Loss": {
+      "direction": "min",
+      "unit": "relative units"
+    },
+    "Correct": {
+      "direction": "max",
+      "unit": "percent"
+    }
+  },
+  "ties": "credit-each",
+  "rows": [
+    {
+      "key": "caseA",
+      "kind": "detail",
+      "cells": {
+        "North": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.20",
+            "Correct": "75"
+          }
+        },
+        "South": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.30",
+            "Correct": "80"
+          }
+        }
+      }
+    },
+    {
+      "key": "caseB",
+      "kind": "detail",
+      "cells": {
+        "North": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.12",
+            "Correct": "90"
+          }
+        },
+        "South": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.12",
+            "Correct": "87"
+          }
+        }
+      }
+    },
+    {
+      "key": "caseC",
+      "kind": "detail",
+      "cells": {
+        "North": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.41",
+            "Correct": "74"
+          }
+        },
+        "South": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.29",
+            "Correct": "76"
+          }
+        }
+      }
+    },
+    {
+      "key": "caseD",
+      "kind": "detail",
+      "cells": {
+        "North": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.16",
+            "Correct": "85"
+          }
+        },
+        "South": {
+          "status": "timeout",
+          "values": null
+        }
+      }
+    },
+    {
+      "key": "summaryABC",
+      "kind": "summary",
+      "cells": {
+        "North": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.243",
+            "Correct": "79.7"
+          }
+        },
+        "South": {
+          "status": "ok",
+          "values": {
+            "Loss": "0.237",
+            "Correct": "81.0"
+          }
+        }
+      }
+    }
+  ]
+}

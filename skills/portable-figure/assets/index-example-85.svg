@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="artboard" width="85mm" height="88.9mm" viewBox="0 0 240.944882 252" role="img" aria-labelledby="title description" data-kind="original">
+  <title id="title">How ten positions become windows and a phase grid</title>
+  <desc id="description">Constructed positional example, no measured performance or external assets. | Original synthetic example; no third-party figures. | Synthetic positions only; three separate views. Padding is not an observation.</desc>
+  <g id="group-paper" data-role="ink">
+    <rect id="item-paper-1" x="0" y="0" width="240.944882" height="252" fill="#FFFFFF" stroke="none" />
+  </g>
+  <g id="group-title" data-role="caption">
+    <text id="item-title-1" x="5" y="12" font-size="8.5" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Source indices 1 to 10</text>
+    <text id="item-title-2" x="235.944882" y="12" font-size="7.25" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="end" fill="#475C69" xml:space="preserve">Independent views</text>
+    <polyline id="item-title-3" points="5,19 235.944882,19" fill="none" stroke="#D8E0E5" stroke-width="0.65" stroke-linejoin="round" />
+    <polyline id="item-title-4" points="5,142 235.944882,142" fill="none" stroke="#D8E0E5" stroke-width="0.65" stroke-linejoin="round" />
+  </g>
+  <g id="group-label0" data-role="caption">
+    <text id="item-label0-1" x="5" y="32" font-size="8.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">a   Overlap</text>
+  </g>
+  <g id="group-p0row0" data-role="node" data-node="p0row0">
+    <rect id="item-p0row0-1" x="5" y="39" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row0-2" x="17.5" y="47.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">1</text>
+    <rect id="item-p0row0-3" x="30" y="39" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row0-4" x="42.5" y="47.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">2</text>
+    <rect id="item-p0row0-5" x="55" y="39" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row0-6" x="67.5" y="47.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">3</text>
+  </g>
+  <g id="group-p0row1" data-role="node" data-node="p0row1">
+    <rect id="item-p0row1-1" x="5" y="51" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row1-2" x="17.5" y="59.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">3</text>
+    <rect id="item-p0row1-3" x="30" y="51" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row1-4" x="42.5" y="59.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">4</text>
+    <rect id="item-p0row1-5" x="55" y="51" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row1-6" x="67.5" y="59.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">5</text>
+  </g>
+  <g id="group-p0row2" data-role="node" data-node="p0row2">
+    <rect id="item-p0row2-1" x="5" y="63" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row2-2" x="17.5" y="71.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">5</text>
+    <rect id="item-p0row2-3" x="30" y="63" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row2-4" x="42.5" y="71.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">6</text>
+    <rect id="item-p0row2-5" x="55" y="63" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row2-6" x="67.5" y="71.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">7</text>
+  </g>
+  <g id="group-p0row3" data-role="node" data-node="p0row3">
+    <rect id="item-p0row3-1" x="5" y="75" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row3-2" x="17.5" y="83.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">7</text>
+    <rect id="item-p0row3-3" x="30" y="75" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row3-4" x="42.5" y="83.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">8</text>
+    <rect id="item-p0row3-5" x="55" y="75" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row3-6" x="67.5" y="83.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">9</text>
+  </g>
+  <g id="group-p0row4" data-role="node" data-node="p0row4">
+    <rect id="item-p0row4-1" x="5" y="87" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row4-2" x="17.5" y="95.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">9</text>
+    <rect id="item-p0row4-3" x="30" y="87" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row4-4" x="42.5" y="95.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">10</text>
+    <rect id="item-p0row4-5" x="55" y="87" width="25" height="12" fill="#E5F2F1" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p0row4-6" x="67.5" y="95.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">10</text>
+    <polyline id="item-p0row4-7" points="56.5,97.6 78.5,97.6" fill="none" stroke="#08756E" stroke-width="0.7" stroke-linejoin="round" />
+  </g>
+  <g id="group-caption0" data-role="caption">
+    <text id="item-caption0-1" x="5" y="123" font-size="7.25" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#08756E" xml:space="preserve">Stride = 2</text>
+    <text id="item-caption0-2" x="5" y="135" font-size="7.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Bar = tail copy</text>
+  </g>
+  <g id="group-label1" data-role="caption">
+    <text id="item-label1-1" x="125.472441" y="32" font-size="8.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">b   Mask</text>
+  </g>
+  <g id="group-p1row0" data-role="node" data-node="p1row0">
+    <rect id="item-p1row0-1" x="125.472441" y="39" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row0-2" x="137.972441" y="47.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">1</text>
+    <rect id="item-p1row0-3" x="150.472441" y="39" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row0-4" x="162.972441" y="47.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">2</text>
+  </g>
+  <g id="group-p1row1" data-role="node" data-node="p1row1">
+    <rect id="item-p1row1-1" x="125.472441" y="51" width="25" height="12" fill="#FDEEDC" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row1-2" x="137.972441" y="59.5" font-size="7.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#AD4919" xml:space="preserve">M</text>
+    <rect id="item-p1row1-3" x="150.472441" y="51" width="25" height="12" fill="#FDEEDC" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row1-4" x="162.972441" y="59.5" font-size="7.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#AD4919" xml:space="preserve">M</text>
+  </g>
+  <g id="group-p1row2" data-role="node" data-node="p1row2">
+    <rect id="item-p1row2-1" x="125.472441" y="63" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row2-2" x="137.972441" y="71.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">5</text>
+    <rect id="item-p1row2-3" x="150.472441" y="63" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row2-4" x="162.972441" y="71.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">6</text>
+  </g>
+  <g id="group-p1row3" data-role="node" data-node="p1row3">
+    <rect id="item-p1row3-1" x="125.472441" y="75" width="25" height="12" fill="#FDEEDC" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row3-2" x="137.972441" y="83.5" font-size="7.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#AD4919" xml:space="preserve">M</text>
+    <rect id="item-p1row3-3" x="150.472441" y="75" width="25" height="12" fill="#FDEEDC" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row3-4" x="162.972441" y="83.5" font-size="7.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="middle" fill="#AD4919" xml:space="preserve">M</text>
+  </g>
+  <g id="group-p1row4" data-role="node" data-node="p1row4">
+    <rect id="item-p1row4-1" x="125.472441" y="87" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row4-2" x="137.972441" y="95.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">9</text>
+    <rect id="item-p1row4-3" x="150.472441" y="87" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p1row4-4" x="162.972441" y="95.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">10</text>
+  </g>
+  <g id="group-caption1" data-role="caption">
+    <text id="item-caption1-1" x="125.472441" y="123" font-size="7.25" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#AD4919" xml:space="preserve">M = withheld</text>
+    <text id="item-caption1-2" x="125.472441" y="135" font-size="7.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">No shared positions</text>
+  </g>
+  <g id="group-label2" data-role="caption">
+    <text id="item-label2-1" x="5" y="154" font-size="8.2" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">c   Phase grid</text>
+  </g>
+  <g id="group-p2row0" data-role="node" data-node="p2row0">
+    <rect id="item-p2row0-1" x="5" y="161" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row0-2" x="17.5" y="169.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">1</text>
+    <rect id="item-p2row0-3" x="30" y="161" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row0-4" x="42.5" y="169.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">4</text>
+    <rect id="item-p2row0-5" x="55" y="161" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row0-6" x="67.5" y="169.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">7</text>
+    <rect id="item-p2row0-7" x="80" y="161" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row0-8" x="92.5" y="169.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">10</text>
+  </g>
+  <g id="group-p2row1" data-role="node" data-node="p2row1">
+    <rect id="item-p2row1-1" x="5" y="173" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row1-2" x="17.5" y="181.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">2</text>
+    <rect id="item-p2row1-3" x="30" y="173" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row1-4" x="42.5" y="181.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">5</text>
+    <rect id="item-p2row1-5" x="55" y="173" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row1-6" x="67.5" y="181.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">8</text>
+    <rect id="item-p2row1-7" x="80" y="173" width="25" height="12" fill="#F2F4F6" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <polyline id="item-p2row1-8" points="82,183 103,175" fill="none" stroke="#475C69" stroke-width="0.6" stroke-linejoin="round" />
+  </g>
+  <g id="group-p2row2" data-role="node" data-node="p2row2">
+    <rect id="item-p2row2-1" x="5" y="185" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row2-2" x="17.5" y="193.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">3</text>
+    <rect id="item-p2row2-3" x="30" y="185" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row2-4" x="42.5" y="193.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">6</text>
+    <rect id="item-p2row2-5" x="55" y="185" width="25" height="12" fill="#FFFFFF" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <text id="item-p2row2-6" x="67.5" y="193.4" font-size="7.1" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="middle" fill="#172836" xml:space="preserve">9</text>
+    <rect id="item-p2row2-7" x="80" y="185" width="25" height="12" fill="#F2F4F6" stroke="#D8E0E5" stroke-width="0.5" stroke-linejoin="round" />
+    <polyline id="item-p2row2-8" points="82,195 103,187" fill="none" stroke="#475C69" stroke-width="0.6" stroke-linejoin="round" />
+  </g>
+  <g id="group-caption2" data-role="caption">
+    <polyline id="item-caption2-1" points="125.472441,167 125.472441,190.725" fill="none" stroke="#125D92" stroke-width="0.75" stroke-linejoin="round" />
+    <polygon id="item-caption2-2" points="123.722441,189.5 125.472441,193 127.222441,189.5" fill="#125D92" stroke="none" />
+    <text id="item-caption2-3" x="132.472441" y="173" font-size="7.3" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#125D92" xml:space="preserve">Phase down</text>
+    <text id="item-caption2-4" x="132.472441" y="188" font-size="7.3" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Read each column</text>
+    <polyline id="item-caption2-5" points="125.472441,205 207.197441,205" fill="none" stroke="#172836" stroke-width="0.75" stroke-linejoin="round" />
+    <polygon id="item-caption2-6" points="205.972441,206.75 209.472441,205 205.972441,203.25" fill="#172836" stroke="none" />
+    <text id="item-caption2-7" x="125.472441" y="217" font-size="7.3" font-family="Liberation Sans, Arial, sans-serif" font-weight="700" font-style="normal" text-anchor="start" fill="#172836" xml:space="preserve">Segments across</text>
+    <text id="item-caption2-8" x="125.472441" y="240" font-size="7.3" font-family="Liberation Sans, Arial, sans-serif" font-weight="400" font-style="normal" text-anchor="start" fill="#475C69" xml:space="preserve">Slash = padding</text>
+  </g>
+</svg>
