@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra Research Figure"
+  short_description: "Source-based vector reconstruction and print-scale review"
+  default_prompt: "用 $astra-research-figure 复刻指定论文图，核对科学关系、图元和最终栏宽，给出可编辑稿与差异说明。"

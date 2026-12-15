@@ -11,6 +11,7 @@
 | [research-result-audit](skills/research-result-audit/SKILL.md) | 验收训练结果、loss 曲线与残差健康体检（内置 `scripts/diagnose_runs.py`）、配对复算与归档核验 | 用 `research-result-audit` 体检并核对这批三种子结果是否达到预定门槛。 |
 | [research-progress-report](skills/research-progress-report/SKILL.md) | 导师汇报、组会口播、实验复盘 | 用 `research-progress-report` 接着上次组会整理本月进展。 |
 | [research-ppt](skills/research-ppt/SKILL.md) | 科研幻灯片提纲、可编辑 PPTX、讲稿 | 用 `research-ppt` 把这份汇报稿做成 10 分钟组会 PPT，沿用我的模板。 |
+| [astra-research-figure](skills/astra-research-figure/SKILL.md) | Astra 专用：按已核验的原图重建、程序化矢量编辑、同栏审阅与差异复核 | 用 `astra-research-figure` 复刻指定 Figure，输出带来源的对照、可编辑图和缩印检查。 |
 | [gpt-research-figure](skills/gpt-research-figure/SKILL.md) | GPT / ChatGPT 专用科研绘图：精确 SVG、公式注释、张量维度图、实验图表与 GPT ImageGen 概念插图 | 用 `gpt-research-figure` 按学术配色重绘模型模块图，并逐项核对变量与张量维度。 |
 | [gemini-research-figure](skills/gemini-research-figure/SKILL.md) | Gemini 专用科研绘图：可编辑 SVG、张量维度图、实验图表与 Gemini 概念插图草稿 | 用 `gemini-research-figure` 审核或按统一比例尺重绘模块张量维度演变图。 |
 | [experiment-monitoring](skills/experiment-monitoring/SKILL.md) | 为本地、集群或远端实验创建只读监视器，展示实时进度、队列和实测耗时 | 用 `experiment-monitoring` 为当前队列生成并验证实时监视器。 |
@@ -23,6 +24,15 @@
 ## 科研全生命周期治理
 
 科研项目的参数台账、数据/张量台账、数值与结构边界、参数—数据—代码—实验追溯，以及 Plan / Execute 用户决策门，统一定义在 [research-lifecycle-governance.md](skills/ltsf-research/references/research-lifecycle-governance.md)。由 `ltsf-research` 调度，实验设计、论文阅读和结果审计按阶段引用，避免各 Skill 重复堆叠规则。
+
+## 科研绘图的三个独立入口
+
+按用户明确指定的入口一次只选一路，不串读其他路线的提示词或工具。这里的“分支”指独立 Skill 目录，不是 Git 分支、模型切换或启动新会话。直接点名技能；运行环境、工具、额度与持续模式均由宿主决定。
+
+- 指定 Astra 或“科研绘图师的复刻审查” → `astra-research-figure`。按证据决定是否可复用坐标；没有可用原图时明确降级。
+- 指定 GPT / ChatGPT 通用绘图（未指定 Astra） → `gpt-research-figure`。支持从科学契约创作新图，也支持有来源的重绘。
+- 指定 Gemini → `gemini-research-figure`。保留独立入口与既有工作流。
+- 未指名且多路均可用，先确认本次走哪一路；要求多路对照时分任务、分产物。不要将仅有 UI 元数据的旧目录当第四个入口。
 
 ## 科研绘图参考图库
 

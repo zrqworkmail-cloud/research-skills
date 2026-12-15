@@ -1,3 +1,4 @@
 interface:
   display_name: "GPT Research Figure"
-  short_description: "Publication-style scientific architecture and mechanism figures with verified, editable vectors."
+  short_description: "Editable research figures, scientific checks and redraws"
+  default_prompt: "用 $gpt-research-figure 根据论文、方法或数据设计可编辑科研图，按任务核对科学关系和缩印效果。"
