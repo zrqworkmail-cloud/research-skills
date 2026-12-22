@@ -20,36 +20,35 @@ Consult `../ltsf-research/references/research-lifecycle-governance.md` when trac
 
 | # | Flaw Class | What to Check Explicitly |
 |---|---|---|
-| 1 | **Parameter & Capacity Imbalance** | Compute exact per-submodule parameter share. Flag flatten heads (`Linear(N * D, H)`) holding `≥70%` of weights or `d_model/d_state` mismatched to dataset size (e.g., `<10k` vs `50k+` rows). |
-| 2 | **Optimizer & Gradient-Scale Conflict** | Check whether a large backbone (SSM/Mamba/Transformer) and tiny head/aux module share one LR + fast decay schedule (`type3`), causing either head starvation or backbone early-stop divergence. |
-| 3 | **Normalization & `.detach()` Phantom Gradients** | Audit every `.detach()`, `no_grad()`, and normalization (`RevIN/LayerNorm/RMSNorm`) boundary. Test whether a constant shift cancels in forward yet produces a non-zero phantom gradient in backward, or whether static additive priors sit *outside* instance norm and break under amplitude shift. |
-| 4 | **Shallow-Model / LLM-Copy Redundancy** | Question deep-LLM habits (extra Post-Norm, redundant projections, over-wide FFN) on short sequences (`10–50` tokens) or 1–2 layer models. Verify auxiliary branches are **zero-initialized** so step 0 equals the baseline bit-for-bit. |
-| 5 | **Prior Leakage & Cross-Split Drift** | Verify every scaler, periodic template, or empirical prior uses strictly `[:train_end]` (watch out for Dataset wrappers storing the full series). Run a no-GPU Train→Val→Test $R^2$ check so static priors cannot pass Val and blow up Test. |
-| 6 | **High-Channel Complexity & Info Isolation** | Check channel-axis complexity (`O(C²)` vs `O(C·K)`) and peak VRAM at `C≥321`. Verify cross-channel blocks are Read-Only (do not corrupt local temporal tokens) and micro-batch gradient accumulation has no `BatchNorm` / cross-batch mismatch. |
+| 1 | **Parameter & Capacity Imbalance** | Compute deduplicated per-submodule parameter share (`exclusive` vs `shared`). Flag flatten heads (`Linear(N * D, H)`) holding `≥70%` of weights or `d_model/d_state` mismatched to dataset size. |
+| 2 | **Optimizer & Gradient-Scale Conflict** | Check whether a large backbone and tiny head/aux module share one LR + fast decay schedule (`type3`), causing head starvation or backbone early-stop divergence. |
+| 3 | **Normalization, `.detach()` & `no_grad()` Gradient Errors** | Audit every `.detach()` and `torch.no_grad()` on learnable upstream paths. Verify with **central finite differences** (per-channel DC, scale, and random directions) — detaching normalization statistics *after* a learnable input alters gradients even when full-cycle templates are zero-mean (window means are non-zero when $W \nmid L$, and std depends on the template!). |
+| 4 | **Shallow-Model / LLM-Copy Redundancy** | Question deep-LLM habits (extra Post-Norm, redundant projections, over-wide FFN) on short sequences (`10–50` tokens). Verify auxiliary branches are **zero-initialized** and distinguish **bitwise equality** from **tolerance equality**. |
+| 5 | **Prior Leakage, Cache Identity & Cross-Split Drift** | Verify every scaler/prior slices strictly `[:train_end]` and every cached run validates a full config/code/protocol SHA-256 fingerprint. Inspect Train→Val→Test template $R^2$ for drift, and **never use Test $R^2$ to pick periods, models, or hyperparams**. |
+| 6 | **High-Channel Complexity & Info Isolation** | Check channel-axis complexity (`O(C²)` vs `O(C·K)`), hub collapse (gather/dispatch entropy + representation cosine similarity), Read-Only forward non-mutation, and micro-batch equivalence (absence of `BatchNorm` is necessary but NOT sufficient — also verify dropout RNG streams and floating-point reduction order). |
 
 ## Mandatory Audit Workflow
 
-1. **Static scan first** (read-only):
+1. **Static scan first** (read-only; static hits are **risk signals**, NOT confirmed defects):
    ```bash
    python3 <skill_dir>/scripts/audit_model_code.py <model_or_train_paths...>
    ```
-2. **1-minute CPU dynamic probes** (import helpers from `<skill_dir>/scripts/audit_model_code.py` on a dummy CPU batch — never skip!):
-   - `summarize_params(model)` → exact per-module parameter share.
-   - `check_zero_init_equivalence(base, cand, fn)` → verify step-0 identity (`<1e-5`) for controlled A/B.
-   - `check_constant_shift_phantom_grad(model, param, loss_fn)` → catch `.detach()` phantom DC/scale gradients.
-   - `check_two_step_grad_flow(model, loss_fn)` → catch zero-init saddle points and dead/non-finite tensors.
-   - `check_split_cycle_r2(values, tr_end, va_end, te_end, W)` → catch Train→Val→Test periodic drift before GPU runs.
+2. **1-minute CPU dynamic probes** (state-preserving by default — never mutate caller weights, grads, mode, or RNG):
+   - `summarize_params(model, max_depth=1)` → deduplicated exclusive/shared parameter shares.
+   - `check_zero_init_equivalence(base, cand, fn)` → exact shape/dtype/finiteness + bitwise vs tolerance check.
+   - `check_constant_shift_phantom_grad(model, param, loss_fn)` → central FD across per-channel DC, scale, and random directions (handles non-differentiable kinks).
+   - `check_two_step_grad_flow(model, loss_fn)` → checks every step loss/grad/param finiteness + **post-final-step forward check** on an isolated copy.
+   - `check_split_cycle_r2(values, tr_end, va_end, te_end, W, phases=...)` → periodic template $R^2$ (guards zero-variance series and missing bins).
 3. **Structured P0 / P1 / P2 report**:
-   - **P0 (Hard defects)**: data leakage, phantom gradients, broken init equivalence, OOM, protocol breach.
-   - **P1 (Core bottlenecks)**: capacity/head bloat, LR starvation/conflict, non-stationary prior failure, `O(C²)` scaling.
-   - **P2 (Structural cleanup)**: redundant projections, minor speed/VRAM optimizations.
-   - **Every finding MUST include**: exact `file:line`, observed probe evidence, and a **minimal falsification plan** (no-GPU check first, then a single-variable paired GPU ablation — never bundle 3+ edits together).
+   - Every finding MUST include exact `file:line`, observed probe evidence, and a **minimal falsification plan** (no-GPU check first, then single-variable paired GPU ablation).
+   - Any new detector added to `audit_model_code.py` MUST ship with positive, negative, and boundary unit tests in `tests/test_audit_model_code.py`.
 
-## Red Flags — STOP and Re-Check
+## Hard Rules & Red Flags
 
 | Rationalization | Reality |
 |---|---|
-| "The math looks clean just reading the code." | `.detach()` phantom gradients and `[:train_end]` slice bugs look completely clean by eye. Run the CPU probe. |
-| "Let's fix all 4 architecture issues in one PR." | Bundled refactors destroy attribution. Rank P0→P2 and isolate one variable per ablation. |
-| "It improved Val on dataset X, so the prior is sound." | A static prior can score `R² > +0.8` on Val and `R² < -1.5` on Test under seasonal shift. Check cross-split stats first. |
-| "Gradient accumulation equals full batch size." | Only when zero `BatchNorm` or cross-batch statistics exist. Verify explicitly. |
+| "Static scan found zero issues (or flagged a leak), so we're done." | Static risk $\neq$ confirmed bug, and zero static hits $\neq$ bug-free. Always run dynamic CPU probes. |
+| "Our periodic template is zero-mean, so window mean is zero." | False whenever $W \nmid L$ (e.g. Weather $W=144, L=96$), and `RevIN` std still depends on the template. |
+| "There is no BatchNorm, so micro-batching is 100% identical." | Only without dropout/RNG divergence and ignoring float reduction order. Check dropout paths too. |
+| "Outputs matched within `1e-5`, so it's bit-identical." | Separate `bitwise_equal` (`torch.equal`) from `within_tol` explicitly. |
+| "The dynamic check passed on the live model." | Never pollute the caller's model/grads/RNG; clone or restore exact snapshots in `finally`. |
