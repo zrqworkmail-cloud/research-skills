@@ -5,15 +5,18 @@ repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 skills_dir="${1:-$HOME/.agents/skills}"
 
 names=(
+  dl-architecture-audit
   experiment-monitoring
+  gemini-research-figure
+  gpt-research-figure
   long-running-experiments
   ltsf-research
+  paper-reading
   research-experiment-design
-  research-result-audit
-  research-progress-report
   research-ppt
-  gpt-research-figure
-  gemini-research-figure
+  research-progress-report
+  research-result-audit
+  research-router
 )
 
 for name in "${names[@]}"; do
