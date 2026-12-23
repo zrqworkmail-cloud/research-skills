@@ -217,6 +217,82 @@ def test_8_6_split_cycle_r2_constant_and_explicit_phases() -> None:
     assert r_sin["missing_bins"] == {"train": 0, "val": 0, "test": 0}
 
 
+def test_8_7_detached_none_grad_detection() -> None:
+    """Codex P1-4: distinguish genuinely unused param vs completely detached param vs normal differentiable."""
+    class ThreePathM(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.p = nn.Parameter(torch.tensor([1.0], dtype=torch.float64))
+            self.q = nn.Parameter(torch.tensor([3.0], dtype=torch.float64))
+
+    m = ThreePathM()
+    # 1. Truly unused parameter -> grad is None, FD == 0 -> PASS
+    r_unused = amc.check_constant_shift_phantom_grad(m, m.p, lambda mod: mod.q.square().sum())
+    assert r_unused["passed"] is True and r_unused["grad_is_none"] is True and r_unused["detached_grad_detected"] is False
+
+    # 2. Completely detached parameter (`p.detach() * q`, FD == 3) -> MUST FAIL and flag detached_grad_detected!
+    r_detached = amc.check_constant_shift_phantom_grad(m, m.p, lambda mod: (mod.p.detach() * mod.q).sum())
+    assert r_detached["passed"] is False and r_detached["grad_is_none"] is True and r_detached["detached_grad_detected"] is True
+
+    # 3. Normal differentiable (`p * q`, AD == FD == 3) -> PASS
+    r_ok = amc.check_constant_shift_phantom_grad(m, m.p, lambda mod: (mod.p * mod.q).sum())
+    assert r_ok["passed"] is True and r_ok["grad_is_none"] is False and r_ok["detached_grad_detected"] is False
+
+
+def test_8_8_mixed_train_eval_state_preservation() -> None:
+    """Codex P2-2: preserve per-submodule mixed train/eval flags on both normal return and exception."""
+    class MixedM(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.c1 = nn.Linear(2, 2)
+            self.c2 = nn.Linear(2, 2)
+
+        def forward(self, x):
+            return self.c2(self.c1(x))
+
+    def build_mixed():
+        m = MixedM().double()
+        m.train()
+        m.c1.train()
+        m.c2.eval()
+        return m
+
+    m1, m2 = build_mixed(), build_mixed()
+    m2.load_state_dict(m1.state_dict())
+    x = torch.randn(2, 2, dtype=torch.float64)
+
+    # Normal return across all 3 probes
+    r_eq = amc.check_zero_init_equivalence(m1, m2, lambda m: m(x))
+    assert r_eq["passed"] is True
+    assert m1.training is True and m1.c1.training is True and m1.c2.training is False
+    assert m2.training is True and m2.c1.training is True and m2.c2.training is False
+
+    r_fd = amc.check_constant_shift_phantom_grad(m1, m1.c1.bias, lambda m: m(x).square().mean())
+    assert r_fd["passed"] is True
+    assert m1.training is True and m1.c1.training is True and m1.c2.training is False
+
+    r_2s = amc.check_two_step_grad_flow(m1, lambda m: m(x).square().mean(), clone_model=False)
+    assert r_2s["passed"] is True
+    assert m1.training is True and m1.c1.training is True and m1.c2.training is False
+
+    # Exception path must ALSO restore mixed submodule modes!
+    def boom(_m):
+        raise RuntimeError("boom")
+
+    for fn in (
+        lambda: amc.check_zero_init_equivalence(m1, m2, boom),
+        lambda: amc.check_constant_shift_phantom_grad(m1, m1.c1.bias, boom),
+        lambda: amc.check_two_step_grad_flow(m1, boom, clone_model=False),
+    ):
+        try:
+            fn()
+            raise AssertionError("Expected RuntimeError")
+        except RuntimeError:
+            pass
+        assert m1.training is True and m1.c1.training is True and m1.c2.training is False
+        assert m2.training is True and m2.c1.training is True and m2.c2.training is False
+
+
 def main() -> None:
     tests = [
         test_8_1_static_ast_leakage_and_no_grad,
@@ -225,6 +301,8 @@ def main() -> None:
         test_8_4_central_fd_phantom_and_real_matched_regression,
         test_8_5_two_step_grad_flow_post_step_nan_and_no_mutation,
         test_8_6_split_cycle_r2_constant_and_explicit_phases,
+        test_8_7_detached_none_grad_detection,
+        test_8_8_mixed_train_eval_state_preservation,
     ]
     for idx, fn in enumerate(tests, 1):
         fn()

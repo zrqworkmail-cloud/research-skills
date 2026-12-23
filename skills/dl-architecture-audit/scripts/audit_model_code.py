@@ -329,6 +329,16 @@ def _restore_rng(state: tuple[Any, Any]) -> None:
         torch.cuda.set_rng_state_all(cuda_state)
 
 
+def _capture_training_modes(model: Any) -> dict[Any, bool]:
+    """Capture per-submodule `.training` flags to preserve mixed train/eval graphs (P2-2)."""
+    return {m: bool(m.training) for m in model.modules()}
+
+
+def _restore_training_modes(modes: dict[Any, bool]) -> None:
+    for m, was_training in modes.items():
+        m.train(was_training)
+
+
 def summarize_params(model: Any, *, max_depth: int = 1) -> dict[str, Any]:
     """Deduplicated parameter breakdown honoring `max_depth`, separating exclusive vs shared params (8.2)."""
     if max_depth < 1:
@@ -414,8 +424,8 @@ def check_zero_init_equivalence(
     import torch
 
     rng_saved = _capture_rng()
-    base_mode = base_model.training
-    cand_mode = cand_model.training
+    base_modes = _capture_training_modes(base_model)
+    cand_modes = _capture_training_modes(cand_model)
     try:
         base_model.eval()
         cand_model.eval()
@@ -454,8 +464,8 @@ def check_zero_init_equivalence(
             "atol": atol,
         }
     finally:
-        base_model.train(base_mode)
-        cand_model.train(cand_mode)
+        _restore_training_modes(base_modes)
+        _restore_training_modes(cand_modes)
         _restore_rng(rng_saved)
 
 
@@ -484,7 +494,7 @@ def check_constant_shift_phantom_grad(
     import torch
 
     rng_saved = _capture_rng()
-    prev_mode = model.training
+    prev_modes = _capture_training_modes(model)
     orig_param = param.detach().clone()
     saved_grads = [None if p.grad is None else p.grad.detach().clone() for p in model.parameters()]
     try:
@@ -493,15 +503,12 @@ def check_constant_shift_phantom_grad(
         torch.manual_seed(seed)
         loss0 = forward_loss_fn(model)
         loss0_val = float(loss0.item())
-        loss0.backward()
-        if param.grad is None:
-            return {
-                "passed": True,
-                "phantom_detected": False,
-                "grad_mismatch_detected": False,
-                "note": "param.grad is None",
-            }
-        g_ad = param.grad.detach().double().clone()
+        if loss0.requires_grad:
+            loss0.backward()
+        grad_is_none = param.grad is None
+        # P1-4 fix: NEVER short-circuit when param.grad is None; treat AD as 0 and still run FD
+        # so completely detached paths (e.g. `p.detach() * q`) are caught while truly unused params pass!
+        g_ad = torch.zeros_like(orig_param, dtype=torch.float64) if grad_is_none else param.grad.detach().double().clone()
 
         def eval_at(p_val: Any) -> float:
             with torch.no_grad():
@@ -584,10 +591,13 @@ def check_constant_shift_phantom_grad(
 
         mismatches = [r for r in results if r.get("mismatch")]
         phantoms = [r for r in results if r.get("phantom_dc")]
+        detached_grad_detected = bool(grad_is_none and len(mismatches) > 0)
         return {
             "passed": len(mismatches) == 0,
             "phantom_detected": len(phantoms) > 0,
             "grad_mismatch_detected": len(mismatches) > 0,
+            "grad_is_none": grad_is_none,
+            "detached_grad_detected": detached_grad_detected,
             "num_checked": len(results),
             "num_mismatches": len(mismatches),
             "num_phantom_dc": len(phantoms),
@@ -599,7 +609,7 @@ def check_constant_shift_phantom_grad(
             param.copy_(orig_param)
         for p, g in zip(model.parameters(), saved_grads):
             p.grad = g
-        model.train(prev_mode)
+        _restore_training_modes(prev_modes)
         _restore_rng(rng_saved)
 
 
@@ -617,7 +627,7 @@ def check_two_step_grad_flow(
 
     rng_saved = _capture_rng()
     work_model = copy.deepcopy(model) if clone_model else model
-    prev_mode = work_model.training
+    prev_modes = _capture_training_modes(work_model)
     try:
         work_model.train()
         init_snap = {n: p.detach().clone() for n, p in work_model.named_parameters() if p.requires_grad}
@@ -702,7 +712,7 @@ def check_two_step_grad_flow(
             "per_tensor": per_tensor,
         }
     finally:
-        work_model.train(prev_mode)
+        _restore_training_modes(prev_modes)
         _restore_rng(rng_saved)
 
 
