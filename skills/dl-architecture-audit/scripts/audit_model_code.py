@@ -335,8 +335,9 @@ def _capture_training_modes(model: Any) -> dict[Any, bool]:
 
 
 def _restore_training_modes(modes: dict[Any, bool]) -> None:
+    # Set `.training` directly (non-recursively) so shared submodules in DAGs are never clobbered.
     for m, was_training in modes.items():
-        m.train(was_training)
+        m.training = was_training
 
 
 def summarize_params(model: Any, *, max_depth: int = 1) -> dict[str, Any]:

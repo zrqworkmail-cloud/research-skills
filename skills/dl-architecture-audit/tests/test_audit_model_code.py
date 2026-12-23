@@ -293,6 +293,69 @@ def test_8_8_mixed_train_eval_state_preservation() -> None:
         assert m2.training is True and m2.c1.training is True and m2.c2.training is False
 
 
+def test_8_9_shared_submodule_mixed_train_eval_preservation() -> None:
+    """Codex R3 P2-2: two parents (train & eval) sharing one Dropout keep shared submodule's exact mode."""
+    class Branch(nn.Module):
+        def __init__(self, drop: nn.Module) -> None:
+            super().__init__()
+            self.lin = nn.Linear(2, 2)
+            self.drop = drop
+
+        def forward(self, x):
+            return self.drop(self.lin(x))
+
+    class SharedDAG(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.shared_drop = nn.Dropout(0.1)
+            self.p1 = Branch(self.shared_drop)
+            self.p2 = Branch(self.shared_drop)
+
+        def forward(self, x):
+            return self.p1(x) + self.p2(x)
+
+    def make_dag():
+        m = SharedDAG().double()
+        m.train()
+        m.p1.train()
+        m.p2.eval()
+        # Shared child explicitly set to train AFTER p2.eval()
+        m.shared_drop.train()
+        return m
+
+    m1, m2 = make_dag(), make_dag()
+    m2.load_state_dict(m1.state_dict())
+    x = torch.randn(2, 2, dtype=torch.float64)
+
+    def assert_modes(mod):
+        assert mod.training is True
+        assert mod.p1.training is True
+        assert mod.p2.training is False
+        assert mod.shared_drop.training is True, "Shared submodule mode was clobbered by recursive train()!"
+
+    assert amc.check_zero_init_equivalence(m1, m2, lambda m: m(x))["passed"] is True
+    assert_modes(m1); assert_modes(m2)
+    assert amc.check_constant_shift_phantom_grad(m1, m1.p1.lin.bias, lambda m: m(x).square().mean())["passed"] is True
+    assert_modes(m1)
+    assert amc.check_two_step_grad_flow(m1, lambda m: m(x).square().mean(), clone_model=False)["passed"] is True
+    assert_modes(m1)
+
+    def boom(_m):
+        raise RuntimeError("forced")
+
+    for fn in (
+        lambda: amc.check_zero_init_equivalence(m1, m2, boom),
+        lambda: amc.check_constant_shift_phantom_grad(m1, m1.p1.lin.bias, boom),
+        lambda: amc.check_two_step_grad_flow(m1, boom, clone_model=False),
+    ):
+        try:
+            fn()
+            raise AssertionError("Expected RuntimeError")
+        except RuntimeError:
+            pass
+        assert_modes(m1); assert_modes(m2)
+
+
 def main() -> None:
     tests = [
         test_8_1_static_ast_leakage_and_no_grad,
@@ -303,6 +366,7 @@ def main() -> None:
         test_8_6_split_cycle_r2_constant_and_explicit_phases,
         test_8_7_detached_none_grad_detection,
         test_8_8_mixed_train_eval_state_preservation,
+        test_8_9_shared_submodule_mixed_train_eval_preservation,
     ]
     for idx, fn in enumerate(tests, 1):
         fn()
