@@ -316,7 +316,11 @@ def _capture_rng() -> tuple[Any, Any]:
     import torch
 
     cpu_state = torch.get_rng_state()
-    cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    cuda_state = (
+        torch.cuda.get_rng_state_all()
+        if (torch.cuda.is_available() and torch.cuda.is_initialized())
+        else None
+    )
     return cpu_state, cuda_state
 
 
