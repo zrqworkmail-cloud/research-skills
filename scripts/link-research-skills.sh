@@ -13,6 +13,7 @@ names=(
   ltsf-research
   paper-reading
   research-experiment-design
+  research-model-implementation
   research-ppt
   research-progress-report
   research-result-audit

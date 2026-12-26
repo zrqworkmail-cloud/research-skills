@@ -26,9 +26,9 @@ description: >
 | 读论文、理解公式/模块、对照论文代码 | paper-reading | 生命周期治理 reference；用户要求实施时转交 research-experiment-design |
 | 提出 Idea、评估创新、形成研究问题/方案 | ltsf-research | 只读 stage-0-1-setup.md；需要冻结实验时转交 research-experiment-design |
 | 设计模型、特征、参数、数据处理、消融或对照 | research-experiment-design | 生命周期治理 reference；协议问题只读 tfb-protocol.md |
+| 把理论公式与已定方案落成 PyTorch 代码骨架、模块接口与单元测试 | research-model-implementation | 生命周期治理 reference；逐项拍板→模块骨架→TDD→交叉审查；完成后转阶段 3 dl-architecture-audit |
 | 管理参数权限、设计/数据/边界台账 | ltsf-research | 只读 research-lifecycle-governance.md 或 parameter-governance.md 中必要的一份 |
-| 实现后检查形状、数值、梯度、边界和单元测试 | research-experiment-design | 先查对应项目代码；实验运行后转 research-result-audit |
-| 训练前只读审查模型架构、展平头参数占比、`.detach()` 幽灵梯度、泄漏与跨切分漂移 | dl-architecture-audit | 内置 `scripts/audit_model_code.py`；需要调整消融设计时转交 research-experiment-design |
+| 训练前只读审查模型架构、展平头参数占比、`.detach()` 幽灵梯度、泄漏与跨切分漂移 | dl-architecture-audit | 内置 `scripts/audit_model_code.py`；体检不通过退回阶段 2 research-model-implementation 或阶段 1 research-experiment-design |
 | 为当前实验创建、适配或排查只读监视器 | experiment-monitoring | 从现有清单、调度器和运行产物取证，可在任意阶段使用 |
 | 训练或批量运行超过 1 分钟的实验 | long-running-experiments | 必须已有批准的实验计划；完赛后转 research-result-audit |
 | 审计运行、复算指标、分析曲线/残差 | research-result-audit | 需要修改实验方案时回到 research-experiment-design |
@@ -47,17 +47,19 @@ description: >
 |---|---|---|---|
 | 0. Idea / 文献 | 研究问题、文献依据、可证伪假设 | ltsf-research / paper-reading | RQ、证据、候选方案和未知项 |
 | 1. 方案设计 | 架构、公式、参数/数据台账、边界和决策 | research-experiment-design | 用户批准的设计与冻结记录 |
-| 2. 实现与验收 | 代码映射、张量流、初始化、边界、梯度、测试 | research-experiment-design | 实现核对与测试证据 |
-| 3. 训练执行 | 按批准配置运行并记录运行身份 | long-running-experiments | run、seed、配置和产物 |
-| 4. 结果审计 | 完整性、指标、参数/数据观测、机制证据 | research-result-audit | 审计结论与缺口 |
-| 5. 定型与论文 | 冻结方案、图表、论文和复现资料 | ltsf-research，按需调用绘图/写作 | 冻结版本、证据链、交付物 |
-| 6. 汇报与归档 | 进展、导师决策、Notion 同步 | research-progress-report / research-ppt | 汇报与归档记录 |
+| 2. 模型实现与骨架 | 逐项规格签字、模块化 PyTorch 骨架、参数/张量映射、初始化与四类单元测试 | research-model-implementation | 签字规格、模块代码、通过的单测与代码审查证据 |
+| 3. 训练前架构体检 | 静态扫描 + CPU 动态探针：参数占比、幽灵梯度、防泄漏与协议红线验收 | dl-architecture-audit | `audit_model_code.py` 与 CPU 探针报告（0 P0/P1） |
+| 4. 训练执行 | 按批准配置运行并记录运行身份 | long-running-experiments | run、seed、配置和产物 |
+| 5. 结果审计 | 完整性、指标、参数/数据观测、机制证据 | research-result-audit | 审计结论与缺口 |
+| 6. 定型与论文 | 冻结方案、图表、论文和复现资料 | ltsf-research，按需调用绘图/写作 | 冻结版本、证据链、交付物 |
+| 7. 汇报与归档 | 进展、导师决策、Notion 同步 | research-progress-report / research-ppt | 汇报与归档记录 |
 
 ### 阶段顺序与回退
 
-- 正常顺序：0 → 1 → 2 → 3 → 4 → 5 → 6。
-- 结果不通过：4 → 1（重新设计）或 4 → 2（修复实现），不可直接宣称成功。
+- 正常顺序：0 → 1 → 2 → 3 → 4 → 5 → 6 → 7。
 - 实现/测试失败：2 → 1（设计有缺陷）或留在 2 修复。
+- 架构体检不通过：3 → 2（修复实现）或 3 → 1（调整设计），禁止跳过 3 直接进入 4 启动训练。
+- 结果不通过：5 → 1（重新设计）或 5 → 2（修复实现），不可直接宣称成功。
 - 阅读论文可在任意阶段作为支撑活动，不自动代表项目阶段已经完成。
 - 绘图、PPT、汇报是交付活动，不替代设计批准、实现验收或实验审计。
 - 用户明确要求跳过阶段时，说明缺失的前置证据和风险，由用户决定是否继续。
