@@ -7,7 +7,7 @@
    - 用同一固定 seed 跑完网格后，**脚本自动按 `val.mse`（复核逐元素精确口径 `val_diagnostics.element_mse` 以剔除尾批加权噪音）选第 1 名**（严禁看 `test.mse`）；建议同一数据集的 4 档预测步长共用 1 套选定超参。
 2. **多领域全矩阵主表**：
    - 覆盖标准基准：`ETTh1, ETTh2, ETTm1, ETTm2, Weather, Electricity, Traffic` × `H ∈ {96, 192, 336, 720}` × 3 种子。
-   - 至少包含一组统一短窗主表（`L = 96`）与一组长窗优势表（`L = 336` 或 `512`），与 TFB 官方 PatchTST / TimeMixer / iTransformer / DLinear / S-Mamba / MambaTS 逐格对齐。
+   - 以统一标准窗主表（`L = 96`）为核心必交主表，与 TFB 官方 PatchTST / TimeMixer / iTransformer / DLinear / S-Mamba / MambaTS 逐格对齐；长窗（`L = 336` 或 `512`）仅作论文主体完成后的可选扩展表，不阻塞定型与主表收口。
    - 同步记录效率指标：总参数量、峰值显存、单 epoch / 推理耗时。
 3. **强制审计**：全表完成后运行 `research-result-audit`，核验零协议混表、零缺格、最优**加粗**、次优下划线、相对变化率 `(current - baseline) / baseline * 100%`。
 
